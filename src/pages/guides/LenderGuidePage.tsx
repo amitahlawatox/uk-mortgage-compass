@@ -5,7 +5,6 @@ import { SEO } from "@/components/SEO";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { LenderContextCard } from "@/components/lenders/LenderContextCard";
 import { buildLenderGuidePath, buildLenderPath, getLenderBySlug } from "@/lib/uk/lenders";
-import { UNIQUE_CONTENT_LENDERS } from "@/lib/uk/uniqueLenders";
 import { LENDER_CONTENT } from "@/lib/uk/lenderContent";
 
 const LenderGuidePage = () => {
@@ -27,7 +26,9 @@ const LenderGuidePage = () => {
         title={`${lender.name} Mortgage Guide 2026 | RepayWise`}
         description={`Planning a ${lender.name} mortgage? Use repayment, overpayment and borrowing calculators with your own quoted rate and product terms.`}
         path={buildLenderGuidePath(lender.slug)}
-        noIndex={false}
+        // These pages currently share one navigation template and do not yet
+        // provide enough independently checked lender-specific guidance.
+        noIndex
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
