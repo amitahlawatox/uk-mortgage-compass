@@ -133,10 +133,8 @@ for (const slug of citySlugs) {
 // /calculators/stamp-duty/scotland and /wales are in STATIC_PAGES.
 // The router does not define stamp-duty city or lender variants.
 
-// 6. Existing lender guide routes — preserve pending content audit.
-for (const slug of lenderSlugs) {
-  urls.push(url(`/guides/lenders/${slug}`, "0.7", "monthly"));
-}
+// Lender guide URLs remain available for navigation, but their shared
+// template is noindex until each page has checked, distinct decision content.
 
 // ─── XML BUILDER ──────────────────────────────────────────────────────────────
 // Omit lastmod until there is a reliable per-page content change date.
@@ -177,5 +175,5 @@ if (new Set(urls.map(u => u.path)).size !== urls.length) {
 console.log(`\nRepayWise sitemap generated: ${urls.length} URLs`);
 console.log(`  Static: ${STATIC_PAGES.length}, calculator bases: ${CALC_TYPES.length}`);
 console.log(`  Lender calc routes: ${urls.filter(u => LENDER_CALCULATOR_TYPES.some(type => u.path.startsWith(`/calculators/${type}/`))).length}`);
-console.log(`  Regional city pages: ${citySlugs.length}, lender guides: ${lenderSlugs.length}`);
+console.log(`  Regional city pages: ${citySlugs.length}, lender guides: 0 (noindex)`);
 console.log("  Excludes unsupported lender/city calculator variants.");
