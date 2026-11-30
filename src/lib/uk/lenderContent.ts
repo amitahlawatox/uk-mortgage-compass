@@ -1,6 +1,5 @@
-// Unique lender content for defeating Google's duplicate content filter
-// Each entry adds 3-4 paragraphs of genuinely unique, lender-specific text
-// that appears on the calculator page alongside the tool.
+// Lender-specific context is included only when it helps borrowers make a
+// decision. Time-sensitive terms must be checked against a primary source.
 
 export interface LenderContent {
   /** 2-3 sentence overview unique to this lender */
@@ -102,6 +101,36 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     typicalProducts: ["Fixed rate", "Non-fixed rate"],
     overpaymentSource: "https://www.santander.co.uk/personal/mortgages/existing-customers/mortgage-overpayments",
     sourceChecked: "27 November 2026"
+  },
+  "atom-bank": {
+    overview: "Atom bank describes its residential mortgages as fixed-term products. This independent calculator models the balance, rate and term you enter; it does not use a live Atom product rate or apply an overpayment allowance or early repayment charge.",
+    keyFeatures: [
+      "Atom's current FAQ says its annual overpayment allowance is up to 20% without an early repayment charge",
+      "Atom calculates the allowance from the outstanding balance at the mortgage start date and each anniversary",
+      "Customers can discuss regular or lump-sum overpayments and whether these reduce the term or monthly payment",
+      "The mortgage offer sets the applicable charges and dates"
+    ],
+    overpaymentPolicy: "Atom's FAQ says customers can currently overpay up to 20% of their mortgage each year without an early repayment charge. Atom works out the maximum using the outstanding balance at the mortgage start date and each anniversary. For example, 20% of a £200,000 balance on an allowance reset date is £40,000; this is arithmetic, not an allowance for your account. Check your mortgage offer and ask Atom for your remaining allowance and any charge before paying extra. This calculator does not enforce lender limits.",
+    whatMakesThemDifferent: "The allowance is based on the balance at a specified annual date, which may differ from today's balance. Check Atom's figure before comparing a planned lump sum with a monthly overpayment scenario.",
+    bestFor: "Existing Atom borrowers exploring how an overpayment could affect their own mortgage, subject to their offer's terms.",
+    typicalProducts: ["Fixed-term residential mortgages"],
+    overpaymentSource: "https://www.atombank.co.uk/help/faqs/",
+    sourceChecked: "30 November 2026"
+  },
+  "vida": {
+    overview: "Vida's product-switch information describes overpayments alongside fixed-rate deals and redemption fees. This independent calculator uses the numbers you enter; it cannot determine your personal allowance or charge.",
+    keyFeatures: [
+      "Vida's published product-switch information describes a 10% allowance in any rolling 12-month period",
+      "A rolling 12-month period is different from a January-to-December calendar year",
+      "The published page does not state the balance used to calculate an individual allowance",
+      "A redemption fee may apply when a fixed-rate mortgage is repaid before the agreed end date"
+    ],
+    overpaymentPolicy: "Vida's product-switch information says overpayments of up to 10% can be made in any rolling 12-month period without a charge. It does not establish the precise allowance for every existing mortgage or the balance on which your limit is calculated. Check your mortgage offer and ask Vida to confirm your remaining allowance, the applicable 12-month window and any redemption fee before acting. The calculator does not add fees or enforce the limit.",
+    whatMakesThemDifferent: "The rolling 12-month window matters when planning a lump sum after earlier overpayments; do not assume the allowance resets on 1 January. Confirm the dates with Vida for your account.",
+    bestFor: "Existing Vida borrowers comparing an extra payment with keeping cash available, after confirming their own product terms.",
+    typicalProducts: ["Fixed-rate product switches"],
+    overpaymentSource: "https://www.vidahomeloans.co.uk/intermediaries/product-switch",
+    sourceChecked: "30 November 2026"
   },
   "danske": {
     overview: "Danske Bank is Northern Ireland's largest bank and a significant mortgage lender in the region, operating under the wider Danske Bank Group headquartered in Denmark. While primarily serving Northern Ireland, Danske offers competitive mortgage products including fixed rates, trackers and buy-to-let products through their branch network and intermediary channel.",
