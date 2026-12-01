@@ -69,7 +69,7 @@ const STATIC_PAGES = [
 
 // ─── SLUG EXTRACTION ──────────────────────────────────────────────────────────
 // Reads slug values directly from TypeScript source files using regex.
-// This keeps the sitemap in sync as lenders/cities are added — no manual updates needed.
+// This keeps lender calculator URLs in sync as lenders are added.
 async function extractSlugs(filePath) {
   const content = await readFile(filePath, "utf8");
   const matches = [...content.matchAll(/slug:\s*["']([^"']+)["']/g)];
@@ -87,10 +87,6 @@ function url(path, priority, changefreq) {
 const lenderSlugs = await extractSlugs(
   path.join(projectRoot, "src/lib/uk/lenders.ts"),
 );
-const citySlugs = await extractSlugs(
-  path.join(projectRoot, "src/lib/uk/cities.ts"),
-);
-
 const urls = [];
 
 // 1. Static / hub pages
@@ -125,13 +121,11 @@ for (const type of LENDER_CALCULATOR_TYPES) {
   }
 }
 
-// 5. City regional pages — all cities
-for (const slug of citySlugs) {
-  urls.push(url(`/uk/${slug}`, "0.7", "monthly"));
-}
-
 // /calculators/stamp-duty/scotland and /wales are in STATIC_PAGES.
 // The router does not define stamp-duty city or lender variants.
+
+// Legacy city pages remain reachable but are noindex until independently
+// sourced, distinct local decision content can replace their old claims.
 
 // Lender guide URLs remain available for navigation, but their shared
 // template is noindex until each page has checked, distinct decision content.
@@ -175,5 +169,5 @@ if (new Set(urls.map(u => u.path)).size !== urls.length) {
 console.log(`\nRepayWise sitemap generated: ${urls.length} URLs`);
 console.log(`  Static: ${STATIC_PAGES.length}, calculator bases: ${CALC_TYPES.length}`);
 console.log(`  Lender calc routes: ${urls.filter(u => LENDER_CALCULATOR_TYPES.some(type => u.path.startsWith(`/calculators/${type}/`))).length}`);
-console.log(`  Regional city pages: ${citySlugs.length}, lender guides: 0 (noindex)`);
+console.log("  Regional city pages: 0, lender guides: 0 (noindex)");
 console.log("  Excludes unsupported lender/city calculator variants.");

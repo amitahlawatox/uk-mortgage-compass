@@ -139,7 +139,7 @@ const OverpaymentPage = () => {
     ? `${titleName} Overpayment Calculator 2026 | RepayWise`
     : "Mortgage Overpayment Calculator UK — See How Much You Save";
   const seoDescription = city
-    ? `Free mortgage overpayment calculator for ${city.name}. ${city.description} See how overpaying saves years and thousands in interest.`
+    ? `Model mortgage overpayments in ${city.name} using your own loan balance, rate and lender terms. Check your overpayment allowance before paying extra.`
     : lender
     ? `How much interest would you save overpaying your ${lender.name} mortgage by £100-500/month? Free calculator — see years saved and total interest cut instantly.`
     : "Enter your balance and overpayment amount — see exactly how much interest you save and how many years you cut. Free UK mortgage overpayment calculator, no login needed.";

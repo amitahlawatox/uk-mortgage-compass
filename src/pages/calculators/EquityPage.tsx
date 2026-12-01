@@ -88,7 +88,7 @@ const EquityPage = () => {
   const pagePath = city ? `calculators/equity/${city.slug}` : lender ? `calculators/equity/${lender.slug}` : "calculators/equity";
   const canonicalUrl = `https://repaywise.co.uk/${pagePath}`;
   const seoTitle = lender ? `${lender.name} Home Equity Calculator — How Much Do You Own?` : city ? `${city.name} Home Equity Calculator | RepayWise` : "Home Equity Calculator UK — How Much of My Home Do I Own?";
-  const seoDescription = lender ? `See how much equity you have in your ${lender.name} mortgage. Enter your property value and mortgage details — get LTV, equity %, and net sale proceeds instantly.` : city ? `Free home equity calculator for ${city.name}. ${city.description} See your outstanding mortgage balance, current LTV, and equity share.` : "Enter your property value and mortgage details — see how much equity you own, your LTV band, and what you’d walk away with if you sold. Free, no login.";
+  const seoDescription = lender ? `See how much equity you have in your ${lender.name} mortgage. Enter your property value and mortgage details - get LTV, equity %, and net sale proceeds instantly.` : city ? `Estimate home equity in ${city.name} using your own current property value and outstanding mortgage balance.` : "Enter your property value and mortgage details - see how much equity you own, your LTV band, and what you'd walk away with if you sold. Free, no login.";
 
   if (slug && !lender && !city) {
     return <Navigate to="/calculators/equity" replace />;
