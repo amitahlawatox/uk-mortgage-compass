@@ -169,7 +169,7 @@ const AffordabilityPage = () => {
   const pagePath = city ? `calculators/affordability/${city.slug}` : lender ? `calculators/affordability/${lender.slug}` : "calculators/affordability";
   const canonicalUrl = `https://repaywise.co.uk/${pagePath}`;
   const seoTitle = lender ? `Total Cost to Buy with ${lender.name} — Deposit, SDLT & EMI` : city ? `${city.name} Mortgage Affordability Calculator | RepayWise` : "Total Cost to Buy a House UK — Deposit + Stamp Duty + EMI";
-  const seoDescription = lender ? `Plan every cost of buying with a ${lender.name} mortgage: deposit, stamp duty, monthly payments, legal fees. One calculator, no surprises.` : city ? `Free mortgage affordability calculator for ${city.name}. ${city.description} Plan deposit, stamp duty, mortgage EMI and optional fees in one calculator.` : "See the FULL cost of buying a UK home in one view: deposit, stamp duty (SDLT/LBTT/LTT), monthly EMI, legal fees, and survey costs. Free calculator.";
+  const seoDescription = lender ? `Plan every cost of buying with a ${lender.name} mortgage: deposit, stamp duty, monthly payments, legal fees. One calculator, no surprises.` : city ? `Plan a purchase in ${city.name} using your own price and deposit. Estimate mortgage payments and upfront costs, then verify property tax with the official calculator.` : "See the FULL cost of buying a UK home in one view: deposit, stamp duty (SDLT/LBTT/LTT), monthly EMI, legal fees, and survey costs. Free calculator.";
 
   return (
     <CalculatorShell

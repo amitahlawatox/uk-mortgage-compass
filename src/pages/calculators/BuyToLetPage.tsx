@@ -73,7 +73,7 @@ const BuyToLetPage = () => {
   const seoTitle = lender
     ? `${lender.name} Buy-to-Let Calculator — Yield, Cash Flow & ICR` : city ? `${city.name} Buy-to-Let Calculator | RepayWise` : "Buy-to-Let Calculator UK — Rental Yield, Cash Flow & Stress Test";
   const seoDescription = lender
-    ? `Model a ${lender.name} BTL mortgage: rental yield, net cash flow, stamp duty surcharge, and ICR stress test. Free calculator, no login.` : city ? `Free buy-to-let mortgage calculator for ${city.name}. ${city.description} Model BTL deposit, stamp duty surcharge, rental yield, cash flow, and ICR stress test.` : "Model a UK buy-to-let purchase: deposit, stamp duty surcharge, rental yield, net cash flow, and ICR stress test. Interest-only or repayment. Free calculator.";
+    ? `Model a ${lender.name} BTL mortgage: rental yield, net cash flow, stamp duty surcharge, and ICR stress test. Free calculator, no login.` : city ? `Model a buy-to-let purchase in ${city.name} using your own price, rent and mortgage terms. Check property tax with the official calculator.` : "Model a UK buy-to-let purchase: deposit, stamp duty surcharge, rental yield, net cash flow, and ICR stress test. Interest-only or repayment. Free calculator.";
 
   return (
     <CalculatorShell

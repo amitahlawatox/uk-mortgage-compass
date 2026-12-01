@@ -69,7 +69,7 @@ const MaxBorrowingPage = () => {
     ? `How Much Can I Borrow with ${lender.name}? — Free Calculator`
     : "How Much Can I Borrow? UK Mortgage Calculator";
   const seoDescription = city
-    ? `Free mortgage affordability calculator for ${city.name}. ${city.description} Find out how much you could borrow based on income and deposit.`
+    ? `Explore an illustrative borrowing estimate for ${city.name} using your own income, outgoings and deposit. Confirm eligibility with a lender.`
     : lender
     ? `Explore an illustrative borrowing estimate for a ${lender.name} mortgage using income, outgoings and deposit. Confirm eligibility with the lender.`
     : "Enter your income, deposit and outgoings — see the maximum mortgage you could get. UK lender-style 4.5× multiplier with stress test. Free, no login.";
