@@ -111,8 +111,10 @@ def main():
                     locs = root.findall(".//loc")
                 count = len(locs)
                 notes.append(f"{count} URLs")
-                if count < 400:
-                    critical.append(f"Sitemap has only {count} URLs (expected at least 400)")
+                # Forty unsupported city pages were intentionally noindexed;
+                # the current expected sitemap count is 390.
+                if count < 380:
+                    critical.append(f"Sitemap has only {count} URLs (expected at least 380)")
             except ET.ParseError:
                 critical.append("Sitemap is not valid XML")
                 notes.append("Invalid XML")
