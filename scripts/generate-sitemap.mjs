@@ -55,6 +55,7 @@ const STATIC_PAGES = [
   "/news/ons-rents-house-prices-november-2026",
   "/news/mortgage-arrears-q3-2026-borrower-support",
   "/news/mortgage-renewals-financial-stability-november-2026",
+  "/news/uk-finance-mortgage-lending-affordability-q3-2026",
   "/calculators/compare",
   "/calculators/remortgage",
   "/calculators/home-improvement",
