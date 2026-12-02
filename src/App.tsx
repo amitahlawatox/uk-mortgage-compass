@@ -249,6 +249,10 @@ export const routes: RouteRecord[] = [
         path: "news/mortgage-renewals-financial-stability-november-2026",
         lazy: page(() => import("./pages/FinancialStabilityMortgagesNovember2026NewsPage")),
       },
+      {
+        path: "news/uk-finance-mortgage-lending-affordability-q3-2026",
+        lazy: page(() => import("./pages/UkFinanceBuyerAffordabilityQ32026NewsPage")),
+      },
             {
         path: "about",
         lazy: page(() => import("./pages/AboutPage")),
