@@ -6,7 +6,7 @@
 # on 11 July 2026. Disconnecting/reconnecting the Git integration,
 # reinstalling the Vercel GitHub App, and firing a Deploy Hook all
 # failed to produce a deployment. Manual "Redeploy" works (it reuses
-# stored source), which shows the build system is fine - Vercel simply
+# stored source), which shows the build system is fine — Vercel simply
 # is not picking up new commits.
 #
 # This workflow removes that dependency. GitHub Actions checks out the
@@ -77,13 +77,13 @@ jobs:
           echo "Static HTML pages : $PAGES"
           echo "Sitemap URLs      : $SITEMAP"
           if [ "$PAGES" -lt 400 ]; then
-            echo "::error::Only $PAGES pages built - expected 400+. Refusing to deploy."
+            echo "::error::Only $PAGES pages built — expected 400+. Refusing to deploy."
             exit 1
           fi
           # The intentional city noindex cleanup reduced the sitemap to 390 URLs.
           # Keep a floor below that baseline while retaining the 400-page HTML guard.
           if [ "$SITEMAP" -lt 380 ]; then
-            echo "::error::Sitemap has only $SITEMAP URLs - expected 380+. Refusing to deploy."
+            echo "::error::Sitemap has only $SITEMAP URLs — expected 380+. Refusing to deploy."
             exit 1
           fi
           echo "Guard passed."
@@ -102,4 +102,3 @@ jobs:
             echo "- Commit: \`${GITHUB_SHA:0:7}\`"
             echo "- Live at: https://repaywise.co.uk"
           } >> "$GITHUB_STEP_SUMMARY"
-
