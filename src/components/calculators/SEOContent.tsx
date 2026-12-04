@@ -25,6 +25,7 @@ interface LenderLinkGridProps {
 const topLenders = ["barclays","nationwide","hsbc","halifax","lloyds-bank","santander","danske","virgin-money","natwest","coventry","accord","leeds","precise","cumberland","metro-bank","principality","suffolk","clydesdale"];
 
 export const LenderLinkGrid = ({ calculatorType, title, description }: LenderLinkGridProps) => {
+  const routeType = calculatorType === "affordability" ? "max-borrowing" : calculatorType;
   const featured = topLenders
     .map((slug) => lenders.find((l) => l.slug === slug))
     .filter(Boolean);
@@ -37,7 +38,7 @@ export const LenderLinkGrid = ({ calculatorType, title, description }: LenderLin
         {featured.map((l) => (
           <Link
             key={l!.slug}
-            to={`/calculators/overpayment/${l!.slug}`}
+            to={`/calculators/${routeType}/${l!.slug}`}
             className="text-xs font-medium px-3 py-2 rounded-lg border border-border hover:border-accent hover:text-accent transition-colors text-center"
           >
             {l!.name}
@@ -113,74 +114,6 @@ export const MaxBorrowingSEOContent = () => (
       calculatorType="max-borrowing"
       title="Check Borrowing by Lender"
       description="Each lender has different income multiples, LTV caps, and affordability criteria. Select a lender for a tailored estimate."
-    />
-  </section>
-);
-
-export const EquitySEOContent = () => (
-  <section className="mt-12 pt-10 border-t border-border space-y-8">
-    <div>
-      <h2 className="text-xl font-bold tracking-tight mb-3">How to Calculate Home Equity in the UK</h2>
-      <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
-        <p>
-          Your home equity is the difference between your property's current market value and your outstanding mortgage balance. If your home is worth £350,000 and you owe £200,000, you have £150,000 in equity — or about 43% of the property's value.
-        </p>
-        <p>
-          Equity grows in two ways: as you make mortgage repayments (reducing the loan balance) and as property prices rise (increasing the value). In the UK, average house prices have risen approximately 4–5% annually over the last 30 years, though this varies significantly by region and time period.
-        </p>
-        <p>
-          Knowing your equity is essential for remortgaging (lenders offer better rates at lower LTVs), releasing equity for home improvements, understanding your net proceeds if selling, or calculating whether you have enough for a second property deposit.
-        </p>
-      </div>
-    </div>
-
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">What Can You Do With Home Equity?</h2>
-      <div className="text-sm text-muted-foreground space-y-2 leading-relaxed">
-        <ul className="list-disc list-inside space-y-1.5">
-          <li><strong>Remortgage to a better rate</strong> — lower LTV bands (60%, 75%) unlock the cheapest mortgage deals.</li>
-          <li><strong>Release equity</strong> — remortgage for a higher amount to fund renovations, debt consolidation, or a deposit on a second property.</li>
-          <li><strong>Sell and downsize</strong> — know your net proceeds after selling costs (typically 2–3% agent fees + legal).</li>
-          <li><strong>Buy-to-let deposit</strong> — many BTL lenders require 25% deposit, so you need at least 25% of the target property's value in accessible equity.</li>
-          <li><strong>Equity loan repayment</strong> — if you used Help to Buy, you'll need to understand your current equity to plan the equity loan repayment.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">Frequently Asked Questions</h2>
-      <div className="rounded-2xl border border-border p-4">
-        <FAQItem
-          question="How much equity do I have in my home?"
-          answer="Enter your original purchase price, current property value, deposit, mortgage term, interest rate, and years owned into the calculator above. It calculates your outstanding balance using standard amortisation and shows your equity in pounds and as a percentage."
-        />
-        <FAQItem
-          question="How much equity do I need to remortgage?"
-          answer="Most lenders require at least 5–10% equity to remortgage (90–95% LTV). However, the best rates are available at 60% LTV or below. If you're in negative equity (owe more than the home is worth), you'll typically need to stay with your current lender or wait for values to recover."
-        />
-        <FAQItem
-          question="How much equity will I have in 5 years?"
-          answer="This depends on your repayment schedule and property value growth. On a £250,000 repayment mortgage at 4.5% over 25 years, you'd pay off roughly £30,000 in capital over 5 years. Add property appreciation (e.g. 3% p.a. = ~£45,000) and you could have ~£75,000 more equity than today."
-        />
-        <FAQItem
-          question="Can I release equity without selling my home?"
-          answer="Yes — remortgaging to a higher loan amount is the most common way to release equity. Some homeowners aged 55+ can also use lifetime mortgages (equity release). Both options let you access cash without selling, though they increase your debt."
-        />
-        <FAQItem
-          question="How do I calculate equity in my house after renovations?"
-          answer="Update the 'current property value' field to reflect the post-renovation value (a local estate agent can provide a free valuation). Your equity is then: new value minus outstanding mortgage. Renovations that add more value than they cost create instant equity."
-        />
-        <FAQItem
-          question="What is loan-to-value (LTV) and why does it matter?"
-          answer="LTV is your outstanding mortgage as a percentage of your property's value. Lower LTV means more equity and unlocks better mortgage rates. For example, 60% LTV means you own 40% of your home's value outright. Each 5% LTV improvement typically reduces available rates by 0.1–0.2%."
-        />
-      </div>
-    </div>
-
-    <LenderLinkGrid
-      calculatorType="equity"
-      title="Equity Calculator by Lender"
-      description="See how your equity position compares against specific lender LTV bands and remortgage thresholds."
     />
   </section>
 );
