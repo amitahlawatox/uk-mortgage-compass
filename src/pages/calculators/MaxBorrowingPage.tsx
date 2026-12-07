@@ -18,7 +18,7 @@ import { RelatedCalculators } from "@/components/calculators/RelatedCalculators"
 import { LastUpdated } from "@/components/calculators/LastUpdated";
 import { UNIQUE_CONTENT_LENDERS } from "@/lib/uk/uniqueLenders";
 import { LenderInsight } from "@/components/lenders/LenderInsight";
-import { MaxBorrowingSEOContent } from "@/components/calculators/SEOContent";
+import { BorrowingGuideContent } from "@/components/calculators/BorrowingGuideContent";
 
 const MaxBorrowingPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -59,10 +59,10 @@ const MaxBorrowingPage = () => {
   const lti = totalIncome > 0 ? result.maxBorrowing / totalIncome : 0;
   const title = lender
     ? `How much could ${lender.name} lend you?`
-    : "UK Mortgage Affordability";
+    : "UK Mortgage Borrowing Estimate";
   const intro = lender
     ? `Explore a borrowing scenario for ${lender.name} using income, outgoings and deposit size. The prefilled rate is an example, not ${lender.name}'s current rate or an eligibility decision. The estimate does not apply this lender's product-specific LTV limits.`
-    : "Lender-style 4.5x income multiplier plus a disposable-income check and a +3% interest rate stress test. See your maximum borrowing and the property price you can target.";
+    : "Explore an illustrative borrowing scenario using a 4.5x gross-income cap and simplified budget check. This is not a lender affordability assessment or a mortgage offer.";
   const pagePath = city ? `calculators/max-borrowing/${city.slug}` : lender ? `calculators/max-borrowing/${lender.slug}` : "calculators/max-borrowing";
   const canonicalUrl = `https://repaywise.co.uk/${pagePath}`;
   const seoTitle = city ? `${city.name} Maximum Borrowing Calculator | RepayWise` : lender
@@ -72,7 +72,7 @@ const MaxBorrowingPage = () => {
     ? `Explore an illustrative borrowing estimate for ${city.name} using your own income, outgoings and deposit. Confirm eligibility with a lender.`
     : lender
     ? `Explore an illustrative borrowing estimate for a ${lender.name} mortgage using income, outgoings and deposit. Confirm eligibility with the lender.`
-    : "Enter your income, deposit and outgoings — see the maximum mortgage you could get. UK lender-style 4.5× multiplier with stress test. Free, no login.";
+    : "Explore how income, committed outgoings, rate and deposit change a modelled borrowing limit. Learn what this simplified estimate misses before speaking to a lender.";
 
   return (
     <CalculatorShell
@@ -146,23 +146,24 @@ const MaxBorrowingPage = () => {
               <Calculator className="size-4 text-accent" />
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">3. Mortgage assumptions</p>
             </div>
-            <SliderField label="Product rate" suffix="%" value={rate} min={0.5} max={12} step={0.05} decimals={2} onChange={setRate} />
+            <SliderField label="Illustrative annual mortgage rate" suffix="%" value={rate} min={0.5} max={12} step={0.05} decimals={2} onChange={setRate} />
             <SliderField label="Term (years)" value={term} min={5} max={40} step={1} onChange={setTerm} />
           </div>
         </div>
 
         <div className="lg:col-span-3 space-y-4">
           <div className="glass-card rounded-2xl p-6 bg-gradient-to-br from-accent/10 to-transparent border-accent/30">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent mb-2">Maximum you could borrow</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-accent mb-2">Modelled borrowing limit</p>
             <p className="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums">{formatGBP(result.maxBorrowing)}</p>
             <p className="text-xs text-muted-foreground mt-2">
-              Property price you can target: <span className="font-semibold text-foreground">{formatGBP(result.maxPropertyValue)}</span> · Loan-to-income {lti.toFixed(2)}x
+              Before-cost property-price illustration: <span className="font-semibold text-foreground">{formatGBP(result.maxPropertyValue)}</span> · Loan-to-income {lti.toFixed(2)}x
             </p>
+            <p className="text-xs text-primary-foreground/70 mt-2">This is not an offer. Tax, fees, essential household spending, credit and lender criteria are not fully assessed.</p>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
-            <BigStat label="Monthly EMI at this loan" value={formatGBP(result.monthlyPayment, { decimals: 2 })} highlight />
-            <BigStat label={`Stressed EMI at ${(rate + 3).toFixed(2)}%`} value={formatGBP(result.monthlyPaymentStressed, { decimals: 2 })} />
+            <BigStat label="Modelled monthly payment" value={formatGBP(result.monthlyPayment, { decimals: 2 })} highlight />
+            <BigStat label={`Payment at ${(rate + 3).toFixed(2)}% scenario rate`} value={formatGBP(result.monthlyPaymentStressed, { decimals: 2 })} />
           </div>
 
           <div className={`glass-card rounded-2xl p-5 flex items-start gap-3 ${result.passesStressTest ? "border-success/40" : "border-destructive/40"}`}>
@@ -173,16 +174,14 @@ const MaxBorrowingPage = () => {
             )}
             <div className="text-xs">
               <p className="font-semibold text-sm">
-                {result.passesStressTest ? "Passes typical lender stress test" : "Fails +3% stress test - reduce loan or increase income"}
+                {result.passesStressTest ? "Within this model's +3 point budget check" : "Above this model's +3 point budget check"}
               </p>
-              <ul className="text-muted-foreground mt-1 space-y-0.5">
-                {result.notes.map((note, index) => <li key={index}>- {note}</li>)}
-              </ul>
+              <p className="text-muted-foreground mt-1">The check uses an illustrative 45% share of gross monthly income after the committed outgoings entered. Lenders use their own affordability rules; this result does not predict their decision.</p>
             </div>
           </div>
 
           <ShareCalculation
-            title="UK Mortgage Affordability"
+            title="Illustrative UK Mortgage Borrowing"
             calculator="affordability"
             intro={`Income ${formatGBP(totalIncome)} · Deposit ${formatGBP(deposit)} · Rate ${rate.toFixed(2)}%`}
             summary={[
@@ -190,18 +189,18 @@ const MaxBorrowingPage = () => {
               { label: "Monthly outgoings", value: formatGBP(expenditure) },
               { label: "Deposit", value: formatGBP(deposit) },
               { label: "Rate · Term", value: `${rate.toFixed(2)}% · ${term} years` },
-              { label: "Maximum borrowing", value: formatGBP(result.maxBorrowing) },
-              { label: "Max property price", value: formatGBP(result.maxPropertyValue) },
-              { label: "Monthly EMI", value: formatGBP(result.monthlyPayment, { decimals: 2 }) },
-              { label: "Stressed EMI (+3%)", value: formatGBP(result.monthlyPaymentStressed, { decimals: 2 }) },
+              { label: "Modelled borrowing limit", value: formatGBP(result.maxBorrowing) },
+              { label: "Before-cost property price", value: formatGBP(result.maxPropertyValue) },
+              { label: "Modelled monthly payment", value: formatGBP(result.monthlyPayment, { decimals: 2 }) },
+              { label: "Payment at +3 point rate scenario", value: formatGBP(result.monthlyPaymentStressed, { decimals: 2 }) },
               { label: "Loan-to-income", value: `${lti.toFixed(2)}x` },
             ]}
           />
         </div>
       </div>
 
-      <LastUpdated date="4 June 2026" />
-      {!lender && !city && <MaxBorrowingSEOContent />}
+      <LastUpdated date="7 December 2026" />
+      {!lender && !city && <BorrowingGuideContent />}
       <RelatedCalculators currentPath={pagePath} lenderSlug={lender?.slug} lenderName={lender?.name} citySlug={city?.slug} cityName={city?.name} />
     </CalculatorShell>
   );
