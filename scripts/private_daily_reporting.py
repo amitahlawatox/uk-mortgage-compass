@@ -2,12 +2,14 @@
 """Daily aggregate GA4/GSC metrics -> private Google Sheet. No user-level data."""
 import os
 import sys
+import time
 from datetime import datetime, timedelta
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 import google.auth
 from google.auth.transport.requests import AuthorizedSession
+from requests.exceptions import RequestException
 
 SCOPES = [
     "https://www.googleapis.com/auth/analytics.readonly",
@@ -19,6 +21,19 @@ HEADER = [
     "GSC date (UK)", "Google clicks", "Impressions", "CTR (%)",
     "Average position", "GSC status", "Updated at (UK)",
 ]
+TRANSIENT_STATUSES = {429, 500, 502, 503, 504}
+READ_ONLY_POST_LABELS = {"GA4 report", "GSC report", "Search Console URL inspection"}
+
+
+class ApiHttpError(RuntimeError):
+    def __init__(self, label, status_code):
+        self.status_code = status_code
+        super().__init__(f"{label}: HTTP {status_code}; check API access and configuration")
+
+
+class ApiTransportError(RuntimeError):
+    def __init__(self, label):
+        super().__init__(f"{label}: request failed; check API access and configuration")
 
 
 def required(name):
@@ -29,15 +44,51 @@ def required(name):
 
 
 def request_json(session, method, url, label, *, json_body=None, params=None):
-    response = session.request(
-        method, url, json=json_body, params=params, timeout=40,
+    # Sheets append and batchUpdate POSTs are not safe to repeat: a server may
+    # commit the write before returning a 5xx. Callers reconcile those by key.
+    retryable = method in {"GET", "PUT"} or (
+        method == "POST" and label in READ_ONLY_POST_LABELS
     )
-    if not response.ok:
-        # Do not copy private API response bodies into a public Actions log.
-        raise RuntimeError(
-            f"{label}: HTTP {response.status_code}; check API access and configuration"
-        )
-    return response.json()
+    attempts = 4 if retryable else 1
+    for attempt in range(attempts):
+        try:
+            response = session.request(
+                method, url, json=json_body, params=params, timeout=40,
+            )
+        except RequestException as exc:
+            if attempt + 1 < attempts:
+                time.sleep(2 ** attempt)
+                continue
+            raise ApiTransportError(label) from exc
+        if response.ok:
+            return response.json()
+        if response.status_code in TRANSIENT_STATUSES and attempt + 1 < attempts:
+            time.sleep(2 ** attempt)
+            continue
+        # Never copy private API response bodies into a public Actions log.
+        raise ApiHttpError(label, response.status_code)
+
+
+def append_with_reconciliation(session, url, label, row, find_existing, update_existing):
+    """Retry an uncertain Sheets append only after looking up its unique row key."""
+    for attempt in range(3):
+        try:
+            request_json(
+                session, "POST", url, label,
+                params={"valueInputOption": "RAW", "insertDataOption": "INSERT_ROWS"},
+                json_body={"values": [row]},
+            )
+            return "appended"
+        except (ApiHttpError, ApiTransportError) as exc:
+            if isinstance(exc, ApiHttpError) and exc.status_code not in TRANSIENT_STATUSES:
+                raise
+            time.sleep(2 ** attempt)
+            position = find_existing()
+            if position:
+                update_existing(position)
+                return "updated"
+            if attempt == 2:
+                raise
 
 
 def ga4_metrics(session, property_id, day):
@@ -112,13 +163,25 @@ def save_daily_row(session, sheet_id, tab, row):
         )
         return "updated"
 
-    request_json(
-        session, "POST", sheet_url(sheet_id, f"'{tab}'!A:K") + ":append",
-        "Append daily row",
-        params={"valueInputOption": "RAW", "insertDataOption": "INSERT_ROWS"},
-        json_body={"values": [row]},
+    def find_existing():
+        current = request_json(
+            session, "GET", sheet_url(sheet_id, column),
+            "Read report dates", params={"valueRenderOption": "FORMATTED_VALUE"},
+        )
+        current_dates = [x[0] if x else "" for x in current.get("values", [])]
+        return current_dates.index(row[0]) + 1 if row[0] in current_dates else None
+
+    def update_existing(position):
+        request_json(
+            session, "PUT", sheet_url(sheet_id, f"'{tab}'!A{position}:K{position}"),
+            "Update daily row", params={"valueInputOption": "RAW"},
+            json_body={"values": [row]},
+        )
+
+    return append_with_reconciliation(
+        session, sheet_url(sheet_id, f"'{tab}'!A:K") + ":append",
+        "Append daily row", row, find_existing, update_existing,
     )
-    return "appended"
 
 
 def main():
@@ -134,23 +197,25 @@ def main():
         raise RuntimeError("SEO_SHEET_TAB must not contain an apostrophe")
 
     now = datetime.now(ZoneInfo("Europe/London"))
-    ga4_day = (now.date() - timedelta(days=1)).isoformat()
-    # Search Console data is typically delayed by multiple days.
-    gsc_day = (now.date() - timedelta(days=3)).isoformat()
-
     credentials, _ = google.auth.default(scopes=SCOPES)
     session = AuthorizedSession(credentials)
-    ga4 = ga4_metrics(session, ga4_property, ga4_day)
-    gsc = gsc_metrics(session, site_url, gsc_day)
-    row = [ga4_day, *ga4, gsc_day, *gsc, now.isoformat(timespec="seconds")]
-    action = save_daily_row(session, sheet_id, tab, row)
+    # Recheck the previous three GA4 dates so a missed run is backfilled.
+    # Pair each with GSC data two days older; the newest GSC date is still
+    # three days before today to account for Search Console reporting lag.
+    for days_ago in (3, 2, 1):
+        ga4_day = (now.date() - timedelta(days=days_ago)).isoformat()
+        gsc_day = (now.date() - timedelta(days=days_ago + 2)).isoformat()
+        ga4 = ga4_metrics(session, ga4_property, ga4_day)
+        gsc = gsc_metrics(session, site_url, gsc_day)
+        row = [ga4_day, *ga4, gsc_day, *gsc, now.isoformat(timespec="seconds")]
+        save_daily_row(session, sheet_id, tab, row)
 
     # Public Actions repository: print operational status ONLY, not metrics.
-    print(f"Private daily GA4/GSC sheet report {action}; no metrics logged.")
+    print("Private daily GA4/GSC sheet report updated for three days; no metrics logged.")
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write("## Private RepayWise daily report\n\n")
-            f.write(f"Daily aggregate metrics {action} to the private spreadsheet.\n")
+            f.write("Recent daily aggregate metrics reconciled to the private spreadsheet.\n")
             f.write("Numbers intentionally omitted from this public GitHub repository.\n")
 
 

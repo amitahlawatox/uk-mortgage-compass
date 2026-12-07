@@ -8,6 +8,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).parent))
 
 import private_index_inspection as inspection
+import private_daily_reporting as reporting
 
 
 class SaveRowsTests(unittest.TestCase):
@@ -27,7 +28,8 @@ class SaveRowsTests(unittest.TestCase):
             ["2026-11-04", "https://repaywise.co.uk/", *([""] * 8)],
             ["2026-11-04", "https://repaywise.co.uk/guides", *([""] * 8)],
         ]
-        with patch.object(inspection, "request_json", side_effect=fake_request):
+        with patch.object(inspection, "request_json", side_effect=fake_request), \
+             patch.object(reporting, "request_json", side_effect=fake_request):
             inspection.save_rows(None, "sheet-id", "SEO Crawl", rows)
 
         writes = [(method, label) for method, _url, label, _kw in calls if method != "GET"]
