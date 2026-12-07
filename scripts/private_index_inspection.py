@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 import google.auth
 from google.auth.transport.requests import AuthorizedSession
 
-from private_daily_reporting import request_json, required, sheet_url
+from private_daily_reporting import append_with_reconciliation, request_json, required, sheet_url
 
 SCOPES = [
     "https://www.googleapis.com/auth/webmasters.readonly",
@@ -110,11 +110,26 @@ def save_rows(session, sheet_id, tab, rows):
                 json_body={"values": [row]},
             )
         else:
-            request_json(
-                session, "POST", sheet_url(sheet_id, f"'{tab}'!A:J") + ":append",
-                "Append private inspection row",
-                params={"valueInputOption": "RAW", "insertDataOption": "INSERT_ROWS"},
-                json_body={"values": [row]},
+            def find_existing():
+                current = request_json(
+                    session, "GET", sheet_url(sheet_id, column),
+                    "Read inspection dates", params={"valueRenderOption": "FORMATTED_VALUE"},
+                )
+                for index, value in enumerate(current.get("values", []), start=1):
+                    if len(value) >= 2 and (value[0], value[1]) == (row[0], row[1]):
+                        return index
+                return None
+
+            def update_existing(position):
+                request_json(
+                    session, "PUT", sheet_url(sheet_id, f"'{tab}'!A{position}:J{position}"),
+                    "Update private inspection row",
+                    params={"valueInputOption": "RAW"}, json_body={"values": [row]},
+                )
+
+            append_with_reconciliation(
+                session, sheet_url(sheet_id, f"'{tab}'!A:J") + ":append",
+                "Append private inspection row", row, find_existing, update_existing,
             )
 
 
