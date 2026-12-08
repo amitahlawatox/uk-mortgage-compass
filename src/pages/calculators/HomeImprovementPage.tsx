@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { HomeImprovementSEOContent } from "@/components/calculators/SEOContent";
+import { HomeImprovementGuideContent } from "@/components/calculators/HomeImprovementGuideContent";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
 import { SEO } from "@/components/SEO";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
@@ -8,7 +8,6 @@ import { LastUpdated } from "@/components/calculators/LastUpdated";
 import { formatGBP } from "@/lib/finance/decimal";
 import { calculateRepayment } from "@/lib/finance/repayment";
 import { SliderField, BigStat } from "@/pages/calculators/RepaymentPage";
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } from "recharts";
 import { Hammer, Landmark, Scale } from "lucide-react";
 
 const HomeImprovementPage = () => {
@@ -57,27 +56,14 @@ const HomeImprovementPage = () => {
   const cheaper = personalLoanTotalCost < remortgageTotalCost ? "loan" : "remortgage";
   const saving = Math.abs(personalLoanTotalCost - remortgageTotalCost);
 
-  const chartData = useMemo(() => [
-    {
-      name: "Monthly payment",
-      "Personal loan": combinedMonthly,
-      "Remortgage": remortgageMonthly,
-    },
-    {
-      name: "Total cost of improvement",
-      "Personal loan": personalLoanTotalCost,
-      "Remortgage": remortgageTotalCost,
-    },
-  ], [combinedMonthly, remortgageMonthly, personalLoanTotalCost, remortgageTotalCost]);
-
   const pagePath = "calculators/home-improvement";
-  const seoTitle = "Home Improvement Loan vs Remortgage Illustration | RepayWise";
+  const seoTitle = "Home Improvement Loan vs Mortgage Borrowing | RepayWise";
   const seoDescription = "Model monthly payments and interest for a personal loan against adding borrowing to a mortgage. Check the rate and term assumptions before comparing actual quotes.";
 
   return (
     <CalculatorShell
       eyebrow="Home Improvement"
-      title="Loan vs Remortgage: Model the Borrowing Cost"
+      title="Personal loan vs adding to your mortgage"
       intro="Compare a personal loan with adding your project cost to a mortgage under simplified, constant-rate assumptions. Check fees, charges and your actual lender terms before deciding."
       leadCalculator="home-improvement"
     >
@@ -122,7 +108,7 @@ const HomeImprovementPage = () => {
               <Scale className="size-4 text-accent" />
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">3. Personal loan option</p>
             </div>
-            <SliderField label="Loan APR" suffix="%" value={loanRate} min={2} max={30} step={0.1} decimals={1} onChange={setLoanRate} />
+            <SliderField label="Loan annual interest rate (excluding fees)" suffix="%" value={loanRate} min={2} max={30} step={0.1} decimals={1} onChange={setLoanRate} />
             <SliderField label="Loan term (years)" value={loanTerm} min={1} max={10} step={1} onChange={setLoanTerm} />
           </div>
         </div>
@@ -142,18 +128,21 @@ const HomeImprovementPage = () => {
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
               {cheaper === "remortgage"
-                ? `With the entered rates held constant and no fees, adding ${formatGBP(improvementCost)} to the mortgage adds ${formatGBP(remortgageExtraMonthly)} per month over ${mortgageTerm} years, compared with ${formatGBP(personalLoanMonthly)} per month for the ${loanTerm}-year loan. Actual remortgage costs may differ.`
+                ? `With the entered rates held constant and no fees, adding ${formatGBP(improvementCost)} to the mortgage adds ${formatGBP(remortgageExtraMonthly)} per month over ${mortgageTerm} years, compared with ${formatGBP(personalLoanMonthly)} per month for the ${loanTerm}-year loan. Actual mortgage borrowing costs may differ.`
                 : `With the entered rates held constant and no fees, the ${loanTerm}-year personal loan adds ${formatGBP(personalLoanMonthly)} per month, compared with ${formatGBP(remortgageExtraMonthly)} per month for extra mortgage borrowing over ${mortgageTerm} years. Actual offers may differ.`
               }
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <BigStat label="Loan monthly (total)" value={formatGBP(combinedMonthly)} />
-            <BigStat label="Remortgage monthly" value={formatGBP(remortgageMonthly)} highlight={cheaper === "remortgage"} />
-            <BigStat label="Loan total cost" value={formatGBP(personalLoanTotalCost)} highlight={cheaper === "loan"} />
-            <BigStat label="Remortgage total cost" value={formatGBP(remortgageTotalCost)} />
+            <BigStat label="Mortgage + personal loan monthly" value={formatGBP(combinedMonthly)} />
+            <BigStat label="Mortgage monthly (total)" value={formatGBP(remortgageMonthly)} highlight={cheaper === "remortgage"} />
+            <BigStat label="Personal loan total cost" value={formatGBP(personalLoanTotalCost)} highlight={cheaper === "loan"} />
+            <BigStat label="Mortgage cost (extra borrowing)" value={formatGBP(remortgageTotalCost)} />
           </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            These lifetime totals use different repayment terms and exclude fees. Compare the debt still owed at the same future date before deciding whether lower monthly payments suit you.
+          </p>
 
           {/* Detail cards */}
           <div className="grid grid-cols-2 gap-4">
@@ -161,38 +150,21 @@ const HomeImprovementPage = () => {
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Personal Loan</p>
               <p className="text-sm"><span className="text-muted-foreground">Monthly:</span> <span className="font-semibold tabular-nums">{formatGBP(personalLoanMonthly)}</span></p>
               <p className="text-sm"><span className="text-muted-foreground">Interest paid:</span> <span className="font-semibold tabular-nums">{formatGBP(personalLoan.totalInterest)}</span></p>
-              <p className="text-sm"><span className="text-muted-foreground">Debt-free in:</span> <span className="font-semibold">{loanTerm} years</span></p>
+              <p className="text-sm"><span className="text-muted-foreground">Personal loan repaid in:</span> <span className="font-semibold">{loanTerm} years</span></p>
             </div>
             <div className="glass-card rounded-2xl p-5 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Remortgage</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Added to mortgage</p>
               <p className="text-sm"><span className="text-muted-foreground">Extra monthly:</span> <span className="font-semibold tabular-nums">{formatGBP(remortgageExtraMonthly)}</span></p>
               <p className="text-sm"><span className="text-muted-foreground">Extra interest:</span> <span className="font-semibold tabular-nums">{formatGBP(remortgageExtraInterest)}</span></p>
               <p className="text-sm"><span className="text-muted-foreground">Spread over:</span> <span className="font-semibold">{mortgageTerm} years</span></p>
             </div>
           </div>
 
-          {/* Chart */}
-          <div className="glass-card rounded-2xl p-6">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">Cost comparison</p>
-            <div className="h-52">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} barGap={4}>
-                  <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} tickFormatter={(v: number) => `£${(v / 1000).toFixed(0)}k`} />
-                  <Tooltip formatter={(value: number) => formatGBP(value)} />
-                  <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="Personal loan" fill="hsl(var(--accent-secondary))" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Remortgage" fill="hsl(var(--accent))" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-
           <RelatedCalculators currentPath="/calculators/home-improvement" />
-          <LastUpdated date="4 June 2026" />
+          <LastUpdated date="8 December 2026" />
         </div>
       </div>
-          <HomeImprovementSEOContent />
+          <HomeImprovementGuideContent />
     </CalculatorShell>
   );
 };

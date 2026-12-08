@@ -8,6 +8,7 @@ const path = "/guides/interest-only-vs-repayment-mortgage";
 const repaymentOptions = "https://www.moneyhelper.org.uk/en/homes/buying-a-home/mortgage-repayment-options";
 const interestOnlyPlan = "https://www.moneyhelper.org.uk/en/homes/buying-a-home/ways-of-repaying-an-interest-only-mortgage";
 const fcaSupport = "https://www.fca.org.uk/news/statements/guidance-firms-supporting-mortgage-borrowers-rising-cost-living";
+const fcaPartAndPart = "https://www.fca.org.uk/publication/discussion/dp25-2.pdf#page=21";
 
 const SourceLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <a className="text-accent underline" href={href} target="_blank" rel="noopener noreferrer">{children}</a>
@@ -26,7 +27,7 @@ const InterestOnlyVsRepaymentGuidePage = () => (
         description: "A UK decision guide to mortgage repayment type, end-of-term capital and repayment plans.",
         url: `https://repaywise.co.uk${path}`,
         datePublished: "2026-11-19",
-        dateModified: "2026-11-19",
+        dateModified: "2026-12-08",
         author: { "@type": "Organization", name: "RepayWise", url: "https://repaywise.co.uk" },
         publisher: { "@type": "Organization", name: "RepayWise", url: "https://repaywise.co.uk" },
       }}
@@ -54,11 +55,12 @@ const InterestOnlyVsRepaymentGuidePage = () => (
             loan. Before comparing products, put a value and a date on the capital you must
             repay. A credible plan matters as much as an affordable payment today.
           </p>
-          <p className="mt-4 text-sm text-muted-foreground">Published and sources checked 19 November 2026</p>
+          <p className="mt-4 text-sm text-muted-foreground">Published 19 November 2026 · Updated and sources checked 8 December 2026</p>
         </header>
 
         <nav aria-label="On this page" className="flex flex-wrap gap-3 text-sm">
           <a className="text-accent underline" href="#comparison">Worked comparison</a>
+          <a className="text-accent underline" href="#part-and-part">Part-and-part example</a>
           <a className="text-accent underline" href="#plan">Repayment plan</a>
           <a className="text-accent underline" href="#existing">Existing interest-only loan</a>
           <a className="text-accent underline" href="#questions">Decision checklist</a>
@@ -125,6 +127,33 @@ const InterestOnlyVsRepaymentGuidePage = () => (
             returns can rise or fall, charges and tax may apply, and a lender may not accept
             a proposed strategy. Use the <Link className="text-accent underline" to="/calculators/interest-only">interest-only calculator</Link>{" "}
             with your actual loan and rate, then test the separate capital plan in its own right.
+          </p>
+        </section>
+
+        <section id="part-and-part" className="space-y-3 scroll-mt-24">
+          <h2 className="text-2xl font-semibold">What if only part of the mortgage is interest-only?</h2>
+          <p>
+            A part-and-part mortgage combines a repayment portion with an interest-only
+            portion. It can reduce the required monthly mortgage payment without removing
+            the need to clear the interest-only capital. The FCA describes this structure
+            and says the remaining capital is due at the end of the term. Lenders decide
+            whether they offer it and what repayment strategy they will accept.
+          </p>
+          <p>
+            For an illustration, split the same £250,000 loan into £150,000 on repayment
+            and £100,000 interest-only. At the same hypothetical 4.5% annual rate for
+            25 years, the repayment portion costs about <strong>£833.75 a month</strong>
+            and the interest-only portion <strong>£375 a month</strong>. Combined, that is
+            about <strong>£1,208.75 a month</strong>, between the two payments in the table
+            above. If the assumptions hold and payments are made as scheduled, the
+            £150,000 portion clears, but <strong>£100,000 remains due</strong> at term end.
+            Fees, separate rates for the two portions and the cost of a capital plan are
+            excluded. This is not a product quote or an eligibility assessment.
+          </p>
+          <p>
+            Ask for the split, rate and term of each portion in writing. The critical
+            question is how the remaining £100,000 would be funded, not just whether the
+            monthly payment fits today's budget. See <SourceLink href={fcaPartAndPart}>the FCA's explanation of part-and-part mortgages</SourceLink>.
           </p>
         </section>
 
@@ -201,10 +230,11 @@ const InterestOnlyVsRepaymentGuidePage = () => (
 
         <footer className="space-y-2 rounded-2xl border p-5 text-sm text-muted-foreground">
           <p>
-            <strong>Primary sources checked 19 November 2026:</strong>{" "}
+            <strong>Primary sources checked 8 December 2026:</strong>{" "}
             <SourceLink href={repaymentOptions}>MoneyHelper on repayment types</SourceLink>,{" "}
             <SourceLink href={interestOnlyPlan}>MoneyHelper on interest-only repayment plans</SourceLink>{" "}
-            and <SourceLink href={fcaSupport}>FCA guidance on mortgage payment changes</SourceLink>.
+            <SourceLink href={fcaSupport}>FCA guidance on mortgage payment changes</SourceLink>, and{" "}
+            <SourceLink href={fcaPartAndPart}>FCA discussion of part-and-part mortgages</SourceLink>.
           </p>
           <p>
             General UK information, not personal mortgage, investment or tax advice. The

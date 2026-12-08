@@ -237,7 +237,7 @@ const ForBrokersPage = () => (
 
         {/* TRUST */}
         <div className="mt-8 flex flex-wrap gap-6 justify-center text-xs text-muted-foreground">
-          {["No email required", "No phone number", "No data captured", "Not affiliated with any bank", "Free forever"].map((t) => (
+          {["No email required", "No phone number", "Calculator inputs stay in browser", "Not affiliated with any bank", "Free to use"].map((t) => (
             <span key={t} className="flex items-center gap-1.5">
               <CheckCircle className="size-3 text-accent" /> {t}
             </span>

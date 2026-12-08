@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { RemortgageSEOContent } from "@/components/calculators/SEOContent";
+import { RemortgageGuideContent } from "@/components/calculators/RemortgageGuideContent";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
 import { SEO } from "@/components/SEO";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
@@ -178,10 +178,10 @@ const RemortgagePage = () => {
           </section>
 
           <RelatedCalculators currentPath="/calculators/remortgage" />
-          <LastUpdated date="23 November 2026" />
+          <LastUpdated date="8 December 2026" />
         </div>
       </div>
-          <RemortgageSEOContent />
+          <RemortgageGuideContent />
     </CalculatorShell>
   );
 };

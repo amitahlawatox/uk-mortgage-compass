@@ -39,7 +39,7 @@ const promises = [
   },
   {
     icon: BadgePoundSterling,
-    title: "Free forever",
+    title: "Free to use",
     text: "No freemium. No trial. No premium tier. Every calculator, every lender, every city — free.",
   },
 ];

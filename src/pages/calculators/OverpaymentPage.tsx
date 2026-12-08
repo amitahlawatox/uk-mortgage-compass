@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { OverpaymentSEOContent } from "@/components/calculators/SEOContent";
+import { OverpaymentGuideContent } from "@/components/calculators/OverpaymentGuideContent";
 import { CurrencyInput } from "@/components/ui/CurrencyInput";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Area, AreaChart, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -141,8 +141,8 @@ const OverpaymentPage = () => {
   const seoDescription = city
     ? `Model mortgage overpayments in ${city.name} using your own loan balance, rate and lender terms. Check your overpayment allowance before paying extra.`
     : lender
-    ? `How much interest would you save overpaying your ${lender.name} mortgage by £100-500/month? Free calculator — see years saved and total interest cut instantly.`
-    : "Enter your balance and overpayment amount — see exactly how much interest you save and how many years you cut. Free UK mortgage overpayment calculator, no login needed.";
+    ? `Estimate how extra payments could change interest and your repayment date on a ${lender.name} mortgage. Check your own deal's allowance and charges.`
+    : "Model how monthly or one-off mortgage overpayments could affect interest and the repayment date. Check your lender's allowance and charges.";
 
   return (
     <CalculatorShell
@@ -224,14 +224,14 @@ const OverpaymentPage = () => {
         <div className="lg:col-span-3 space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="glass-card rounded-2xl p-5">
-              <p className="text-[10px] uppercase tracking-widest font-semibold text-muted-foreground mb-2">Current EMI</p>
+              <p className="text-[10px] uppercase tracking-widest font-semibold text-muted-foreground mb-2">Scheduled monthly payment</p>
               <p className="text-2xl sm:text-3xl font-bold tabular-nums tracking-tight">{formatGBP(baseEmi, { decimals: 2 })}</p>
               <p className="text-[11px] text-muted-foreground mt-1">Contractual monthly payment</p>
             </div>
             <div className="rounded-2xl p-5 bg-primary text-primary-foreground shadow-glow-cyan">
-              <p className="text-[10px] uppercase tracking-widest font-semibold text-primary-foreground/60 mb-2">Effective monthly outlay</p>
+              <p className="text-[10px] uppercase tracking-widest font-semibold text-primary-foreground/60 mb-2">Average monthly outlay in this model</p>
               <p className="text-2xl sm:text-3xl font-bold tabular-nums tracking-tight">{formatGBP(effectiveMonthly, { decimals: 2 })}</p>
-              <p className="text-[11px] text-primary-foreground/60 mt-1">EMI plus averaged extra payments</p>
+              <p className="text-[11px] text-primary-foreground/60 mt-1">Scheduled payment plus extras averaged across the modelled term; actual payment dates differ</p>
             </div>
           </div>
 
@@ -273,13 +273,13 @@ const OverpaymentPage = () => {
             </div>
           </div>
 
-          {monthlyOver > 0 || lumpSum > 0 ? (
+          {monthlyOver > 0 || quarterlyOver > 0 || annualOver > 0 || lumpSum > 0 ? (
             <div className="rounded-2xl bg-primary text-primary-foreground p-5 sm:p-6 shadow-glow-cyan">
               <p className="text-[10px] uppercase tracking-widest font-semibold text-primary-foreground/60 mb-1">
                 Your overpayment breakdown
               </p>
               <p className="text-2xl sm:text-3xl font-bold tabular-nums tracking-tight">
-                You save {formatGBP(Math.max(0, interestSaved))} in interest
+                Modelled interest saving: {formatGBP(Math.max(0, interestSaved))}
               </p>
               <div className="mt-4 grid sm:grid-cols-3 gap-4 text-xs">
                 <div>
@@ -298,14 +298,7 @@ const OverpaymentPage = () => {
                 </div>
               </div>
               <p className="mt-4 text-[11px] text-primary-foreground/60 leading-relaxed">
-                Based on your inputs, every £1 overpaid saves roughly{" "}
-                <strong className="text-primary-foreground">
-                  £
-                  {baseline.totalInterest > 0
-                    ? (interestSaved / Math.max(1, monthlyOver * accelerated.monthsTaken + lumpSum)).toFixed(2)
-                    : "0.00"}
-                </strong>{" "}
-                in future interest, assuming the rate stays at {rate.toFixed(2)}%.
+                This assumes the rate stays at {rate.toFixed(2)}%, the scheduled payment stays unchanged and your lender accepts the extra payments without a charge.
               </p>
             </div>
           ) : null}
@@ -317,8 +310,8 @@ const OverpaymentPage = () => {
             summary={[
               { label: "Loan amount", value: formatGBP(principal) },
               { label: "Rate · Term", value: `${rate.toFixed(2)}% · ${term} years` },
-              { label: "Current EMI", value: formatGBP(baseEmi, { decimals: 2 }) },
-              { label: "Effective monthly outlay", value: formatGBP(effectiveMonthly, { decimals: 2 }) },
+              { label: "Scheduled monthly payment", value: formatGBP(baseEmi, { decimals: 2 }) },
+              { label: "Average monthly outlay in model", value: formatGBP(effectiveMonthly, { decimals: 2 }) },
               ...(monthlyOver > 0 ? [{ label: "Monthly overpayment", value: formatGBP(monthlyOver) }] : []),
               ...(quarterlyOver > 0 ? [{ label: "Quarterly overpayment", value: formatGBP(quarterlyOver) }] : []),
               ...(annualOver > 0 ? [{ label: "Annual overpayment", value: formatGBP(annualOver) }] : []),
@@ -331,7 +324,7 @@ const OverpaymentPage = () => {
         </div>
       </div>
 
-      <LastUpdated date="30 April 2026" />
+      <LastUpdated date="8 December 2026" />
       <section className="mt-8 rounded-2xl border border-border p-5 text-sm">
         <h2 className="text-lg font-semibold">Check the rules before overpaying</h2>
         <p className="mt-2 text-muted-foreground">
@@ -342,7 +335,7 @@ const OverpaymentPage = () => {
         </p>
       </section>
       <RelatedCalculators currentPath={pagePath} lenderSlug={lender?.slug} lenderName={lender?.name} citySlug={city?.slug} cityName={city?.name} />
-          {!lender && !city && <OverpaymentSEOContent />}
+          {!lender && !city && <OverpaymentGuideContent />}
     </CalculatorShell>
   );
 };
