@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CurrencyInput } from "@/components/ui/CurrencyInput";
 import { Navigate, useParams } from "react-router-dom";
 import { Area, AreaChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { ArrowLeft, ArrowRight, Check, Crown, Home, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Home, Sparkles, TrendingUp } from "lucide-react";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
 import { LenderContextCard } from "@/components/lenders/LenderContextCard";
 import { SEO } from "@/components/SEO";
@@ -18,14 +18,14 @@ import { RelatedCalculators } from "@/components/calculators/RelatedCalculators"
 import { LastUpdated } from "@/components/calculators/LastUpdated";
 import { UNIQUE_CONTENT_LENDERS } from "@/lib/uk/uniqueLenders";
 import { LenderInsight } from "@/components/lenders/LenderInsight";
-import { RepaymentSEOContent } from "@/components/calculators/SEOContent";
+import { RepaymentGuideContent } from "@/components/calculators/RepaymentGuideContent";
 
 type Step = 0 | 1 | 2 | 3;
 
 const presets = [
-  { label: "First-time buyer", icon: Home, principal: 250_000, term: 30, blurb: "Typical UK FTB" },
-  { label: "Mover", icon: TrendingUp, principal: 450_000, term: 25, blurb: "Mid-market upsizer" },
-  { label: "Premium", icon: Crown, principal: 750_000, term: 25, blurb: "Higher-value home" },
+  { label: "£250k example", icon: Home, principal: 250_000, term: 30, blurb: "30-year loan" },
+  { label: "£450k example", icon: TrendingUp, principal: 450_000, term: 25, blurb: "25-year loan" },
+  { label: "£750k example", icon: Home, principal: 750_000, term: 25, blurb: "25-year loan" },
 ];
 
 const RepaymentPage = () => {
@@ -91,7 +91,7 @@ const RepaymentPage = () => {
     : "Mortgage Repayment Calculator";
   const intro = lender
     ? `Model monthly payments for a ${lender.name} mortgage. The prefilled interest rate is an editable example, not ${lender.name}'s current standard variable rate. Enter the rate and term from your own quote to compare scenarios.`
-    : "Three quick questions, one clear answer. We calculate your monthly payment using the standard amortisation formula in 28-digit decimal precision.";
+    : "Enter a loan amount, term and illustrative rate to model monthly repayments and total interest. Results are estimates; your lender will confirm your actual payments.";
   const pagePath = city ? `calculators/repayment/${city.slug}` : lender ? `calculators/repayment/${lender.slug}` : "calculators/repayment";
   const seoTitle = city
     ? `${city.name} Mortgage Repayment Calculator | RepayWise`
@@ -99,10 +99,10 @@ const RepaymentPage = () => {
     ? `${lender.name} Mortgage Calculator — Monthly Payment in Seconds`
     : "Mortgage Repayment Calculator UK — What’s My Monthly Payment?";
   const seoDescription = city
-    ? `Free mortgage repayment calculator for ${city.name}. See monthly payments, total interest and how overpayments save you money.`
+    ? `Free mortgage repayment calculator for ${city.name}. Model monthly payments and total interest using your own loan amount, rate and term.`
     : lender
-    ? `Enter your ${lender.name} mortgage amount and rate — see your exact monthly payment, total interest, and how much you’d save overpaying. Free, no login.`
-    : "Enter your mortgage amount, rate and term — see your exact monthly payment and total interest cost. Free UK calculator, no login needed.";
+    ? `Enter your ${lender.name} mortgage amount, rate and term to estimate monthly repayments and total interest. Free, no login.`
+    : "Enter your mortgage amount, rate and term to estimate monthly repayments and total interest. Free UK calculator, no login needed.";
 
   return (
     <CalculatorShell
@@ -330,8 +330,8 @@ const RepaymentPage = () => {
           {step === 2 && (
             <StepPane
               eyebrow="Step 3 of 3"
-              question="What interest rate do you expect?"
-              hint="Enter the rate from a current lender illustration. We also show what a 1% rise would mean."
+              question="What annual rate do you want to model?"
+              hint="Use a rate from a lender illustration if you have one. We also compare a rate one percentage point higher from the start."
             >
               <div className="grid grid-cols-4 gap-2 mb-6">
                 {[3.5, 4.0, 4.5, 5.0, 5.5, 6.0].map((currentRate) => (
@@ -373,7 +373,7 @@ const RepaymentPage = () => {
                   </p>
                   <div className="mt-4 pt-4 border-t border-primary-foreground/10 flex flex-wrap gap-x-8 gap-y-2 text-xs">
                     <span className="text-primary-foreground/60">
-                      If rates rise +1% →{" "}
+                      At a rate 1 point higher from the start →{" "}
                       <span className="text-primary-foreground font-semibold">
                         {formatGBP(stressed.monthlyPayment, { decimals: 2 })}/mo
                       </span>
@@ -468,7 +468,7 @@ const RepaymentPage = () => {
                     { label: "Term", value: `${term} years` },
                     { label: "Monthly payment", value: formatGBP(result.monthlyPayment, { decimals: 2 }) },
                     { label: "Total interest", value: formatGBP(result.totalInterest) },
-                    { label: "Stressed EMI (+1%)", value: formatGBP(stressed.monthlyPayment, { decimals: 2 }) },
+                    { label: "Payment at rate +1 point from start", value: formatGBP(stressed.monthlyPayment, { decimals: 2 }) },
                   ]}
                 />
               </div>
@@ -525,16 +525,16 @@ const RepaymentPage = () => {
               </div>
             </div>
             <div className="rounded-2xl bg-secondary p-4 text-xs text-muted-foreground leading-relaxed">
-              <span className="font-semibold text-foreground">RepayWise tip:</span> A 1% rate rise on this
-              loan adds {formatGBP(stressed.monthlyPayment - result.monthlyPayment, { decimals: 0 })}/mo.
-              Always stress-test your affordability.
+              <span className="font-semibold text-foreground">Rate comparison:</span> A rate one percentage point higher
+              for the full term adds {formatGBP(stressed.monthlyPayment - result.monthlyPayment, { decimals: 0 })}/mo in this model.
+              For a rate change later, use the remaining balance and term.
             </div>
           </div>
         </aside>
       </div>
 
-      <LastUpdated date="4 June 2026" />
-      {!lender && !city && <RepaymentSEOContent />}
+      <LastUpdated date="8 December 2026" />
+      {!lender && !city && <RepaymentGuideContent />}
       <RelatedCalculators currentPath={pagePath} lenderSlug={lender?.slug} lenderName={lender?.name} citySlug={city?.slug} cityName={city?.name} />
     </CalculatorShell>
   );
