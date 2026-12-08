@@ -8,7 +8,7 @@ const calculators = [
   {
     to: "/calculators/repayment",
     title: "Repayment",
-    blurb: "Three quick steps to your exact monthly payment, total interest and balance over time.",
+    blurb: "Estimate monthly payments and total interest from a loan amount, rate and term. Compare the lender illustration before committing.",
     icon: LineChart,
     accent: "none" as const,
   },
@@ -22,14 +22,14 @@ const calculators = [
   {
     to: "/calculators/overpayment",
     title: "Overpayment",
-    blurb: "See exactly how much interest and time you save with monthly or lump-sum overpayments.",
+    blurb: "Model how extra payments could change interest and the repayment date. Check your deal rules first.",
     icon: TrendingDown,
     accent: "lime" as const,
   },
   {
     to: "/calculators/max-borrowing",
     title: "Affordability",
-    blurb: "Lender-style 4.5× income multiplier with stress test — find out how much you can borrow.",
+    blurb: "Explore an illustrative borrowing range using income and commitments; a lender makes the actual affordability decision.",
     icon: Wallet,
     accent: "none" as const,
   },
@@ -50,7 +50,7 @@ const calculators = [
   {
     to: "/calculators/compare",
     title: "Compare Mortgages",
-    blurb: "Put two offers head-to-head: house price, deposit, APR, term and product fees — see which plan is genuinely cheaper.",
+    blurb: "Put two scenarios side by side, including rate, term and fees, then check what each lender illustration includes.",
     icon: Scale,
     accent: "cyan" as const,
   },
@@ -61,7 +61,7 @@ const Index = () => {
   <SiteShell>
     <SEO
       title="UK Mortgage Calculator | Stamp Duty, Repayment & Affordability — RepayWise"
-      description="Free UK mortgage calculators: monthly repayments, Stamp Duty (SDLT/LBTT/LTT), overpayment savings and affordability. Decimal-precision, FCA-aligned."
+      description="Free UK mortgage calculators for repayments, overpayments, property tax and borrowing scenarios. See assumptions and practical guides before comparing lender offers."
       path="/"
       jsonLd={{
         "@context": "https://schema.org",
@@ -79,7 +79,7 @@ const Index = () => {
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/30 mb-6 animate-fade-up">
           <span className="size-2 rounded-full bg-accent animate-pulse" />
           <span className="text-[11px] font-bold tracking-wider uppercase text-accent">
-            Free · No signup · No email · No phone · 100% independent
+            Free mortgage tools · No account or contact details needed
           </span>
         </div>
         <h1 className="text-5xl sm:text-7xl font-bold tracking-tight leading-[0.95] mb-6 animate-fade-up">
@@ -120,7 +120,7 @@ const Index = () => {
           </span>
           <span className="flex items-center gap-1.5 font-medium">
             <svg className="size-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-            Free forever
+            Free to use
           </span>
           <span className="flex items-center gap-1.5 font-medium">
             <svg className="size-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
@@ -153,8 +153,8 @@ const Index = () => {
                 Total Cost to Buy a Home
               </h2>
               <p className="text-sm sm:text-base text-primary-foreground/70 max-w-[60ch] leading-relaxed">
-                Property + deposit + stamp duty + monthly EMI + optional legal/survey/lender fees.
-                The full picture of cash you actually need before completion — in one calculator.
+                Put your deposit, property tax and selected buying costs alongside an estimated mortgage payment.
+                Check the assumptions against your actual quotes.
               </p>
             </div>
             <span className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-5 py-3 rounded-xl text-sm font-semibold group-hover:gap-3 transition-all shrink-0">
@@ -203,24 +203,30 @@ const Index = () => {
     </section>
 
     <section className="px-4 pb-24">
-      <div className="max-w-6xl mx-auto pt-12 border-t border-border grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        <Stat label="Core calculators" value="7" />
-        <Stat label="UK tax systems" value="3" />
-        <Stat label="Math precision" value="28 dp" />
-        <Stat label="Sign-up" value="Not needed" />
+      <div className="max-w-6xl mx-auto border-t border-border pt-12">
+        <h2 className="text-2xl font-bold tracking-tight">Start with the decision you need to make</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <div className="rounded-2xl border p-5">
+            <h3 className="font-semibold">Buying a home?</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Estimate the cash needed before completion, then test a monthly payment you could live with. A borrowing estimate is not a lender offer.</p>
+            <Link className="mt-3 inline-block text-sm font-semibold text-accent underline" to="/calculators/affordability">Plan the purchase costs</Link>
+          </div>
+          <div className="rounded-2xl border p-5">
+            <h3 className="font-semibold">Your deal is ending?</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Compare your current lender's new deal with changing lender, including fees, the remaining balance and the date each rate ends.</p>
+            <Link className="mt-3 inline-block text-sm font-semibold text-accent underline" to="/guides/fixed-rate-ending">Read the fixed-rate ending guide</Link>
+          </div>
+          <div className="rounded-2xl border p-5">
+            <h3 className="font-semibold">Have cash to spare?</h3>
+            <p className="mt-2 text-sm text-muted-foreground">See what an overpayment could change, then check your mortgage allowance and what savings you need to keep accessible.</p>
+            <Link className="mt-3 inline-block text-sm font-semibold text-accent underline" to="/guides/mortgage-overpayment-guide">Review the overpayment decision</Link>
+          </div>
+        </div>
+        <p className="mt-6 text-sm text-muted-foreground">Our calculators model your inputs in your browser. Results are estimates, not advice or a promise of approval. Read <Link className="text-accent underline" to="/methodology">how the calculations work</Link> and confirm rates, fees and property taxes with the relevant lender or authority.</p>
       </div>
     </section>
   </SiteShell>
   );
 };
-
-const Stat = ({ label, value }: { label: string; value: string }) => (
-  <div>
-    <div className="text-3xl sm:text-4xl font-bold tracking-tight tabular-nums">{value}</div>
-    <div className="text-xs uppercase tracking-widest text-muted-foreground mt-1 font-semibold">
-      {label}
-    </div>
-  </div>
-);
 
 export default Index;

@@ -49,42 +49,6 @@ export const LenderLinkGrid = ({ calculatorType, title, description }: LenderLin
   );
 };
 
-export const OverpaymentSEOContent = () => (
-  <section className="mt-12 pt-10 border-t border-border space-y-8">
-    <div>
-      <h2 className="text-xl font-bold tracking-tight mb-3">How Mortgage Overpayments Work in the UK</h2>
-      <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
-        <p>An overpayment is any amount you pay on top of your normal monthly mortgage payment. Because it comes straight off your outstanding balance, every pound you overpay removes all the future interest that balance would have accrued — which is why overpaying early in the term has such an outsized effect.</p>
-        <p>Most UK lenders let you overpay up to 10% of your outstanding balance each year without penalty while you are in a fixed-rate deal. Go above that limit and you may face an early repayment charge (ERC), typically 1–5% of the amount overpaid. On tracker and standard variable rate mortgages, unlimited overpayments are usually allowed — but always confirm your own lender's terms first.</p>
-        <p>Overpaying £150 a month on a £250,000 mortgage at 5% over 25 years can clear the loan several years early and save tens of thousands in interest. Enter your figures above to see the exact time and interest you would save.</p>
-      </div>
-    </div>
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">Overpay or Save? What to Consider</h2>
-      <div className="text-sm text-muted-foreground space-y-2 leading-relaxed">
-        <ul className="list-disc list-inside space-y-1.5">
-          <li><strong>Check your annual allowance</strong> — stay within the penalty-free limit (commonly 10%) unless you are on a variable rate.</li>
-          <li><strong>Keep an emergency fund</strong> — overpayments are hard to get back; don't overpay money you may need soon.</li>
-          <li><strong>Compare with savings rates</strong> — if a savings account pays more than your mortgage rate after tax, saving may win.</li>
-          <li><strong>Clear costlier debt first</strong> — credit cards and loans usually charge far more than a mortgage.</li>
-          <li><strong>Decide term vs payment</strong> — ask your lender to reduce the term (bigger interest saving) rather than lowering future payments.</li>
-        </ul>
-      </div>
-    </div>
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">Frequently Asked Questions</h2>
-      <div className="rounded-2xl border border-border p-4">
-        <FAQItem question="How much can I overpay my mortgage without penalty?" answer="Most UK lenders allow overpayments of up to 10% of the outstanding balance per year on fixed-rate deals without an early repayment charge. Tracker and variable-rate mortgages often allow unlimited overpayments. Always confirm your lender's exact allowance before overpaying." />
-        <FAQItem question="Is it better to overpay or reduce my mortgage term?" answer="Both save interest. Reducing the term locks in a commitment to higher payments and usually saves the most interest; regular overpayments keep flexibility because you can stop any time. If your budget is stable, cutting the term maximises savings." />
-        <FAQItem question="How much could I save by overpaying £100 a month?" answer="On a £200,000 mortgage at 5% over 25 years, overpaying £100/month saves roughly £25,000 in interest and clears the mortgage around 3 years early. Enter your own balance, rate and term above for a precise figure." />
-        <FAQItem question="Does overpaying reduce my monthly payment or my term?" answer="By default most lenders keep your term the same and reduce future interest, effectively shortening the term. You can usually ask them instead to lower your monthly payment. Tell your lender which outcome you want." />
-        <FAQItem question="What is an early repayment charge (ERC)?" answer="An ERC is a fee some lenders charge if you overpay above your allowance or repay the mortgage in full during a fixed deal. It is typically 1–5% of the amount and decreases over the deal period. Check your mortgage offer for the exact terms." />
-      </div>
-    </div>
-    <LenderLinkGrid calculatorType="overpayment" title="Overpayment Calculator by Lender" description="See overpayment guidance tailored to specific UK lenders and their typical allowances." />
-  </section>
-);
-
 export const AffordabilitySEOContent = () => (
   <section className="mt-12 pt-10 border-t border-border space-y-8">
     <div>
@@ -191,29 +155,6 @@ export const StampDutySEOContent = () => (
   </section>
 );
 
-export const RemortgageSEOContent = () => (
-  <section className="mt-12 pt-10 border-t border-border space-y-8">
-    <div>
-      <h2 className="text-xl font-bold tracking-tight mb-3">Compare a new mortgage with staying</h2>
-      <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
-        <p>A product transfer changes the deal with your current lender. Remortgaging to another lender replaces the mortgage. Check your contract's follow-on rate, deal end date and any early repayment charge before comparing offers.</p>
-        <p>Choose the same comparison period for both options. The calculator adds interest paid during that period and the new deal's upfront switching costs, then shows the balance still owed on each loan. Monthly payments alone can mislead when one term is longer: paying less each month may leave more debt.</p>
-        <p>Enter rates from your own illustrations. This model holds each entered rate constant for the chosen period and assumes the product fee and any early repayment charge are paid upfront. It does not model a fee added to the loan, cashback, future rate changes or other legal and valuation costs. If either product rate ends during the chosen period, use a shorter comparison window or obtain a new illustration.</p>
-        <p>Read our <Link to="/guides/fixed-rate-ending" className="text-accent underline">fixed-rate ending guide</Link> for a decision timeline. <a href="https://www.moneyhelper.org.uk/en/homes/buying-a-home/remortgaging-to-cut-costs.html" target="_blank" rel="noopener noreferrer" className="text-accent underline">MoneyHelper explains remortgaging costs</a>, and the <a href="https://www.fca.org.uk/consumers/financial-impact-rising-costs-living/support-mortgages-interest-rates" target="_blank" rel="noopener noreferrer" className="text-accent underline">FCA explains why extending a term can increase total repayment</a>.</p>
-      </div>
-    </div>
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">Questions to check before switching</h2>
-      <div className="rounded-2xl border border-border p-4">
-        <FAQItem question="Why can a lower monthly payment cost more?" answer="A longer term spreads repayment of the capital across more months. The balance can therefore stay higher, attracting more interest. Compare interest and fees over the same period and look at the balance still owed." />
-        <FAQItem question="Which costs should I enter?" answer="Enter a product or arrangement fee and any early repayment charge you would pay to leave the current deal. This calculator treats both as upfront costs. Check the illustration for legal, valuation and other charges that are not included here." />
-        <FAQItem question="What if my fixed rate ends during the comparison period?" answer="The model assumes the entered rate stays constant. Choose a comparison period covered by both quoted rates or ask the lender or adviser for an illustration showing the later rate and payments." />
-        <FAQItem question="Will a new lender approve my application?" answer="The calculation does not assess eligibility or affordability. Ask the lender or an FCA-authorised mortgage adviser to check the terms available to you." />
-      </div>
-    </div>
-  </section>
-);
-
 export const InterestOnlySEOContent = () => (
   <section className="mt-12 pt-10 border-t border-border space-y-8">
     <div>
@@ -294,27 +235,6 @@ export const RateCompareSEOContent = () => (
         <FAQItem question="How do arrangement fees affect the cost?" answer="Fees are often £999–£1,499 and can be added to the loan (where you pay interest on them) or paid upfront. On smaller mortgages, a fee can outweigh the saving from a lower rate, so always include it in your comparison." />
         <FAQItem question="Should I add the mortgage fee to the loan?" answer="Adding the fee keeps upfront costs down but means you pay interest on it over the whole term. Paying it upfront avoids that interest. If you plan to remortgage soon, adding it can occasionally make sense — compare both." />
         <FAQItem question="How often should I compare mortgage deals?" answer="Review the market whenever your current deal is within about six months of ending, and any time your circumstances change. Rates move regularly, so comparing before each remortgage can save a significant amount." />
-      </div>
-    </div>
-  </section>
-);
-
-export const HomeImprovementSEOContent = () => (
-  <section className="mt-12 pt-10 border-t border-border space-y-8">
-    <div>
-      <h2 className="text-xl font-bold tracking-tight mb-3">Check the full cost of home-improvement borrowing</h2>
-      <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
-        <p>An unsecured personal loan, a further advance from your current lender, a full remortgage and a second charge are different routes. Each can have a different rate, term, fee and effect on your existing mortgage. Borrowing secured on your home also puts it at risk if you cannot keep up repayments.</p>
-        <p>This calculator is a simplified illustration of a personal loan versus adding the project amount to your existing mortgage balance. It assumes the entered mortgage rate stays the same on both the old and extra borrowing for the entire entered term. It does not include product or legal fees, early repayment charges, rate changes, a further advance at its own rate, or a second charge. Its lower-cost result is limited to those assumptions, not a recommendation or a complete quote comparison.</p>
-        <p>Read the <Link className="text-accent underline" to="/guides/borrow-for-home-improvements">home-improvement borrowing guide</Link> to compare four routes, check the effect of the repayment term and prepare questions for your lender or adviser.</p>
-      </div>
-    </div>
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">Frequently Asked Questions</h2>
-      <div className="rounded-2xl border border-border p-4">
-        <FAQItem question="Does a lower monthly payment mean a cheaper loan?" answer="No. A longer term can lower the monthly amount while increasing the interest paid over the full term. Compare the total repayable and the balance still owed after the period you expect to keep the loan." />
-        <FAQItem question="Can I use a further advance instead of remortgaging?" answer="You can ask your current lender for a further advance. It is additional borrowing and may have its own rate and term. The lender will decide whether you qualify; this calculator does not model a separate further-advance rate." />
-        <FAQItem question="What is missing from this illustration?" answer="It excludes fees, early repayment charges, rate changes, eligibility and the distinct terms of a second charge. Use personalised written quotes to compare those costs and risks." />
       </div>
     </div>
   </section>
