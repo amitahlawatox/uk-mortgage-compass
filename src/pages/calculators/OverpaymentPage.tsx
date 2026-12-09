@@ -324,7 +324,7 @@ const OverpaymentPage = () => {
         </div>
       </div>
 
-      <LastUpdated date="8 December 2026" />
+      {!lender && !city && <LastUpdated date="8 December 2026" />}
       <section className="mt-8 rounded-2xl border border-border p-5 text-sm">
         <h2 className="text-lg font-semibold">Check the rules before overpaying</h2>
         <p className="mt-2 text-muted-foreground">

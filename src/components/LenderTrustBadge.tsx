@@ -32,7 +32,6 @@ const LENDER_WEBSITES: Record<string, string> = {
 export function LenderTrustBadge({ lenderName, lenderWebsite, calculatorType = "repayment" }: LenderTrustBadgeProps) {
   const slug = lenderName.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
   const officialUrl = lenderWebsite ?? LENDER_WEBSITES[slug];
-  const month = new Date().toLocaleString("en-GB", { month: "long", year: "numeric" });
 
   return (
     <div className="space-y-3 my-4">
@@ -82,7 +81,7 @@ export function LenderTrustBadge({ lenderName, lenderWebsite, calculatorType = "
             Results are estimates only. Actual payments will depend on {lenderName}'s current
             product rates, arrangement fees, and your personal credit assessment.
           </p>
-          <p className="text-xs mt-1">Updated for {month}.</p>
+          <p className="text-xs mt-1">Confirm the lender's current terms in your mortgage offer before acting.</p>
         </div>
       </details>
     </div>
@@ -90,14 +89,13 @@ export function LenderTrustBadge({ lenderName, lenderWebsite, calculatorType = "
 }
 
 export function CityTrustBadge({ cityName }: { cityName: string }) {
-  const month = new Date().toLocaleString("en-GB", { month: "long", year: "numeric" });
   return (
     <div className="flex gap-3 rounded-xl border border-blue-200 bg-blue-50 dark:border-blue-900/40 dark:bg-blue-950/20 px-4 py-3 my-4">
       <Info className="size-5 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
       <p className="text-sm text-blue-800 dark:text-blue-300 leading-relaxed">
         Average house price data for <strong>{cityName}</strong> is sourced from UK Land Registry
         statistics. Pre-filled values are illustrative — adjust them to match your actual
-        property and mortgage. Updated for {month}.
+        property and mortgage. Check the source date before using any local estimate.
       </p>
     </div>
   );
