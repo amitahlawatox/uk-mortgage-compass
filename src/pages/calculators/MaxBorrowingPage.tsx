@@ -199,7 +199,7 @@ const MaxBorrowingPage = () => {
         </div>
       </div>
 
-      <LastUpdated date="7 December 2026" />
+      {!lender && !city && <LastUpdated date="7 December 2026" />}
       {!lender && !city && <BorrowingGuideContent />}
       <RelatedCalculators currentPath={pagePath} lenderSlug={lender?.slug} lenderName={lender?.name} citySlug={city?.slug} cityName={city?.name} />
     </CalculatorShell>

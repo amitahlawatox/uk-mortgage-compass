@@ -533,7 +533,7 @@ const RepaymentPage = () => {
         </aside>
       </div>
 
-      <LastUpdated date="8 December 2026" />
+      {!lender && !city && <LastUpdated date="8 December 2026" />}
       {!lender && !city && <RepaymentGuideContent />}
       <RelatedCalculators currentPath={pagePath} lenderSlug={lender?.slug} lenderName={lender?.name} citySlug={city?.slug} cityName={city?.name} />
     </CalculatorShell>

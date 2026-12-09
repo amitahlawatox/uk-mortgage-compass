@@ -160,6 +160,9 @@ export const lenders: LenderData[] = [
 
 ];
 
+// Count reachable lender views, not repeated catalogue entries.
+export const distinctLenderCount = new Set(lenders.map((lender) => lender.slug)).size;
+
 export function getLenderBySlug(slug: string): LenderData | undefined {
   return lenders.find((l) => l.slug === slug);
 }

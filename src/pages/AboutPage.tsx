@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SEO } from "@/components/SEO";
+import { distinctLenderCount } from "@/lib/uk/lenders";
 
 const promises = [
   {
@@ -29,8 +30,8 @@ const promises = [
   },
   {
     icon: Database,
-    title: "No data captured",
-    text: "Every calculation runs entirely in your browser. Your mortgage balance, salary, and deposit never leave your device.",
+    title: "Calculator inputs stay local",
+    text: "Calculations run in your browser. We do not send the financial values you enter to analytics; optional site analytics require consent.",
   },
   {
     icon: Building2,
@@ -45,9 +46,9 @@ const promises = [
 ];
 
 const stats = [
-  { value: "147", label: "UK lenders covered" },
-  { value: "7", label: "calculator types" },
-  { value: "40", label: "UK cities" },
+  { value: String(distinctLenderCount), label: "lender calculator views" },
+  { value: "Free", label: "calculator tools" },
+  { value: "3", label: "property tax systems" },
   { value: "On-device", label: "mortgage calculations" },
 ];
 
@@ -66,7 +67,7 @@ const AboutPage = () => (
   <SiteShell>
     <SEO
       title="About RepayWise | Free Independent UK Mortgage Calculators"
-      description="RepayWise is a free, independent UK mortgage calculator covering 147 lenders. No email, no phone, no data captured — ever. Built by a UK startup with one mission: honest mortgage maths."
+      description={`RepayWise offers free UK mortgage calculators with ${distinctLenderCount} lender views. Calculator inputs stay in your browser; no account is needed.`}
       path="/about"
       jsonLd={{
         "@context": "https://schema.org",
@@ -74,7 +75,7 @@ const AboutPage = () => (
         name: "About RepayWise",
         url: "https://repaywise.co.uk/about",
         description:
-          "RepayWise is a free independent UK mortgage calculator platform covering 147 lenders. No email, no phone number, no data captured.",
+          `RepayWise offers independent UK mortgage calculators with ${distinctLenderCount} lender views. Calculator inputs stay in the browser.`,
         mainEntity: {
           "@type": "Organization",
           name: "RepayWise",
@@ -98,9 +99,8 @@ const AboutPage = () => (
           <span className="text-gradient-velocity">No strings attached.</span>
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground max-w-[62ch] leading-relaxed">
-          RepayWise is a free, independent UK mortgage calculator built by a small startup with one
-          goal: give every homeowner and first-time buyer access to the same maths their bank uses
-          — without handing over their email address to get it.
+          RepayWise is a free, independent UK mortgage calculator built to help homeowners and
+          first-time buyers test repayment and overpayment scenarios without creating an account.
         </p>
 
         {/* Stats */}
@@ -148,23 +148,19 @@ const AboutPage = () => (
           </h2>
           <div className="mt-4 space-y-4 text-sm sm:text-base text-muted-foreground max-w-[62ch] leading-relaxed">
             <p>
-              We are a small UK startup. When we started looking into mortgages we kept running into
-              the same frustration: every calculator online either belonged to a bank (which would
-              only show you their own products), required you to create an account, or quietly
-              handed your details to a broker who would call you three times a day.
+              We are a small UK startup. We built these tools so borrowers can explore repayment
+              and overpayment scenarios without creating an account or sharing calculator inputs
+              with us. The estimates are starting points for checking real mortgage terms.
             </p>
             <p>
-              The overpayment calculator was the worst offender. Banks have a financial incentive
-              not to show you how much you save by paying off your mortgage early — so their tools
-              are either hidden, broken, or designed to discourage you. We wanted one that was
-              honest, worked for every lender, and did not require you to hand over anything to
-              use it.
+              Overpayment allowances and early repayment charges vary between mortgage products.
+              We wanted a tool that lets borrowers model the maths clearly, then check those
+              results against the terms in their own mortgage offer.
             </p>
             <p>
-              RepayWise covers <strong className="text-foreground">147 UK lenders</strong> —
-              including all the specialist and regional ones that comparison sites ignore. Whether
-              you are with Barclays or Atom Bank, Nationwide or Leek United, you can run the same
-              calculation in seconds.
+              RepayWise has <strong className="text-foreground">{distinctLenderCount} lender calculator views</strong>.
+              These use an independent model, not each lender's underwriting or current product
+              rates. Enter the figures from your own mortgage offer before comparing scenarios.
             </p>
           </div>
         </section>
@@ -189,12 +185,12 @@ const AboutPage = () => (
               {
                 icon: MapPin,
                 title: "Built for the whole UK",
-                text: "Stamp duty calculators cover all three tax systems — SDLT in England, LBTT in Scotland, and LTT in Wales. City pages include local average prices and first-time buyer relief.",
+                text: "Property tax calculators cover SDLT in England and Northern Ireland, LBTT in Scotland, and LTT in Wales. Check the official calculator for your transaction.",
               },
               {
                 icon: Wrench,
                 title: "Precision maths",
-                text: "Every calculator uses the standard UK amortisation formula. We never round early, hide assumptions, or simplify figures in ways that change your decision.",
+                text: "Repayment models use amortisation maths; property tax estimates use jurisdiction-specific rate tables. Read the assumptions and confirm important figures with the lender or tax authority.",
               },
               {
                 icon: Users,

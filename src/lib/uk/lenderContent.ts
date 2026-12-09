@@ -34,17 +34,19 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Family Springboard", "Buy-to-let fixed"]
   },
   "nationwide": {
-    overview: "Nationwide Building Society is the world's largest building society and the UK's second-largest mortgage provider. As a mutual, Nationwide is owned by its members rather than shareholders, which often translates to more competitive rates and lower fees. They offer mortgages up to 95% LTV for first-time buyers.",
+    overview: "Nationwide Building Society is a UK mutual that offers residential mortgages. Your overpayment allowance depends on when your mortgage product was reserved and the terms of that product. Use your mortgage offer and Nationwide's current guidance when planning an extra payment.",
     keyFeatures: [
-      "Member-owned mutual — profits reinvested into better rates and service",
-      "Helping Hand mortgage offers up to 95% LTV for first-time buyers",
-      "No arrangement fees on many standard products",
-      "FlexAccount current account mortgage available for flexible overpayments"
+      "Overpayment allowances vary by product and reservation date",
+      "Nationwide says products reserved on or after 29 May 2013 generally allow 10% of the original loan amount per year",
+      "Tracker products reserved on or after 2 May 2014 have an unlimited overpayment allowance",
+      "Borrowing back from an overpayment reserve is available only on eligible older mortgages"
     ],
-    overpaymentPolicy: "Nationwide generally permits overpayments of up to 10% of the outstanding mortgage balance per calendar year on fixed-rate mortgages without incurring early repayment charges. Their FlexAccount mortgage allows unlimited overpayments and the ability to borrow back overpaid amounts.",
-    whatMakesThemDifferent: "As a building society, Nationwide consistently offers some of the lowest fees in the market. Their Helping Hand range specifically targets first-time buyers with smaller deposits, and their FlexAccount mortgage is one of the most flexible overpayment products available in the UK.",
-    bestFor: "First-time buyers with smaller deposits, borrowers who want low fees, and homeowners who plan to make regular overpayments and want the flexibility to borrow back.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "10-year fixed", "Tracker", "FlexAccount", "Helping Hand 95% LTV"]
+    overpaymentPolicy: "Nationwide's published table says products reserved on or after 29 May 2013 generally allow annual overpayments of up to 10% of the original loan amount without an early repayment charge. Tracker mortgages reserved on or after 2 May 2014 have an unlimited allowance; products reserved from 1 February 2001 to 28 May 2013 generally allow £500 a month. Standard Mortgage Rate and Base Mortgage Rate mortgages have an unlimited allowance. Borrow-back is a separate feature limited to eligible mortgages taken out before 4 March 2010 and shown in the mortgage offer. Check your own offer and Nationwide's guidance before acting.",
+    whatMakesThemDifferent: "Nationwide publishes an allowance table by mortgage product and reservation date. That distinction matters: a 10% allowance on the original loan amount differs from 10% of today's outstanding balance. This calculator models possible interest savings but does not calculate your personal charge-free allowance or early repayment charge.",
+    bestFor: "Nationwide borrowers who want to model an extra payment using their actual balance, rate and remaining term, then compare it with the allowance in their mortgage offer.",
+    typicalProducts: ["Fixed rate", "Tracker", "Standard Mortgage Rate", "Base Mortgage Rate"],
+    overpaymentSource: "https://www.nationwide.co.uk/mortgages/existing-mortgage-members/overpayments",
+    sourceChecked: "9 December 2026"
   },
   "hsbc": {
     overview: "HSBC UK offers residential mortgages with fixed and tracker rates. Rates, fees and repayment terms depend on the product and the borrower's circumstances. Use your own mortgage illustration when comparing options.",
