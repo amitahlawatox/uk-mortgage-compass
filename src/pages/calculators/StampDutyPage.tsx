@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { StampDutySEOContent } from "@/components/calculators/SEOContent";
+import { PropertyTaxGuideContent } from "@/components/calculators/PropertyTaxGuideContent";
 import { Navigate, useParams } from "react-router-dom";
 import { CurrencyInput } from "@/components/ui/CurrencyInput";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
@@ -74,10 +74,6 @@ const StampDutyPage = () => {
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
 
-  if (slug && !lender && !city) {
-    return <Navigate to="/calculators/stamp-duty" replace />;
-  }
-
   const [price, setPrice] = useState(450_000);
   const [region, setRegion] = useState<Region>("england");
   const [ftb, setFtb] = useState(false);
@@ -137,6 +133,10 @@ const StampDutyPage = () => {
     [price, region, ftb, additional],
   );
 
+  if (slug && !lender && !city) {
+    return <Navigate to="/calculators/stamp-duty" replace />;
+  }
+
   const pagePath = city ? `calculators/stamp-duty/${city.slug}` : lender ? `calculators/stamp-duty/${lender.slug}` : "calculators/stamp-duty";
   const canonicalUrl = `https://repaywise.co.uk/${pagePath}`;
   const seoTitle = lender ? `${lender.name} Stamp Duty Calculator — SDLT, LBTT & LTT` : city ? `${city.name} Stamp Duty Calculator — How Much Tax?` : "Stamp Duty Calculator UK — SDLT, LBTT & LTT with Band Breakdown";
@@ -181,7 +181,7 @@ const StampDutyPage = () => {
 
       <div className="grid lg:grid-cols-5 gap-6">
         {/* Inputs */}
-        <div className="lg:col-span-2 space-y-5">
+        <div className="min-w-0 lg:col-span-2 space-y-5">
           <div className="glass-card rounded-2xl p-6 space-y-5">
             <Field label="Property price">
               <div className="relative">
@@ -257,17 +257,17 @@ const StampDutyPage = () => {
               </div>
             </Field>
 
-            <Toggle checked={ftb} onChange={setFtb} label="First-time buyer" />
+            <Toggle checked={ftb} onChange={(next) => { setFtb(next); if (next) setAdditional(false); }} label="First-time buyer" />
             <Toggle
               checked={additional}
-              onChange={setAdditional}
+              onChange={(next) => { setAdditional(next); if (next) setFtb(false); }}
               label="Additional property (second home / BTL)"
             />
           </div>
         </div>
 
         {/* Result */}
-        <div className="lg:col-span-3 space-y-4">
+        <div className="min-w-0 lg:col-span-3 space-y-4">
           <div className="rounded-2xl bg-primary text-primary-foreground p-6 sm:p-8 shadow-glow-cyan">
             <p className="text-[11px] uppercase tracking-widest text-primary-foreground/60 font-semibold mb-2">
               Total {result.taxName}
@@ -280,7 +280,7 @@ const StampDutyPage = () => {
             </p>
           </div>
 
-          <div className="glass-card rounded-2xl overflow-hidden">
+          <div className="glass-card rounded-2xl overflow-x-auto">
             <div className="px-5 py-3 border-b border-border bg-card-muted">
               <p className="text-xs font-bold uppercase tracking-widest">Band breakdown</p>
             </div>
@@ -333,9 +333,9 @@ const StampDutyPage = () => {
         </div>
       </div>
 
-      <LastUpdated date="30 April 2026" />
+      <LastUpdated date="9 December 2026" />
       <RelatedCalculators currentPath="/calculators/stamp-duty" />
-          {!lender && !city && <StampDutySEOContent />}
+      {!lender && !city && <PropertyTaxGuideContent />}
     </CalculatorShell>
   );
 };

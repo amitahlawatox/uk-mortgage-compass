@@ -27,10 +27,6 @@ const BuyToLetPage = () => {
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
 
-  if (slug && !lender && !city) {
-    return <Navigate to="/calculators/buy-to-let" replace />;
-  }
-
   const [housePrice, setHousePrice] = useState(250_000);
   const [deposit, setDeposit] = useState(62_500); // 25% default
   const [rate, setRate] = useState(5.5);
@@ -53,11 +49,15 @@ const BuyToLetPage = () => {
     [loan, rate, term, repayType],
   );
 
-  // BTL is an "additional property" — surcharge applies
+  // Illustrative additional-property scenario; transaction-specific exceptions remain.
   const stamp = useMemo(
     () => calculateStampDuty({ price: housePrice, region, firstTimeBuyer: false, additionalProperty: true }),
     [housePrice, region],
   );
+
+  if (slug && !lender && !city) {
+    return <Navigate to="/calculators/buy-to-let" replace />;
+  }
 
   const grossYield = housePrice > 0 ? ((monthlyRent * 12) / housePrice) * 100 : 0;
   const netMonthly = monthlyRent - emi - monthlyCosts;
@@ -73,13 +73,13 @@ const BuyToLetPage = () => {
   const seoTitle = lender
     ? `${lender.name} Buy-to-Let Calculator — Yield, Cash Flow & ICR` : city ? `${city.name} Buy-to-Let Calculator | RepayWise` : "Buy-to-Let Calculator UK — Rental Yield, Cash Flow & Stress Test";
   const seoDescription = lender
-    ? `Model a ${lender.name} BTL mortgage: rental yield, net cash flow, stamp duty surcharge, and ICR stress test. Free calculator, no login.` : city ? `Model a buy-to-let purchase in ${city.name} using your own price, rent and mortgage terms. Check property tax with the official calculator.` : "Model a UK buy-to-let purchase: deposit, stamp duty surcharge, rental yield, net cash flow, and ICR stress test. Interest-only or repayment. Free calculator.";
+    ? `Model a ${lender.name} buy-to-let mortgage with rental yield, cash flow and an estimated property tax amount. Check lender and tax rules before buying.` : city ? `Model a buy-to-let purchase in ${city.name} using your own price, rent and mortgage terms. Check property tax with the official calculator.` : "Explore a buy-to-let purchase using your own deposit, rent and mortgage terms. See an illustrative additional-property tax estimate and cash-flow model.";
 
   return (
     <CalculatorShell
       eyebrow="Buy-to-Let"
       title="UK Buy-to-Let Mortgage Calculator"
-      intro="Model a UK BTL purchase end-to-end: deposit (25% default), interest-only or repayment EMI, stamp duty with the additional-property surcharge, gross yield, net cash flow, and lender ICR stress test."
+      intro="Explore a buy-to-let purchase with a sample 25% deposit, mortgage payments, rental yield and an additional-property tax estimate. Check your lender and tax terms before buying."
       leadCalculator="repayment"
       leadContext={{ housePrice, deposit, loan, rate, term, region, emi, stampDuty: stamp.total }}
     >
@@ -186,7 +186,7 @@ const BuyToLetPage = () => {
               ))}
             </div>
             <p className="text-[11px] text-muted-foreground">
-              BTL purchases pay the additional-property surcharge ({stamp.taxName}).
+              This example assumes additional-property rates apply; eligibility and exceptions depend on the transaction.
             </p>
           </div>
 
@@ -218,11 +218,12 @@ const BuyToLetPage = () => {
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="glass-card rounded-2xl p-5 space-y-2 text-sm">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-2">Cash to complete</p>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-2">Deposit and property tax</p>
               <Row label="Deposit" value={formatGBP(deposit)} />
-              <Row label={`Stamp duty (${stamp.taxName} +surcharge)`} value={formatGBP(stamp.total)} />
+              <Row label={`Estimated ${stamp.taxName} (additional property)`} value={formatGBP(stamp.total)} />
               <div className="h-px bg-border my-1" />
-              <Row label="Total cash needed" value={formatGBP(cashInvested)} bold />
+              <Row label="Deposit + estimated property tax" value={formatGBP(cashInvested)} bold />
+              <p className="text-xs text-muted-foreground">Excludes legal, lender, survey and other purchase costs.</p>
             </div>
             <div className="glass-card rounded-2xl p-5 space-y-2 text-sm">
               <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mb-2">Lender stress (ICR)</p>
@@ -261,7 +262,7 @@ const BuyToLetPage = () => {
               { label: "Repayment type", value: repayType === "interest-only" ? "Interest only" : "Repayment" },
               { label: "Monthly payment", value: formatGBP(emi, { decimals: 2 }) },
               { label: `Stamp duty (${stamp.taxName})`, value: formatGBP(stamp.total) },
-              { label: "Total cash to complete", value: formatGBP(cashInvested) },
+              { label: "Deposit + estimated property tax", value: formatGBP(cashInvested) },
               { label: "Monthly rent", value: formatGBP(monthlyRent) },
               { label: "Gross yield", value: `${grossYield.toFixed(2)}%` },
               { label: "Net monthly cash flow", value: formatGBP(netMonthly, { decimals: 0 }) },
