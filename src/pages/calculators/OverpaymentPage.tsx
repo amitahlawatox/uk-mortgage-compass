@@ -164,7 +164,7 @@ const OverpaymentPage = () => {
     >
       
       {lender && (
-        <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} />
+        <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} showOverpaymentQuestions />
       )}
 
 <SEO
