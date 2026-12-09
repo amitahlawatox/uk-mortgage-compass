@@ -17,21 +17,31 @@ export interface LenderContent {
   /** Current primary lender guidance for a checked overpayment statement */
   overpaymentSource?: string;
   sourceChecked?: string;
+  /** Lender-specific borrower questions, shown on the overpayment route only. */
+  overpaymentQuestions?: { question: string; answer: string }[];
+  additionalSource?: { label: string; url: string };
 }
 
 export const LENDER_CONTENT: Record<string, LenderContent> = {
   "barclays": {
-    overview: "Barclays is one of the UK's Big Six high-street banks, consistently ranking among the top five mortgage lenders by volume. Founded in 1690, Barclays offers mortgages through its branch network, online portal and intermediary channels. Their mortgage range covers first-time buyers, home movers and remortgagers with LTVs up to 95%.",
+    overview: "Barclays borrowers need to check the overpayment terms for their particular mortgage account. Its published customer rate sheet distinguishes standard fixed-rate deals, Premier Exclusive fixed rates and tracker products with an early repayment charge. The calculator below does not identify which of those applies to you.",
     keyFeatures: [
-      "Existing Barclays current account holders may qualify for preferential rates",
-      "Cashback offers available on selected fixed-rate products",
-      "Porting available if you move home during your fixed-rate period",
-      "Family Springboard mortgage available for first-time buyers with parental support"
+      "Standard fixed-rate products: published charge-free allowance of up to 10% of the outstanding balance each year",
+      "Eligible Premier Exclusive fixed rates: published allowance of up to 25% per year",
+      "Tracker products with an early repayment charge: published allowance of up to 25% per year",
+      "The Flexible features and Early repayment sections of your offer control your own terms"
     ],
-    overpaymentPolicy: "Barclays typically allows overpayments of up to 10% of the outstanding balance per year on fixed-rate products without early repayment charges. Unlimited overpayments are usually permitted on tracker and variable-rate mortgages. Always confirm current terms directly with Barclays before overpaying.",
-    whatMakesThemDifferent: "Barclays is known for competitive two-year and five-year fixed rates, particularly for borrowers with 25%+ deposits. Their Family Springboard product, which allows parents to use their savings as security, has been particularly popular with first-time buyers unable to save a full deposit.",
-    bestFor: "Existing Barclays customers seeking loyalty rates, first-time buyers with parental support, and borrowers with 25%+ deposits looking for competitive fixed rates.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Family Springboard", "Buy-to-let fixed"]
+    overpaymentPolicy: "Barclays' customer rate sheet says its fixed-rate products generally permit overpayments of up to 10% of the outstanding balance each year without an early repayment charge. The published allowance is 25% for eligible Premier Exclusive fixed rates and for tracker products where an early repayment charge applies. Do not assume every tracker is unlimited. Your mortgage information sheet and offer set the actual allowance and charge period.",
+    whatMakesThemDifferent: "Barclays publishes different allowance percentages for different product groups. Compare the limit in your offer with payments already made in the relevant allowance period; this calculator only estimates interest and term effects if the extra payments are accepted without a charge.",
+    bestFor: "Existing Barclays borrowers with their mortgage offer and current balance to hand who want to test monthly or lump-sum overpayments before checking the product's allowance.",
+    typicalProducts: ["Fixed rate", "Premier Exclusive fixed rate", "Tracker with ERC"],
+    overpaymentSource: "https://www.barclays.co.uk/content/dam/documents/personal/mortgages/CoreRangeCustomerRateSheet.pdf",
+    sourceChecked: "9 December 2026",
+    overpaymentQuestions: [
+      { question: "Does the 10% allowance apply to my Barclays deal?", answer: "It is the published allowance for standard fixed-rate products, but eligible Premier Exclusive fixed and tracker products with an early repayment charge have a published 25% allowance. Find your product and its Flexible features in your own offer before treating either percentage as your limit." },
+      { question: "How should I use the calculator with a £200,000 balance?", answer: "As a simple illustration, 10% of £200,000 is £20,000 and £200 a month is £2,400 over 12 months. That arithmetic is not a Barclays allowance calculation: the balance date, product type, other overpayments and allowance period can change the amount left for you." },
+      { question: "Will an overpayment shorten my term or lower my payment?", answer: "The model holds the scheduled payment steady to show a possible earlier payoff. Ask Barclays how your chosen overpayment will be applied to your mortgage account and whether your contractual payment will be recalculated. Check any early repayment charge before sending a lump sum." }
+    ]
   },
   "nationwide": {
     overview: "Nationwide Building Society is a UK mutual that offers residential mortgages. Your overpayment allowance depends on when your mortgage product was reserved and the terms of that product. Use your mortgage offer and Nationwide's current guidance when planning an extra payment.",
@@ -120,7 +130,7 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     sourceChecked: "30 November 2026"
   },
   "vida": {
-    overview: "Vida's product-switch information describes overpayments alongside fixed-rate deals and redemption fees. This independent calculator uses the numbers you enter; it cannot determine your personal allowance or charge.",
+    overview: "Vida's product-switch guidance describes a rolling 12-month overpayment window. That can matter more than the calendar year when a borrower combines monthly extras with a lump sum. This independent calculator models the payment pattern you enter but does not know your previous payments or personal charge-free limit.",
     keyFeatures: [
       "Vida's published product-switch information describes a 10% allowance in any rolling 12-month period",
       "A rolling 12-month period is different from a January-to-December calendar year",
@@ -128,11 +138,16 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
       "A redemption fee may apply when a fixed-rate mortgage is repaid before the agreed end date"
     ],
     overpaymentPolicy: "Vida's product-switch information says overpayments of up to 10% can be made in any rolling 12-month period without a charge. It does not establish the precise allowance for every existing mortgage or the balance on which your limit is calculated. Check your mortgage offer and ask Vida to confirm your remaining allowance, the applicable 12-month window and any redemption fee before acting. The calculator does not add fees or enforce the limit.",
-    whatMakesThemDifferent: "The rolling 12-month window matters when planning a lump sum after earlier overpayments; do not assume the allowance resets on 1 January. Confirm the dates with Vida for your account.",
+    whatMakesThemDifferent: "Vida's published product-switch wording uses a rolling 12-month period. A borrower planning a lump sum needs a record of extra payments made during the preceding year, not just payments since January. Vida must confirm the calculation base and remaining allowance for the actual account.",
     bestFor: "Existing Vida borrowers comparing an extra payment with keeping cash available, after confirming their own product terms.",
     typicalProducts: ["Fixed-rate product switches"],
     overpaymentSource: "https://www.vidahomeloans.co.uk/intermediaries/product-switch",
-    sourceChecked: "30 November 2026"
+    sourceChecked: "9 December 2026",
+    overpaymentQuestions: [
+      { question: "When does Vida's allowance reset?", answer: "The product-switch page says up to 10% can be overpaid in any rolling 12-month period without a charge. That does not describe a 1 January reset. Ask Vida which payments fall into the rolling window for your mortgage before scheduling another one." },
+      { question: "What if I pay £200 monthly and then add £5,000?", answer: "Twelve £200 extras plus a £5,000 lump sum total £7,400. The calculator can model their possible effect on interest, but it does not decide whether that £7,400 falls within your charge-free allowance. Earlier payments inside the rolling window also count, and Vida's public page does not state your personal percentage base." },
+      { question: "Does this model include a redemption fee?", answer: "No. Vida explains that redeeming a fixed-rate deal early can trigger a fee. Compare any projected interest saving with the charge in your mortgage offer and ask Vida for a transaction-specific figure before changing your repayment plan." }
+    ]
   },
   "danske": {
     overview: "Danske Bank is Northern Ireland's largest bank and a significant mortgage lender in the region, operating under the wider Danske Bank Group headquartered in Denmark. While primarily serving Northern Ireland, Danske offers competitive mortgage products including fixed rates, trackers and buy-to-let products through their branch network and intermediary channel.",
@@ -214,17 +229,24 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Offset", "Holiday let", "Shared ownership"]
   },
   "precise": {
-    overview: "Precise Mortgages is a specialist lending brand operated by Charter Court Financial Services, now part of OneSavings Bank Group. Designed for borrowers who fall outside mainstream lender criteria, Precise serves customers with complex credit histories, multiple income sources, or non-standard property types. All applications are processed through FCA-authorised mortgage brokers.",
+    overview: "Precise's residential mortgage guidance explains a practical difference between applications submitted before and after 28 September 2026: how an overpayment is applied can affect your actual balance and monthly payment. The calculator's shorter-term illustration assumes the scheduled payment stays level, so check which treatment applies to your account.",
     keyFeatures: [
-      "Adverse credit mortgages — serves borrowers with CCJs, defaults or missed payments",
-      "Complex buy-to-let including HMOs and multi-unit freehold blocks",
-      "Self-employed borrowers assessed on flexible income criteria",
-      "Broker-only — not available direct to consumers"
+      "Lump-sum and regular overpayments are described in Precise's residential customer guidance",
+      "An early repayment charge may apply during the charge period shown in the mortgage offer",
+      "Older applications may require an instruction for the payment to reduce the interest-bearing balance",
+      "For applications on or after 28 September 2026, Precise says it recalculates and reduces the monthly payment after an overpayment"
     ],
-    overpaymentPolicy: "Precise Mortgages allows overpayments on their products, though the specific terms vary by product type and when the mortgage was taken out. Fixed-rate products typically allow up to 10% per year without ERCs. Contact your broker or Precise Mortgages directly to confirm current overpayment terms.",
-    whatMakesThemDifferent: "Precise Mortgages fills a gap in the market for borrowers who have experienced financial difficulties or have complex circumstances. Rather than a straight decline, Precise uses experienced underwriters who assess each case on its merits — making them one of the most important lenders for borrowers who have been turned down elsewhere.",
-    bestFor: "Borrowers with adverse credit history, landlords with complex portfolios or HMOs, self-employed applicants with variable income, and those with non-standard property types.",
-    typicalProducts: ["Adverse credit residential", "Buy-to-let complex", "HMO", "Let-to-buy", "Self-employed"]
+    overpaymentPolicy: "Precise says residential borrowers can make regular or lump-sum overpayments, but an early repayment charge may apply during the charge period specified in their mortgage illustration and offer. Its public guidance does not establish a universal 10% charge-free allowance. For applications submitted before 28 September 2026, tell Precise if you intend an overpayment to reduce the interest-bearing balance. For applications on or after that date, Precise says it reduces the balance and recalculates the monthly payment.",
+    whatMakesThemDifferent: "The application's submission date changes the overpayment instructions described by Precise. If your monthly payment is recalculated downward, the calculator's fixed-payment path may not match what happens unless you separately maintain your total monthly outlay.",
+    bestFor: "Existing Precise residential borrowers checking their offer's charge period and the effect of regular or lump-sum extra payments.",
+    typicalProducts: ["Residential repayment mortgage", "Residential interest-only mortgage"],
+    overpaymentSource: "https://www.precisemortgages.co.uk/customers/existing-customers-support/our-products/residential-mortgages",
+    sourceChecked: "9 December 2026",
+    overpaymentQuestions: [
+      { question: "Is there a universal charge-free overpayment amount?", answer: "Precise's residential customer guidance says a charge may apply during the relevant period and points borrowers to the illustration and offer. We found no universal allowance on that page, so this calculator does not apply one. Check the amount and dates on your own documents." },
+      { question: "What changes for a mortgage submitted before 28 September 2026?", answer: "Precise says you need to confirm that the extra payment is intended to reduce the mortgage balance and the amount on which interest is charged. Without that instruction, the overpayment may not reduce the balance or change the monthly payment as this model assumes." },
+      { question: "What changes for a later application?", answer: "For a submission on or after 28 September 2026, Precise says an overpayment reduces the loan amount and the monthly payment is recalculated downward. For example, £200 extra each month is £2,400 over a year, but the actual payoff date depends on how the later scheduled payments are set. Recheck the model if Precise lowers them." }
+    ]
   },
   "cumberland": {
     overview: "Cumberland Building Society is a regional mutual serving the North of England and southern Scotland, with over 145 years of history. Based in Carlisle, Cumberland operates through its branch network and intermediaries, offering competitive mortgage products with a strong focus on personal service and local underwriting. As a mutual, Cumberland is owned by its members rather than external shareholders.",
@@ -290,6 +312,49 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     whatMakesThemDifferent: "Clydesdale Bank's Scottish heritage gives it particular relevance for buyers in Scotland, where property law operates under Scots law rather than English law. Their branch network across Scotland provides local support that London-centric digital lenders cannot match, while the Virgin Money merger has modernised their product range and digital capabilities.",
     bestFor: "Scottish property buyers and remortgagers, existing Clydesdale customers, those seeking offset mortgages, and buyers of energy-efficient properties looking for green mortgage rates.",
     typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Offset", "Green mortgage", "Buy-to-let"]
+  },
+
+  "tsb": {
+    overview: "TSB's mortgage guide measures the usual charge-free overpayment allowance against the amount owed on 1 January, not the balance on the day you make a payment. Regular and lump-sum extras both count toward that calendar-year limit. The amount can be higher for some products, so your offer's Flexible features section matters.",
+    keyFeatures: [
+      "Usual allowance during an early repayment charge period: 10% of the amount owed on 1 January",
+      "Some offers show a higher product-specific allowance instead",
+      "Regular and lump-sum overpayments share the allowance",
+      "Separate mortgage parts can have separate allowance calculations"
+    ],
+    overpaymentPolicy: "TSB's guide says that, during a period when an early repayment charge applies, borrowers can generally overpay up to 10% of the amount owed on 1 January in each calendar year without that charge. Some products permit a higher limit stated in the offer. Amounts above the applicable limit may incur a charge on the excess. The guide also warns that repaying the loan in full within six months of an overpayment can affect the previously waived charge. Check every mortgage part and your offer before acting.",
+    whatMakesThemDifferent: "TSB's reference date makes a current-balance shortcut unreliable. The calculator models interest saved, while your offer and 1 January balance determine the allowance you must check separately.",
+    bestFor: "Existing TSB borrowers combining regular extras with a lump sum who have their 1 January balance, offer and overpayment history available.",
+    typicalProducts: ["Fixed-rate mortgage", "Tracker mortgage", "Product transfer"],
+    overpaymentSource: "https://www.tsb.co.uk/content/dam/tsb-public/documents/mortgages/TSB12031%28M%29_Web.pdf",
+    sourceChecked: "9 December 2026",
+    overpaymentQuestions: [
+      { question: "Which balance should I use for a TSB allowance illustration?", answer: "TSB's standard 10% limit uses the amount owed at 1 January. If that amount was £120,000, 10% is £12,000 for the calendar year. Your offer may state a higher limit and a mortgage split into parts may need separate checks, so £12,000 is only an illustration." },
+      { question: "Do monthly extras and a lump sum share that limit?", answer: "Yes, TSB's guide counts both. In the £12,000 illustration, £500 each month totals £6,000 over a full year, leaving £6,000 before any other extras if the standard limit applies. Confirm the actual remaining amount with TSB before adding a lump sum." },
+      { question: "What if I intend to repay the mortgage in full soon?", answer: "TSB's guide warns that full repayment within six months of an overpayment can mean an early repayment charge becomes due on the portion previously exempted. Request a redemption figure before treating the modelled interest saving as a net benefit." }
+    ]
+  },
+
+  "kent-reliance": {
+    overview: "Kent Reliance stopped accepting new intermediary mortgage business in December 2025, but continues to support existing customers and product transfers. This page is for borrowers who already hold a Kent Reliance mortgage and want to assess an extra payment against the terms of that account.",
+    keyFeatures: [
+      "The published tariff allows up to £499.99 extra per month without an early repayment charge",
+      "An extra payment of £500 or more in a month may incur a charge under the mortgage offer",
+      "Smaller overpayments do not automatically reduce the contractual monthly payment",
+      "Kent Reliance advises existing borrowers to check how an extra payment will affect their account"
+    ],
+    overpaymentPolicy: "Kent Reliance's current tariff says overpayments up to £499.99 per month above the contractual payment are allowed without an early repayment charge. An overpayment of £500 or more per month may incur a charge depending on the offer. The tariff says a payment below £500 will not automatically lower the monthly payment unless the borrower asks; a payment of £500 or more normally will, unless the borrower asks it not to. Confirm your own terms and how multiple extras in one month will be treated before paying.",
+    whatMakesThemDifferent: "The published distinction is monthly and includes a payment-treatment difference at £500. A recurring payment and a quarterly or one-off extra can coincide in the same month; the calculator does not test that monthly threshold or recalculate the contractual payment.",
+    bestFor: "Existing Kent Reliance customers checking a monthly or lump-sum overpayment with their mortgage offer and servicing team.",
+    typicalProducts: ["Existing residential mortgage", "Existing buy-to-let mortgage", "Product transfer"],
+    overpaymentSource: "https://www.kentreliance.co.uk/media/ps0cwhzl/1583_mortgage_fees_and_charges.pdf",
+    sourceChecked: "9 December 2026",
+    additionalSource: { label: "OSB Group's Kent Reliance new-lending announcement", url: "https://www.osb.co.uk/press-releases/kent-reliance-for-intermediaries-officially-withdraws-from-new-lending" },
+    overpaymentQuestions: [
+      { question: "Can I use this page to apply for a new Kent Reliance mortgage?", answer: "No. OSB Group says Kent Reliance for Intermediaries stopped accepting new mortgage business on 17 December 2025. This independent calculator is for existing customers modelling their current debt; contact the lender or your adviser about any product transfer." },
+      { question: "Why does the £499.99 monthly figure matter?", answer: "The tariff permits up to £499.99 above the contractual payment each month without an early repayment charge and says £500 or more may trigger one. For illustration, £400 regular extra plus a £200 additional payment in the same month totals £600. Ask Kent Reliance how it would treat those payments before sending the extra £200." },
+      { question: "Will Kent Reliance lower my scheduled payment?", answer: "The tariff says an overpayment below £500 does not automatically lower it unless you contact the lender. For a payment of £500 or more, the lender normally reduces it unless you request otherwise. This model assumes the scheduled payment remains unchanged, so check your actual payment after any recalculation." }
+    ]
   },
 
 };

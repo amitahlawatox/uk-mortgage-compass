@@ -5,9 +5,10 @@ interface Props {
   name: string;
   maxLtv: number;
   svr: number;
+  showOverpaymentQuestions?: boolean;
 }
 
-export function LenderInsight({ slug, name, maxLtv, svr }: Props) {
+export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestions = false }: Props) {
   const content: LenderContent = LENDER_CONTENT[slug] ?? getGenericContent(name, maxLtv, svr);
 
   return (
@@ -66,6 +67,25 @@ export function LenderInsight({ slug, name, maxLtv, svr }: Props) {
           </span>
         ))}
       </div>
+
+      {showOverpaymentQuestions && content.overpaymentQuestions && (
+        <section className="rounded-xl border border-border bg-card p-6" aria-label={`${name} overpayment decisions`}>
+          <h2 className="text-lg font-semibold mb-4">Planning a {name} overpayment</h2>
+          <div className="space-y-5">
+            {content.overpaymentQuestions.map(({ question, answer }) => (
+              <div key={question}>
+                <h3 className="font-semibold text-sm mb-1">{question}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{answer}</p>
+              </div>
+            ))}
+          </div>
+          {content.additionalSource && (
+            <p className="mt-5 text-xs text-muted-foreground">
+              Further reading: <a className="text-accent underline" href={content.additionalSource.url} target="_blank" rel="noopener noreferrer">{content.additionalSource.label}</a>.
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Independence disclaimer — required for legal protection */}
       <p className="text-xs text-muted-foreground/60 px-1 leading-relaxed">
