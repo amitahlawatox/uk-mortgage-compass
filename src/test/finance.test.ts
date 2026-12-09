@@ -3,32 +3,41 @@ import { calculateStampDuty } from "@/lib/finance/stampDuty";
 import { calculateRepayment, buildSchedule } from "@/lib/finance/repayment";
 import { calculateAffordability } from "@/lib/finance/affordability";
 
-describe("Stamp Duty — England (SDLT)", () => {
-  it("£250k standard purchase = £0", () => {
+describe("Stamp Duty - England and Northern Ireland (SDLT, current rates)", () => {
+  it("standard purchase is nil at £125k and £2,500 at £250k", () => {
+    expect(calculateStampDuty({ price: 125_000, region: "england", firstTimeBuyer: false, additionalProperty: false }).total).toBe(0);
     const r = calculateStampDuty({ price: 250_000, region: "england", firstTimeBuyer: false, additionalProperty: false });
-    expect(r.total).toBe(0);
+    expect(r.total).toBe(2_500);
   });
-  it("£500k standard purchase = £12,500", () => {
+  it("£500k standard purchase = £15,000", () => {
     const r = calculateStampDuty({ price: 500_000, region: "england", firstTimeBuyer: false, additionalProperty: false });
-    expect(r.total).toBe(12_500); // 5% of (500k - 250k)
+    expect(r.total).toBe(15_000); // £2,500 + 5% of (500k - 250k)
   });
-  it("£925k standard = £33,750", () => {
+  it("£925k standard = £36,250", () => {
     const r = calculateStampDuty({ price: 925_000, region: "england", firstTimeBuyer: false, additionalProperty: false });
-    expect(r.total).toBe(33_750); // 5% of 675k
+    expect(r.total).toBe(36_250); // £2,500 + 5% of £675k
   });
-  it("£500k FTB = £3,750", () => {
+  it("eligible first purchase is nil at £300k and £10,000 at £500k", () => {
+    expect(calculateStampDuty({ price: 300_000, region: "england", firstTimeBuyer: true, additionalProperty: false }).total).toBe(0);
     const r = calculateStampDuty({ price: 500_000, region: "england", firstTimeBuyer: true, additionalProperty: false });
-    expect(r.total).toBe(3_750); // 5% of (500k - 425k)
+    expect(r.total).toBe(10_000); // 5% of (500k - 300k)
   });
-  it("£700k FTB falls back to standard rates", () => {
+  it("a purchase above £500k loses first-time buyer relief", () => {
     const r = calculateStampDuty({ price: 700_000, region: "england", firstTimeBuyer: true, additionalProperty: false });
-    expect(r.total).toBe(22_500); // standard SDLT on 700k
+    expect(r.total).toBe(25_000); // standard SDLT on the full £700k
   });
-  it("£500k second home applies 5% surcharge on every band", () => {
+  it("£500k additional property applies 5% on top of standard SDLT", () => {
     const r = calculateStampDuty({ price: 500_000, region: "england", firstTimeBuyer: false, additionalProperty: true });
-    // Bands: 0–250k @5%, 250–500k @10%
-    // = 12,500 + 25,000 = 37,500
-    expect(r.total).toBe(37_500);
+    expect(r.total).toBe(40_000); // £15,000 standard + £25,000 additional
+  });
+  it("Northern Ireland uses the same residential bands", () => {
+    const r = calculateStampDuty({ price: 500_000, region: "northern_ireland", firstTimeBuyer: false, additionalProperty: false });
+    expect(r.total).toBe(15_000);
+  });
+  it("additional-property rates start at a £40k purchase", () => {
+    const input = { region: "england" as const, firstTimeBuyer: false, additionalProperty: true };
+    expect(calculateStampDuty({ ...input, price: 39_999 }).total).toBe(0);
+    expect(calculateStampDuty({ ...input, price: 40_000 }).total).toBe(2_000);
   });
 });
 
@@ -42,6 +51,15 @@ describe("Stamp Duty — Scotland (LBTT)", () => {
     const r = calculateStampDuty({ price: 175_000, region: "scotland", firstTimeBuyer: true, additionalProperty: false });
     expect(r.total).toBe(0);
   });
+  it("first-time buyer relief saves at most £600 above £175k", () => {
+    const r = calculateStampDuty({ price: 250_000, region: "scotland", firstTimeBuyer: true, additionalProperty: false });
+    expect(r.total).toBe(1_500);
+  });
+  it("ADS applies from £40k, not below it", () => {
+    const input = { region: "scotland" as const, firstTimeBuyer: false, additionalProperty: true };
+    expect(calculateStampDuty({ ...input, price: 39_999 }).total).toBe(0);
+    expect(calculateStampDuty({ ...input, price: 40_000 }).total).toBe(3_200);
+  });
 });
 
 describe("Stamp Duty — Wales (LTT)", () => {
@@ -52,6 +70,19 @@ describe("Stamp Duty — Wales (LTT)", () => {
   it("£400k = £10,500", () => {
     const r = calculateStampDuty({ price: 400_000, region: "wales", firstTimeBuyer: false, additionalProperty: false });
     expect(r.total).toBe(10_500); // 6% of 175k
+  });
+  it("£260k higher residential purchase uses Welsh bands, not a flat surcharge", () => {
+    const r = calculateStampDuty({ price: 260_000, region: "wales", firstTimeBuyer: false, additionalProperty: true });
+    expect(r.total).toBe(15_950); // Welsh Government worked example
+    expect(r.breakdown.map(row => row.rate)).toEqual([0.05, 0.085, 0.1]);
+  });
+  it("Welsh higher residential band boundaries are marginal", () => {
+    const input = { region: "wales" as const, firstTimeBuyer: false, additionalProperty: true };
+    expect(calculateStampDuty({ ...input, price: 180_000 }).total).toBe(9_000);
+    expect(calculateStampDuty({ ...input, price: 250_000 }).total).toBe(14_950);
+    expect(calculateStampDuty({ ...input, price: 400_000 }).total).toBe(29_950);
+    expect(calculateStampDuty({ ...input, price: 39_999 }).total).toBe(0);
+    expect(calculateStampDuty({ ...input, price: 40_000 }).total).toBe(2_000);
   });
 });
 

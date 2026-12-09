@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { AffordabilitySEOContent } from "@/components/calculators/SEOContent";
+import { BuyingCostGuideContent } from "@/components/calculators/BuyingCostGuideContent";
 import { Navigate, useParams } from "react-router-dom";
 import { CurrencyInput } from "@/components/ui/CurrencyInput";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
@@ -87,10 +87,6 @@ const AffordabilityPage = () => {
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
 
-  if (slug && !lender && !city) {
-    return <Navigate to="/calculators/affordability" replace />;
-  }
-
   // Property
   const [propertyPrice, setPropertyPrice] = useState(325_000);
   const [deposit, setDeposit] = useState(40_000);
@@ -166,10 +162,14 @@ const AffordabilityPage = () => {
     { name: "Loan", value: loanAmount, color: "hsl(var(--accent-secondary))" },
   ], [deposit, loanAmount]);
 
+  if (slug && !lender && !city) {
+    return <Navigate to="/calculators/affordability" replace />;
+  }
+
   const pagePath = city ? `calculators/affordability/${city.slug}` : lender ? `calculators/affordability/${lender.slug}` : "calculators/affordability";
   const canonicalUrl = `https://repaywise.co.uk/${pagePath}`;
-  const seoTitle = lender ? `Total Cost to Buy with ${lender.name} — Deposit, SDLT & EMI` : city ? `${city.name} Mortgage Affordability Calculator | RepayWise` : "Total Cost to Buy a House UK — Deposit + Stamp Duty + EMI";
-  const seoDescription = lender ? `Plan every cost of buying with a ${lender.name} mortgage: deposit, stamp duty, monthly payments, legal fees. One calculator, no surprises.` : city ? `Plan a purchase in ${city.name} using your own price and deposit. Estimate mortgage payments and upfront costs, then verify property tax with the official calculator.` : "See the FULL cost of buying a UK home in one view: deposit, stamp duty (SDLT/LBTT/LTT), monthly EMI, legal fees, and survey costs. Free calculator.";
+  const seoTitle = lender ? `Buying Cost Planner with ${lender.name} | RepayWise` : city ? `${city.name} Home Buying Cost Planner | RepayWise` : "Cost of Buying a House UK | Deposit, Tax & Mortgage";
+  const seoDescription = lender ? `Plan a purchase with a ${lender.name} mortgage: estimate the deposit, property tax, payment and selected fees. Check the final figures with your lender and conveyancer.` : city ? `Plan a purchase in ${city.name} using your own price and deposit. Estimate mortgage payments and upfront costs, then verify property tax with the official calculator.` : "Plan a UK home purchase using your own price and deposit. Estimate property tax, mortgage payments and selected fees, then verify quotes and tax before buying.";
 
   return (
     <CalculatorShell
@@ -330,7 +330,7 @@ const AffordabilityPage = () => {
             {!includeFees ? (
               <div className="text-xs text-muted-foreground flex gap-2 items-start">
                 <Info className="size-3.5 mt-0.5 shrink-0" />
-                <p>Most buyers also pay legal (~£1,500), survey (~£500) and a lender fee (~£1,000). Toggle on to include them in your cash-needed total.</p>
+                <p>You may also need to budget for legal work, a survey and mortgage fees. Switch on the editable example amounts, then replace them with your own quotes.</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -427,7 +427,7 @@ const AffordabilityPage = () => {
 
           {/* Monthly + stamp duty stats */}
           <div className="grid sm:grid-cols-2 gap-4">
-            <BigStat label="Monthly EMI" value={formatGBP(repayment.monthlyPayment, { decimals: 2 })} highlight />
+            <BigStat label="Estimated monthly mortgage payment" value={formatGBP(repayment.monthlyPayment, { decimals: 2 })} highlight />
             <BigStat label={`${stampDuty.taxName} payable`} value={formatGBP(stampDuty.total)} />
             <BigStat label="Total interest over term" value={formatGBP(repayment.totalInterest)} />
             <BigStat label={`Effective ${stampDuty.taxName} rate`} value={`${stampDuty.effectiveRate.toFixed(2)}%`} />
@@ -503,7 +503,7 @@ const AffordabilityPage = () => {
               { label: `${stampDuty.taxName} payable`, value: formatGBP(stampDuty.total) },
               ...(feesTotal > 0 ? [{ label: "Other fees", value: formatGBP(feesTotal) }] : []),
               { label: "Total cash needed upfront", value: formatGBP(cashUpfront) },
-              { label: "Monthly EMI", value: formatGBP(repayment.monthlyPayment, { decimals: 2 }) },
+              { label: "Estimated monthly mortgage payment", value: formatGBP(repayment.monthlyPayment, { decimals: 2 }) },
               { label: "Total interest over term", value: formatGBP(repayment.totalInterest) },
               { label: `Rate · Term`, value: `${rate.toFixed(2)}% · ${term} years` },
             ]}
@@ -511,9 +511,9 @@ const AffordabilityPage = () => {
         </div>
       </div>
 
-      <LastUpdated date="30 April 2026" />
+      <LastUpdated date="9 December 2026" />
       <RelatedCalculators currentPath="/calculators/affordability" lenderSlug={lender?.slug} lenderName={lender?.name} />
-          {!lender && !city && <AffordabilitySEOContent />}
+      {!lender && !city && <BuyingCostGuideContent />}
     </CalculatorShell>
   );
 };

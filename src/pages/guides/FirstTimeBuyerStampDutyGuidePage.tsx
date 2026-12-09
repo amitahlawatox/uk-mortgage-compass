@@ -32,7 +32,7 @@ const FirstTimeBuyerStampDutyGuidePage = () => (
         description: "An England and Northern Ireland SDLT decision guide, with a UK jurisdiction check and worked purchase examples.",
         url: `https://repaywise.co.uk${path}`,
         datePublished: "2026-11-19",
-        dateModified: "2026-11-19",
+        dateModified: "2026-12-09",
         author: { "@type": "Organization", name: "RepayWise", url: "https://repaywise.co.uk" },
         publisher: { "@type": "Organization", name: "RepayWise", url: "https://repaywise.co.uk" },
       }}
@@ -61,7 +61,7 @@ const FirstTimeBuyerStampDutyGuidePage = () => (
             disappears if the purchase price is over £500,000. Work out the tax at the price you
             can actually afford, then compare the mortgage payment and the cash left for other costs.
           </p>
-          <p className="mt-4 text-sm text-muted-foreground">Published and sources checked 19 November 2026</p>
+          <p className="mt-4 text-sm text-muted-foreground">Published 19 November 2026 · rates and examples rechecked 9 December 2026</p>
         </header>
 
         <nav aria-label="On this page" className="flex flex-wrap gap-3 text-sm">
@@ -99,7 +99,7 @@ const FirstTimeBuyerStampDutyGuidePage = () => (
             Assume one eligible first-time buyer who is UK-resident for SDLT purposes purchases
             a single main residence in England or Northern Ireland. No additional-property or
             non-UK-resident surcharge applies. The examples below use HMRC&apos;s published rates as checked
-            on 19 November 2026. The 10% deposit and 4.5% mortgage rate are <strong>hypothetical</strong>;
+            on 9 December 2026. The 10% deposit and 4.5% mortgage rate are <strong>hypothetical</strong>;
             they are not a lender offer. The mortgage is a repayment loan over 25 years at an
             unchanged annual rate, with interest applied monthly. Product fees, insurance,
             other buying costs and future rate changes are excluded.
@@ -136,8 +136,10 @@ const FirstTimeBuyerStampDutyGuidePage = () => (
             to set an artificial offer price. Compare the homes, the full cash requirement
             and the payment you could sustain. Use the <Link className="text-accent underline" to="/calculators/repayment">repayment calculator</Link>{" "}
             with an actual quoted rate and term to test your own mortgage; do not use the
-            RepayWise property-tax estimate as your tax confirmation while its rate tables
-            are under review.
+            RepayWise property-tax estimate as your final tax confirmation. The
+            <Link className="text-accent underline" to="/calculators/stamp-duty">UK property-tax calculator</Link>{" "}
+            shows how the current bands affect your own price, while HMRC and your conveyancer
+            can confirm the liability for your transaction.
           </p>
         </section>
 
@@ -189,7 +191,7 @@ const FirstTimeBuyerStampDutyGuidePage = () => (
 
         <footer className="space-y-2 rounded-2xl border p-5 text-sm text-muted-foreground">
           <p>
-            <strong>Primary sources checked 19 November 2026:</strong>{" "}
+            <strong>Primary sources rechecked 9 December 2026:</strong>{" "}
             <ExternalLink href={hmrcRates}>HMRC residential SDLT rates</ExternalLink>,{" "}
             <ExternalLink href={hmrcRelief}>HMRC first-time buyer relief guidance</ExternalLink>,{" "}
             <ExternalLink href={hmrcNonResident}>HMRC non-UK-resident SDLT guidance</ExternalLink>,{" "}

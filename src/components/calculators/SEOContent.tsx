@@ -49,42 +49,6 @@ export const LenderLinkGrid = ({ calculatorType, title, description }: LenderLin
   );
 };
 
-export const AffordabilitySEOContent = () => (
-  <section className="mt-12 pt-10 border-t border-border space-y-8">
-    <div>
-      <h2 className="text-xl font-bold tracking-tight mb-3">How Mortgage Affordability Is Assessed in the UK</h2>
-      <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
-        <p>Affordability is how lenders decide the maximum they will lend you. It starts with an income multiple — usually 4 to 4.5 times your gross annual income — but the final figure is shaped by a detailed look at your outgoings and a stress test.</p>
-        <p>Lenders subtract your regular commitments (credit cards, loans, car finance, childcare, and other dependants' costs) from your income, then check you could still afford the payments if interest rates rose — commonly stress-tested at around 3% above the product rate. If the stressed payment takes too large a share of your net income, the amount they offer falls.</p>
-        <p>Our affordability calculator mirrors this approach: income multiple, commitments, deposit and a stress test. Enter your details above for a realistic estimate — no credit check and nothing stored.</p>
-      </div>
-    </div>
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">How to Increase What You Can Borrow</h2>
-      <div className="text-sm text-muted-foreground space-y-2 leading-relaxed">
-        <ul className="list-disc list-inside space-y-1.5">
-          <li><strong>Reduce existing debt</strong> — clearing credit cards and loans before applying frees up affordability.</li>
-          <li><strong>Grow your deposit</strong> — a lower LTV can unlock higher multiples and better rates.</li>
-          <li><strong>Apply jointly</strong> — a second income is combined in the multiplier calculation.</li>
-          <li><strong>Keep credit clean</strong> — avoid new borrowing and missed payments in the months before applying.</li>
-          <li><strong>Consider the term</strong> — a longer term lowers the monthly payment, which can raise the amount offered.</li>
-        </ul>
-      </div>
-    </div>
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">Frequently Asked Questions</h2>
-      <div className="rounded-2xl border border-border p-4">
-        <FAQItem question="How many times my salary can I borrow for a mortgage?" answer="Most UK lenders offer 4 to 4.5 times gross annual income. Some offer up to 5–5.5 times for higher earners, certain professionals, or larger deposits. Your final figure also depends on your outgoings and passing the affordability stress test." />
-        <FAQItem question="What counts against me in an affordability check?" answer="Credit card balances, personal loans, car finance, student loan repayments, childcare, and the number of financial dependants all reduce what a lender will offer, because they lower your disposable income." />
-        <FAQItem question="Does a bigger deposit mean I can borrow more?" answer="Often yes. A larger deposit lowers your loan-to-value, which can unlock better rates and, with some lenders, higher income multiples — increasing both what you can borrow and what you can afford." />
-        <FAQItem question="How is the mortgage stress test calculated?" answer="Lenders check you could still afford repayments if rates rose, typically testing at around 3% above the product rate. If the stressed payment exceeds roughly 40–50% of your net income, the loan may be reduced or declined." />
-        <FAQItem question="Can I get a mortgage if I'm self-employed?" answer="Yes. Lenders usually ask for 2–3 years of accounts or tax calculations and assess an average of your profits. A strong deposit and clean credit history help. Specialist lenders exist for newer businesses and contractors." />
-      </div>
-    </div>
-    <LenderLinkGrid calculatorType="affordability" title="Affordability by Lender" description="Lenders differ on income multiples and criteria — explore specific UK lenders." />
-  </section>
-);
-
 export const BuyToLetSEOContent = () => (
   <section className="mt-12 pt-10 border-t border-border space-y-8">
     <div>
@@ -115,41 +79,6 @@ export const BuyToLetSEOContent = () => (
         <FAQItem question="What is the interest coverage ratio (ICR)?" answer="ICR is the ratio of expected rent to the mortgage interest, stress-tested by the lender. Many require rent to cover 125–145% of interest at a notional rate. If the rent falls short, you may need a larger deposit or a lower loan." />
         <FAQItem question="Do I pay extra stamp duty on a buy-to-let?" answer="Additional-property rules may apply. England and Northern Ireland, Scotland and Wales each have different rules. Check the relevant official property tax calculator for your purchase before relying on an estimate." />
         <FAQItem question="Are buy-to-let mortgages usually interest-only?" answer="Many are. Interest-only keeps monthly payments lower and improves cash flow, but you still owe the full loan at the end of the term and need a plan to repay it — usually by selling or refinancing the property." />
-      </div>
-    </div>
-  </section>
-);
-
-export const StampDutySEOContent = () => (
-  <section className="mt-12 pt-10 border-t border-border space-y-8">
-    <div>
-      <h2 className="text-xl font-bold tracking-tight mb-3">How Stamp Duty Works When Buying a UK Home</h2>
-      <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
-        <p>Stamp duty is a tax you pay when you buy a property or land over a certain price. It is charged in bands — you pay a rate only on the portion of the price that falls within each band, not on the whole amount. The tax has different names and thresholds across the UK: Stamp Duty Land Tax (SDLT) in England and Northern Ireland, Land and Buildings Transaction Tax (LBTT) in Scotland, and Land Transaction Tax (LTT) in Wales.</p>
-        <p>First-time buyers benefit from higher tax-free thresholds in England, Northern Ireland and Scotland (Wales has no first-time buyer relief). Buyers of additional properties, such as second homes and buy-to-lets, pay a surcharge on top of the standard rates.</p>
-        <p>Property tax thresholds and rates can change. The tax estimates on this site are under review and may be out of date. Check the relevant official calculator and ask your conveyancer to confirm the amount before you commit to a purchase.</p>
-      </div>
-    </div>
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">What Affects Your Stamp Duty Bill</h2>
-      <div className="text-sm text-muted-foreground space-y-2 leading-relaxed">
-        <ul className="list-disc list-inside space-y-1.5">
-          <li><strong>Where the property is</strong> — England/NI use SDLT, Scotland LBTT, Wales LTT, each with different bands.</li>
-          <li><strong>Whether you're a first-time buyer</strong> — relief raises the tax-free threshold in most of the UK.</li>
-          <li><strong>Whether it's an additional property</strong> — second homes and buy-to-lets carry a surcharge.</li>
-          <li><strong>The purchase price</strong> — the tax is tiered, so higher prices move into higher-rate bands.</li>
-          <li><strong>Non-resident status</strong> — overseas buyers may pay an extra surcharge in England and Northern Ireland.</li>
-        </ul>
-      </div>
-    </div>
-    <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">Frequently Asked Questions</h2>
-      <div className="rounded-2xl border border-border p-4">
-        <FAQItem question="How is stamp duty calculated in the UK?" answer="Property purchase tax is usually tiered: you pay a rate on each part of the price within a band. SDLT, LBTT and LTT have different rules. Some tax rates in our estimator are out of date, so use the relevant official calculator and confirm the amount with your conveyancer." />
-        <FAQItem question="Do first-time buyers pay stamp duty?" answer="First-time buyers pay less. England, Northern Ireland and Scotland offer a higher tax-free threshold for eligible first-time buyers, while Wales has no specific first-time buyer relief. The relief usually applies up to a maximum purchase price." />
-        <FAQItem question="How much extra stamp duty do I pay on a second home?" answer="The amount depends on the nation, purchase price and your circumstances. Wales uses separate higher residential bands; other nations have their own additional-property rules. Check the relevant official calculator for a transaction-specific amount." />
-        <FAQItem question="When do I have to pay stamp duty?" answer="Stamp duty is normally due within 14 days of completion in England and Northern Ireland (30 days in Scotland and Wales). Your solicitor or conveyancer usually files the return and pays it on your behalf from your completion funds." />
-        <FAQItem question="Is stamp duty different in Scotland and Wales?" answer="Yes. Scotland charges Land and Buildings Transaction Tax (LBTT) and Wales charges Land Transaction Tax (LTT), each with their own bands and thresholds. Check the official calculator for the nation where the property is located before relying on any estimate." />
       </div>
     </div>
   </section>

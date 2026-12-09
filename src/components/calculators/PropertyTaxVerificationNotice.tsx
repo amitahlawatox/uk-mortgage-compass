@@ -24,10 +24,11 @@ export const PropertyTaxVerificationNotice = ({ region }: { region: Region }) =>
 
   return (
     <aside className="rounded-2xl border border-amber-500/50 bg-amber-500/10 p-4 sm:p-5" aria-label="Property tax estimate warning">
-      <p className="font-semibold">Verify property tax before relying on this estimate</p>
+      <p className="font-semibold">Check the tax for your actual transaction</p>
       <p className="mt-2 text-sm leading-relaxed">
-        Some SDLT and Welsh LTT calculations use outdated rates and can produce incorrect results.
-        The tax figure and any cash-needed total that includes it could be wrong. Check your transaction using the{" "}
+        This estimate uses residential rate tables checked on 9 December 2026. It does not assess
+        every relief, exemption, non-resident rule, linked transaction, lease or historical effective date.
+        Check your circumstances using the{" "}
         <a className="font-semibold underline" href={official.url} target="_blank" rel="noopener noreferrer">{official.label}</a>{" "}
         and confirm the amount with your conveyancer before making a purchase decision.
       </p>

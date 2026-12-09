@@ -1,6 +1,6 @@
 /**
  * Scotland LBTT (Land and Buildings Transaction Tax) Calculator
- * Target keyword: "stamp duty calculator scotland" — 3,600/mo, KD 29
+ * Scotland-specific residential LBTT calculator.
  */
 import { useMemo, useState } from "react";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
@@ -34,7 +34,7 @@ const FAQ_ITEMS = [
   {
     question: "What is the Additional Dwelling Supplement (ADS)?",
     answer:
-      "The Additional Dwelling Supplement is an 8% surcharge applied to the total purchase price when buying a second home or buy-to-let property in Scotland. It applies to residential property purchases over £40,000 where you already own another dwelling.",
+      "The Additional Dwelling Supplement can add 8% of the whole price for a qualifying additional dwelling costing £40,000 or more. Replacing a main residence and other exceptions need a transaction-specific check.",
   },
   {
     question: "When do I pay LBTT?",
@@ -62,7 +62,7 @@ const StampDutyScotlandPage = () => {
     <SiteShell>
       <SEO
         title="Stamp Duty Calculator Scotland 2026 — LBTT | RepayWise"
-        description="Free Scotland stamp duty (LBTT) calculator. Calculate Land and Buildings Transaction Tax for any Scottish property purchase. Includes first-time buyer relief and Additional Dwelling Supplement. No login required."
+        description="Estimate residential LBTT in Scotland, including first-time buyer relief and the Additional Dwelling Supplement. Check eligibility with Revenue Scotland."
         path="/calculators/stamp-duty/scotland"
         faqItems={FAQ_ITEMS}
         jsonLd={{
@@ -86,7 +86,7 @@ const StampDutyScotlandPage = () => {
       <CalculatorShell
         eyebrow="Scotland Property Tax"
         title="Scotland Stamp Duty (LBTT) Calculator"
-        intro="Calculate Land and Buildings Transaction Tax for any Scottish property purchase. Covers first-time buyer relief and the Additional Dwelling Supplement. Free, independent, no login."
+        intro="Estimate residential LBTT in Scotland with first-time buyer relief or the Additional Dwelling Supplement. Confirm your transaction with Revenue Scotland."
         leadCalculator="stamp_duty_scotland"
       >
         <PropertyTaxVerificationNotice region="scotland" />
@@ -104,7 +104,7 @@ const StampDutyScotlandPage = () => {
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
-              onClick={() => setFtb((v) => !v)}
+              onClick={() => { setFtb((v) => !v); if (!ftb) setAdditional(false); }}
               className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
                 ftb
                   ? "border-accent bg-accent/10 text-accent"
@@ -115,7 +115,7 @@ const StampDutyScotlandPage = () => {
             </button>
             <button
               type="button"
-              onClick={() => setAdditional((v) => !v)}
+              onClick={() => { setAdditional((v) => !v); if (!additional) setFtb(false); }}
               className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-colors ${
                 additional
                   ? "border-accent bg-accent/10 text-accent"
@@ -182,7 +182,7 @@ const StampDutyScotlandPage = () => {
         <section>
           <h2 className="text-xl font-bold text-foreground mb-3">LBTT rates in Scotland 2026</h2>
           <p className="mb-4">
-            Land and Buildings Transaction Tax (LBTT) replaced Stamp Duty Land Tax in Scotland on 1 April 2015. It is administered by Revenue Scotland and applies to all residential and commercial property purchases in Scotland. The rates and thresholds differ significantly from SDLT in England and LTT in Wales.
+            Land and Buildings Transaction Tax (LBTT) replaced SDLT in Scotland in April 2015. This calculator models ordinary residential purchases using Revenue Scotland&apos;s current bands. Commercial property, leases, linked purchases and other reliefs need a separate check.
           </p>
           <div className="rounded-2xl border border-border overflow-hidden">
             <table className="w-full text-sm">
@@ -210,21 +210,23 @@ const StampDutyScotlandPage = () => {
             Eligible first-time buyers in Scotland benefit from an enhanced nil-rate threshold of <strong className="text-foreground">£175,000</strong>. Above this threshold, standard LBTT rates apply. England and Northern Ireland use different SDLT relief rules; check HMRC for the current thresholds.
           </p>
           <p className="mt-3">
-            The first-time buyer relief in Scotland applies to purchases up to £175,000 in value. For purchases above this, the relief still applies to the first £175,000, with standard rates on the remainder.
+            The relief can still reduce tax on a higher-priced home. At a hypothetical £250,000 price,
+            standard LBTT is £2,100 and an eligible first-time buyer&apos;s LBTT is £1,500: a £600 saving.
+            The calculator assumes you qualify; <a className="text-accent underline" href="https://revenue.scot/taxes/land-buildings-transaction-tax/lbtt-legislation-guidance/lbtt3001-exemptions-reliefs/lbtt3010-tax-reliefs/lbtt3048-first-time-buyer-relief" target="_blank" rel="noopener noreferrer">Revenue Scotland explains the conditions</a>.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-bold text-foreground mb-3">Additional Dwelling Supplement (ADS)</h2>
           <p>
-            If you are purchasing an additional residential property in Scotland — such as a buy-to-let or second home — you must pay the Additional Dwelling Supplement on top of standard LBTT rates. As of December 2024, the ADS rate is <strong className="text-foreground">8%</strong> applied to the total purchase price (not just the amount above a threshold). It applies to purchases over £40,000.
+            A qualifying additional dwelling costing at least £40,000 can attract an <strong className="text-foreground">8%</strong> ADS charge on the whole price in addition to standard LBTT. At £250,000, that would add £20,000 to the standard £2,100 LBTT. Whether ADS applies, or can later be reclaimed, depends on the transaction. See <a className="text-accent underline" href="https://revenue.scot/taxes/land-buildings-transaction-tax/additional-dwelling-supplement-ads" target="_blank" rel="noopener noreferrer">Revenue Scotland&apos;s ADS guidance</a>.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-bold text-foreground mb-3">How LBTT differs from SDLT</h2>
           <p>
-            Scotland's LBTT has different thresholds from England's SDLT. The nil-rate band in Scotland starts at a lower level (£145,000 vs £250,000 in England), and the top rates apply at lower thresholds. For many mid-range Scottish property purchases, LBTT can be higher than SDLT would be for an equivalent English property.
+            Scotland&apos;s ordinary residential nil band ends at £145,000; England and Northern Ireland now use £125,000 for standard SDLT. Comparing one price across nations is only illustrative because relief and additional-property rules differ. Use the <a className="text-accent underline" href="https://revenue.scot/taxes/land-buildings-transaction-tax/residential-property" target="_blank" rel="noopener noreferrer">Revenue Scotland residential rate table</a> for LBTT and the <a className="text-accent underline" href="https://www.gov.uk/stamp-duty-land-tax/residential-property-rates" target="_blank" rel="noopener noreferrer">HMRC table</a> for SDLT.
           </p>
         </section>
 
@@ -242,7 +244,7 @@ const StampDutyScotlandPage = () => {
         </section>
 
         <p className="text-xs text-muted-foreground border-t border-border pt-6">
-          RepayWise is independent and not affiliated with Revenue Scotland or any lender. LBTT rates are correct as of 2026 but may change. Always confirm with a solicitor or Revenue Scotland before completing a transaction.
+          Residential rate and relief sources checked 9 December 2026; worked amounts independently recalculated. This is an estimate, not a transaction-specific tax assessment. Confirm the tax with the <a className="text-accent underline" href="https://revenue.scot/calculate-tax/calculate-property-transactions" target="_blank" rel="noopener noreferrer">official LBTT calculator</a> and your conveyancer. RepayWise is independent of Revenue Scotland and lenders.
         </p>
       </article>
     </SiteShell>

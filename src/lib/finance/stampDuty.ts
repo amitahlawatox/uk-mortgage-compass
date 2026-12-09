@@ -1,7 +1,8 @@
 /**
  * UK Stamp Duty engine — SDLT (England & NI), LBTT (Scotland), LTT (Wales).
- * Decimal.js precision throughout. Bands current as of 2024 post-Autumn-Statement
- * baseline; designed so band tables can be hot-swapped via Supabase later.
+ * Decimal.js precision throughout. Current-date residential bands checked
+ * 9 December 2026 against HMRC, Revenue Scotland and Welsh Government.
+ * Historical transactions and special reliefs need an official calculator.
  */
 import Decimal from "decimal.js";
 import { D } from "./decimal";
@@ -38,19 +39,21 @@ export interface StampDutyResult {
   notes: string[];
 }
 
-// --- Band tables (2024) ---------------------------------------------------
+// --- Current residential band tables (9 December 2026) -------------------
+// https://www.gov.uk/stamp-duty-land-tax/residential-property-rates
 
 const SDLT_STANDARD: StampDutyBand[] = [
-  { upTo: 250_000, rate: 0 },
+  { upTo: 125_000, rate: 0 },
+  { upTo: 250_000, rate: 0.02 },
   { upTo: 925_000, rate: 0.05 },
   { upTo: 1_500_000, rate: 0.10 },
   { upTo: Infinity, rate: 0.12 },
 ];
 
 const SDLT_FTB: StampDutyBand[] = [
-  // FTB relief up to £625k purchase: 0% to £425k, 5% £425k–£625k, then standard.
-  { upTo: 425_000, rate: 0 },
-  { upTo: 625_000, rate: 0.05 },
+  // Eligible first purchase of £500,000 or less; otherwise standard rates.
+  { upTo: 300_000, rate: 0 },
+  { upTo: 500_000, rate: 0.05 },
 ];
 
 const LBTT_STANDARD: StampDutyBand[] = [
@@ -62,6 +65,7 @@ const LBTT_STANDARD: StampDutyBand[] = [
 ];
 const LBTT_FTB_THRESHOLD = 175_000;
 
+// https://www.gov.wales/land-transaction-tax-rates-and-bands
 const LTT_STANDARD: StampDutyBand[] = [
   { upTo: 225_000, rate: 0 },
   { upTo: 400_000, rate: 0.06 },
@@ -70,11 +74,21 @@ const LTT_STANDARD: StampDutyBand[] = [
   { upTo: Infinity, rate: 0.12 },
 ];
 
-// Surcharge rates for additional dwellings (added on top of every band).
+const LTT_HIGHER: StampDutyBand[] = [
+  { upTo: 180_000, rate: 0.05 },
+  { upTo: 250_000, rate: 0.085 },
+  { upTo: 400_000, rate: 0.10 },
+  { upTo: 750_000, rate: 0.125 },
+  { upTo: 1_500_000, rate: 0.15 },
+  { upTo: Infinity, rate: 0.17 },
+];
+
+// England/NI SDLT surcharge and Scotland ADS are additive. Wales instead
+// has a separate higher-residential band table.
 const SURCHARGE: Record<Region, number> = {
   england: 0.05,    // SDLT higher rate (Oct 2024 increase)
   scotland: 0.08,   // LBTT ADS (Dec 2024)
-  wales: 0.05,      // LTT higher residential
+  wales: 0,
   northern_ireland: 0.05, // SDLT applies in NI same as England
 };
 
@@ -119,7 +133,8 @@ const formatBand = (v: Decimal) =>
 
 export function calculateStampDuty(input: StampDutyInput): StampDutyResult {
   const price = D(Math.max(0, input.price));
-  const surcharge = input.additionalProperty
+  const surchargeApplies = input.additionalProperty && price.gte(40_000);
+  const surcharge = surchargeApplies
     ? D(SURCHARGE[input.region])
     : D(0);
 
@@ -131,13 +146,13 @@ export function calculateStampDuty(input: StampDutyInput): StampDutyResult {
     case "england":
     case "northern_ireland":
       taxName = "SDLT";
-      if (input.firstTimeBuyer && !input.additionalProperty && price.lte(625_000)) {
+      if (input.firstTimeBuyer && !input.additionalProperty && price.lte(500_000)) {
         bands = SDLT_FTB;
-        notes.push("First-time buyer relief applied (purchase ≤ £625,000).");
+        notes.push("First-time buyer relief applied (purchase £500,000 or less).");
       } else {
         bands = SDLT_STANDARD;
-        if (input.firstTimeBuyer && price.gt(625_000)) {
-          notes.push("FTB relief unavailable: purchase exceeds £625,000.");
+        if (input.firstTimeBuyer && price.gt(500_000)) {
+          notes.push("First-time buyer relief unavailable: purchase exceeds £500,000.");
         }
       }
       break;
@@ -157,17 +172,21 @@ export function calculateStampDuty(input: StampDutyInput): StampDutyResult {
 
     case "wales":
       taxName = "LTT";
-      bands = LTT_STANDARD;
+      bands = surchargeApplies ? LTT_HIGHER : LTT_STANDARD;
       if (input.firstTimeBuyer) {
         notes.push("Wales LTT has no first-time buyer relief.");
       }
       break;
   }
 
-  if (input.additionalProperty) {
+  if (input.region === "wales" && surchargeApplies) {
+    notes.push("Separate Welsh higher residential rates applied; eligibility and exceptions need a transaction-specific check.");
+  } else if (surchargeApplies) {
     notes.push(
       `Additional-property surcharge of ${(SURCHARGE[input.region] * 100).toFixed(0)}% applied on top of every band.`,
     );
+  } else if (input.additionalProperty) {
+    notes.push("Additional-property rates generally apply only from a £40,000 purchase price.");
   }
 
   const { rows, total } = computeBands(price, bands, surcharge);

@@ -1,6 +1,6 @@
 /**
  * Wales LTT (Land Transaction Tax) Calculator
- * Target keyword: "stamp duty calculator wales" — 2,900/mo, KD 20
+ * Wales-specific residential LTT calculator.
  */
 import { useMemo, useState } from "react";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
@@ -24,12 +24,12 @@ const FAQ_ITEMS = [
   {
     question: "What is LTT in Wales?",
     answer:
-      "Land Transaction Tax (LTT) is the Welsh equivalent of Stamp Duty Land Tax (SDLT). It replaced SDLT in Wales on 1 April 2018 and is administered by the Welsh Revenue Authority (WRA). LTT applies to all residential and non-residential property purchases in Wales.",
+      "Land Transaction Tax (LTT) replaced SDLT in Wales in April 2018. The Welsh Revenue Authority administers it. This calculator models residential purchases; other transaction types need a separate check.",
   },
   {
     question: "Do first-time buyers get LTT relief in Wales?",
     answer:
-      "No. Unlike England and Scotland, Wales does not currently offer a first-time buyer relief for LTT. All buyers pay LTT at the same standard rates, regardless of whether it is their first property purchase.",
+      "Wales has no separate first-time buyer LTT relief. An ordinary first purchase normally uses the main residential bands, subject to the buyer's actual circumstances and other reliefs.",
   },
   {
     question: "What higher rates apply to second homes in Wales?",
@@ -152,7 +152,7 @@ const StampDutyWalesPage = () => {
         <section>
           <h2 className="text-xl font-bold text-foreground mb-3">LTT rates in Wales 2026</h2>
           <p className="mb-4">
-            Land Transaction Tax (LTT) replaced Stamp Duty Land Tax in Wales on 1 April 2018. Administered by the Welsh Revenue Authority (WRA), LTT has different rates and thresholds from both SDLT in England and LBTT in Scotland. Crucially, Wales does not offer first-time buyer relief — all buyers pay at the standard rates.
+            Land Transaction Tax (LTT) replaced SDLT in Wales in April 2018. This page models ordinary residential purchases using the Welsh Government&apos;s main and higher rate tables. Wales does not offer a separate first-time buyer relief, but buyer status can still affect whether higher residential rates apply.
           </p>
           <div className="rounded-2xl border border-border overflow-hidden">
             <table className="w-full text-sm">
@@ -184,10 +184,12 @@ const StampDutyWalesPage = () => {
         <section>
           <h2 className="text-xl font-bold text-foreground mb-3">Higher Residential Rates in Wales</h2>
           <p>
-            An additional residential purchase in Wales may attract higher residential LTT rates.
-            Wales uses separate higher-rate bands, not a flat surcharge on its standard bands.
-            Whether those rates apply depends on the transaction, including whether you are replacing
-            your main residence. Check the <a className="text-accent underline" href="https://www.gov.wales/land-transaction-tax-rates-and-bands" target="_blank" rel="noopener noreferrer">Welsh Government rate tables</a> and the official calculator for your circumstances.
+            An additional residential purchase costing £40,000 or more may attract higher LTT.
+            Wales uses separate bands, not a flat surcharge on the main bands. At a hypothetical
+            £260,000 purchase, main residential LTT is £2,100; higher residential LTT is £15,950:
+            5% on the first £180,000, 8.5% on the next £70,000 and 10% on the final £10,000.
+            The higher amount matches the <a className="text-accent underline" href="https://www.gov.wales/land-transaction-tax-rates-and-bands" target="_blank" rel="noopener noreferrer">Welsh Government&apos;s worked example</a>.
+            Check <a className="text-accent underline" href="https://www.gov.wales/higher-rates-land-transaction-tax-overview" target="_blank" rel="noopener noreferrer">whether higher rates apply</a>, especially if you are replacing your main residence.
           </p>
         </section>
 
@@ -204,9 +206,10 @@ const StampDutyWalesPage = () => {
         </section>
 
         <p className="text-xs text-muted-foreground border-t border-border pt-6">
-          RepayWise is independent and not affiliated with the Welsh Revenue Authority or any lender.
-          The higher-rate estimate on this site is under review and may be wrong. Confirm the amount
-          with the Welsh Revenue Authority calculator and your conveyancer before completing a transaction.
+          Residential rates checked 9 December 2026; the worked £260,000 amounts were independently recalculated.
+          This is an estimate, not a transaction-specific tax assessment. Confirm the amount with the
+          <a className="text-accent underline" href="https://www.gov.wales/land-transaction-tax-calculator" target="_blank" rel="noopener noreferrer">official Welsh LTT calculator</a> and your conveyancer.
+          RepayWise is independent of the Welsh Revenue Authority and lenders.
         </p>
       </article>
     </SiteShell>
