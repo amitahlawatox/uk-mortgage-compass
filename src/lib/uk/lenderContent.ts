@@ -249,69 +249,106 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     ]
   },
   "cumberland": {
-    overview: "Cumberland Building Society is a regional mutual serving the North of England and southern Scotland, with over 145 years of history. Based in Carlisle, Cumberland operates through its branch network and intermediaries, offering competitive mortgage products with a strong focus on personal service and local underwriting. As a mutual, Cumberland is owned by its members rather than external shareholders.",
+    overview: "Cumberland's mortgage tariff makes early repayment charges product-specific. It does not establish a single charge-free overpayment percentage for every borrower. If you hold a Cumberland mortgage, use this calculator to test a payment plan, then compare it with the allowance and charge period in your own illustration and offer.",
     keyFeatures: [
-      "Regional focus on Cumbria, North England and Scottish borders",
-      "Personal underwriting — decisions made by local staff who know the area",
-      "Self-build mortgages available for unique projects",
-      "New build mortgage products including Help to Build scheme"
+      "The current tariff says an overpayment above your mortgage terms may trigger an early repayment charge",
+      "Charges vary with the product rather than one society-wide limit",
+      "The illustration and offer are needed to establish your actual allowance",
+      "Full repayment can involve a separate product-specific charge or exit fee"
     ],
-    overpaymentPolicy: "Cumberland Building Society typically permits overpayments of up to 10% of the outstanding balance per year on their fixed-rate mortgage products without early repayment charges. Variable and tracker rate mortgages usually allow unlimited overpayments. Contact Cumberland directly to confirm the terms for your specific product.",
-    whatMakesThemDifferent: "Cumberland's regional focus is both its strength and its differentiator — their underwriters genuinely understand the local property market and are more willing to lend on rural or unusual properties that London-based lenders might decline. Their self-build mortgage offering is also notably competitive for borrowers undertaking complex projects.",
-    bestFor: "Buyers in Cumbria and the North of England, self-build project borrowers, rural property purchasers, and those seeking personal service from a local lender.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Self-build", "New build", "Help to Build"]
+    overpaymentPolicy: "Cumberland's tariff, effective 1 July 2026, says you may be charged if you overpay more than your mortgage terms permit, or switch product or lender during a special-rate period. It directs borrowers to their mortgage illustration for the applicable allowance. Do not assume a universal 10% limit or that a tracker has unlimited charge-free overpayments.",
+    whatMakesThemDifferent: "For this lender, the useful check is your own product paperwork: the tariff confirms that both the allowance and charge can vary. The model estimates interest and time saved, but does not subtract an early repayment charge or exit fee.",
+    bestFor: "Existing Cumberland borrowers who can compare a planned extra payment with their mortgage illustration and any outstanding early repayment charge period.",
+    typicalProducts: ["Existing residential mortgage", "Fixed-rate product", "Tracker product"],
+    overpaymentSource: "https://www.cumberland.co.uk/mortgages/rates-and-charges",
+    sourceChecked: "10 December 2026",
+    overpaymentQuestions: [
+      { question: "Is 10% automatically free of charge on my Cumberland mortgage?", answer: "No society-wide 10% allowance is stated in Cumberland's current tariff. Find the overpayment provision in your illustration or offer before relying on any percentage. A £200 monthly extra totals £2,400 over a full year, but whether it fits your allowance depends on your actual product." },
+      { question: "Does the estimate include the cost of leaving my mortgage early?", answer: "No. Cumberland lists a product-specific early repayment charge for some full redemptions and a possible redemption administration fee. Ask for a redemption statement if you plan to pay off or switch the loan, and compare those costs with any estimated interest saving." },
+      { question: "What should I confirm before sending a lump sum?", answer: "Check your remaining charge-free allowance, how the lender will apply the payment and whether you want your monthly payment or term changed. This calculator keeps the scheduled payment steady and cannot read your Cumberland account instructions." }
+    ]
   },
   "metro-bank": {
-    overview: "Metro Bank launched in 2010 as the first new high-street bank to open in the UK in over 100 years, known for its store-based model and extended opening hours seven days a week. Metro Bank offers residential mortgages with a distinctive approach to underwriting — using human decision-making rather than fully automated credit scoring, which makes them more accessible for borrowers with complex situations.",
+    overview: "Metro Bank's published overpayment rules distinguish residential mortgages from buy-to-let loans and measure the allowance against the original advance, not today's balance. Some Metro Bank residential mortgages transferred to NatWest in May 2025. Check who now services your account before applying Metro's guidance to a payment.",
     keyFeatures: [
-      "Seven-day branch banking with extended opening hours",
-      "Manual underwriting — real people assess complex applications",
-      "Specialist lending for later life borrowers and interest-only",
-      "Retained interest option for certain borrower profiles"
+      "Published annual allowance: 20% of original advance for residential mortgages",
+      "Published annual allowance: 10% of original advance for buy-to-let mortgages",
+      "Allowance resets on the anniversary of the mortgage start date",
+      "Payments below £500 may sit as a credit until the total credit reaches £500"
     ],
-    overpaymentPolicy: "Metro Bank mortgage customers can typically make overpayments on their mortgages, though the specific allowance depends on the product type. Fixed-rate mortgages generally allow up to 10% overpayment per year without early repayment charges. Contact Metro Bank directly to confirm the exact terms for your current product.",
-    whatMakesThemDifferent: "Metro Bank's human underwriting approach is their defining advantage. Where high-street banks and building societies rely heavily on automated systems that struggle with non-standard income or complex situations, Metro Bank involves experienced staff in the decision — resulting in approvals for customers who might otherwise be declined.",
-    bestFor: "Borrowers with complex income or employment history, later life lending, interest-only applicants, and customers who value in-person banking seven days a week.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Interest-only", "Later life", "Buy-to-let"]
+    overpaymentPolicy: "For mortgages still serviced by Metro Bank, its existing-customer guidance says the charge-free annual overpayment allowance is up to 20% of the original advance for residential mortgages and 10% for buy-to-let. The allowance resets on the mortgage anniversary; an excess can attract an early repayment charge under the offer. Metro says a payment below £500 remains a credit until total credit reaches £500, when it reduces the balance and recalculates monthly payments. This calculator assumes each entered extra immediately reduces the balance and holds the scheduled payment steady, so its result may differ from Metro's treatment.",
+    whatMakesThemDifferent: "The original loan amount and anniversary date matter more here than a percentage of today's balance. Metro's £500 credit threshold also changes when a small extra payment begins reducing the interest-bearing debt.",
+    bestFor: "Metro Bank borrowers with their original advance, start date and offer available, after confirming their mortgage did not transfer to NatWest.",
+    typicalProducts: ["Existing residential mortgage", "Existing buy-to-let mortgage", "Product transfer"],
+    overpaymentSource: "https://www.metrobankonline.co.uk/mortgages/products/existing-mortgage-customers/",
+    sourceChecked: "10 December 2026",
+    additionalSource: { label: "Metro Bank's notice about mortgages transferred to NatWest", url: "https://www.metrobankonline.co.uk/mortgages/i-want-some-information-about/the-transfer-of-metro-bank-mortgages-to-natwest/" },
+    overpaymentQuestions: [
+      { question: "Is my Metro Bank allowance based on today's balance?", answer: "Metro's published rule uses the original advance. For a residential mortgage originally advanced at £180,000, 20% is £36,000 for an anniversary year; the published buy-to-let percentage would instead give £18,000. These are illustrations, not your remaining allowance. Subtract earlier overpayments and check your offer." },
+      { question: "Why might a £200 payment save less than this model shows?", answer: "Metro says a payment below £500 is kept as a credit until your total credit reaches £500. The model applies £200 immediately and therefore may overstate early interest saving. Ask Metro how your planned payment will be credited and when your contractual payment will change." },
+      { question: "What if my Metro mortgage moved to NatWest?", answer: "Metro says some residential accounts transferred to NatWest on 12 May 2025 and that affected borrowers were contacted. If yours transferred, use your current servicer's documents and ask NatWest about your allowance; do not apply the Metro figures here automatically." }
+    ]
   },
   "principality": {
-    overview: "Principality Building Society is Wales' largest building society and one of the UK's top 10 building societies by asset size. With over 165 years of history and headquarters in Cardiff, Principality serves borrowers across Wales and England with a strong mutual ethos. As a member-owned organisation, Principality focuses on long-term value for borrowers rather than short-term profit maximisation.",
+    overview: "Principality's published mortgage support guidance explains how to work out an overpayment allowance using a fixed reference date. The amount is based on what was owed on 1 January, or when a new mortgage began later in the year, rather than simply on the balance shown today. Your own mortgage terms remain the final check.",
     keyFeatures: [
-      "Wales' largest building society with a strong regional presence",
-      "Competitive rates for Welsh property buyers",
-      "Offset mortgage option available",
-      "Shared ownership and Help to Buy Wales products"
+      "Published annual allowance: 10% of the reference balance",
+      "Reference balance: 1 January, or mortgage start date if later",
+      "Rules are applied separately to each mortgage account",
+      "Monthly payments normally stay the same unless you ask to change them"
     ],
-    overpaymentPolicy: "Principality Building Society typically allows overpayments on fixed-rate mortgages without early repayment charges up to a set annual limit, usually 10% of the outstanding balance. Tracker and variable-rate customers can usually overpay without restriction. Confirm the terms for your specific Principality mortgage by contacting them directly.",
-    whatMakesThemDifferent: "Principality's deep roots in Wales give it a genuine advantage for buyers of Welsh property — their underwriters understand the Welsh market, Welsh property types, and Welsh leasehold law in a way that London-based lenders often do not. Their products are also available through Help to Buy Wales, making them a natural first port of call for Welsh first-time buyers.",
-    bestFor: "Welsh property buyers especially first-time buyers, borrowers using Help to Buy Wales, those seeking an offset mortgage, and buyers of shared ownership properties in Wales.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Offset", "Help to Buy Wales", "Shared ownership"]
+    overpaymentPolicy: "Principality says borrowers can generally repay an extra 10% of the balance owed on 1 January each year, or the balance at mortgage start for a loan begun after 1 January. Payments above that limit during an early repayment charge period attract a charge; the rule applies to each mortgage account individually. Principality recalculates balance and interest immediately, while the contractual monthly payment remains unchanged unless you request a change. Check your own product terms before paying.",
+    whatMakesThemDifferent: "A January reference date and separate account limits can make a quick 10% calculation on today's combined balance misleading. This model keeps the scheduled payment unchanged, which is consistent with Principality's default payment treatment but cannot calculate an account-specific charge.",
+    bestFor: "Existing Principality borrowers who know their 1 January balance, any separate account balances and overpayments already made this year.",
+    typicalProducts: ["Existing residential mortgage", "Buy-to-let mortgage", "Product transfer"],
+    overpaymentSource: "https://www.principality.co.uk/home/contact-us/help-and-support/mortgage-support",
+    sourceChecked: "10 December 2026",
+    overpaymentQuestions: [
+      { question: "Which balance sets my Principality overpayment allowance?", answer: "Use the amount owed on 1 January for an existing mortgage, or at the start date if it began later this year. If the relevant balance was £140,000, 10% is £14,000 for that year. That is an illustration; your earlier overpayments and product terms determine what remains." },
+      { question: "Can I combine allowances across two mortgage accounts?", answer: "Principality says its rules apply to each mortgage individually. Work out the allowance and payments to date for each account before deciding where to send an extra payment. The single-loan calculator does not model two mortgage parts separately." },
+      { question: "Will an extra payment lower my direct debit?", answer: "Principality says the interest and balance are recalculated immediately but the monthly mortgage payment stays the same unless you ask for a change. A £300 extra every month totals £3,600 over a full year; check it against your remaining allowance and confirm any payment instruction with the society." }
+    ]
   },
   "suffolk": {
-    overview: "Suffolk Building Society is a regional mutual lender based in Ipswich, serving borrowers across East Anglia and the UK with bespoke mortgage products. Known for its flexible, manual underwriting approach, Suffolk Building Society specialises in cases that require a more thoughtful assessment than automated systems allow. Maximum LTV is typically 80%, reflecting their cautious and considered lending philosophy.",
+    overview: "Suffolk Building Society says overpayment allowances depend on the chosen mortgage product. Its published criteria do not support treating 10% as a universal charge-free limit. An existing borrower should compare the calculator's extra-payment plan with the percentage and early repayment charge in their own offer.",
     keyFeatures: [
-      "Manual underwriting for every application — no automated declines",
-      "Specialist lending for self-employed and complex income borrowers",
-      "Lending on non-standard property types including thatched and listed buildings",
-      "Maximum 80% LTV — cautious approach with robust underwriting"
+      "The charge-free allowance, if any, is product-specific",
+      "The relevant base is the balance at completion or when the product takes effect",
+      "A lump sum of £2,000 or more can give a term-versus-payment choice",
+      "Interest is calculated daily and the debt reduces when an overpayment is applied"
     ],
-    overpaymentPolicy: "Suffolk Building Society typically permits overpayments on its mortgage products, with fixed-rate mortgages generally allowing up to 10% of the outstanding balance per year without early repayment charges. Contact Suffolk Building Society directly to confirm the specific overpayment allowance on your mortgage product.",
-    whatMakesThemDifferent: "Suffolk Building Society's willingness to lend on properties that mainstream lenders decline — thatched properties, listed buildings, flats above commercial premises — makes them invaluable for buyers of characterful or unusual East Anglian properties. Their manual underwriting means every application gets genuine human attention.",
-    bestFor: "East Anglian property buyers, those purchasing non-standard or listed property, self-employed borrowers with complex income, and buyers needing a lender that takes a considered rather than algorithmic approach.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Self-employed", "Non-standard property"]
+    overpaymentPolicy: "Suffolk says any charge-free allowance depends on the product and is based on the balance at mortgage completion or when a new product becomes effective. An overpayment above the allowance may trigger an early repayment charge; full repayment during the product period can trigger the full charge. For a lump sum of at least £2,000, borrowers can choose to reduce the term or monthly payment. Smaller lump sums generally do not adjust the monthly payment until a later product change or variation, except on the standard variable rate. Check the offer for the exact allowance and payment treatment.",
+    whatMakesThemDifferent: "The £2,000 lump-sum threshold is a decision point this calculator cannot apply automatically. The model keeps the scheduled payment level and estimates interest on a simplified monthly basis; Suffolk says its actual interest is calculated daily.",
+    bestFor: "Existing Suffolk borrowers comparing a lump sum with a regular overpayment, with their mortgage offer and product start balance to hand.",
+    typicalProducts: ["Existing repayment mortgage", "Fixed-rate product", "Standard variable rate"],
+    overpaymentSource: "https://www.suffolkbuildingsociety.co.uk/mortgages/mortgage-information/general-mortgage-criteria/",
+    sourceChecked: "10 December 2026",
+    overpaymentQuestions: [
+      { question: "Can I assume Suffolk allows 10% each year without a charge?", answer: "No universal percentage is stated in Suffolk's public criteria. Read the allowance in your own offer and identify the balance it uses at completion or product start. A £250 extra each month adds up to £3,000 over twelve months, but that alone does not establish whether it is charge-free." },
+      { question: "What is different about a £2,000 lump sum?", answer: "Suffolk says a lump sum of £2,000 or more lets you choose a shorter term or a lower monthly payment. Below £2,000, the payment generally stays unchanged until a product change or variation, apart from borrowers on its standard variable rate. Ask which option will be applied before comparing it with this model." },
+      { question: "Would I still save interest if the monthly payment stays the same?", answer: "Suffolk says the overpayment reduces the debt and daily interest immediately. The size of the saving depends on your rate, timing and remaining term. This model is an estimate and does not include an early repayment charge if your extra payment exceeds your offer's allowance." }
+    ]
   },
   "clydesdale": {
-    overview: "Clydesdale Bank is a Scottish high-street bank that now operates as part of Virgin Money UK following their 2018 merger. Offering mortgages across Scotland and the UK, Clydesdale combines its traditional Scottish banking heritage with Virgin Money's digital capabilities and product range. Clydesdale Bank mortgages are available both directly and through mortgage brokers.",
+    overview: "A Clydesdale-branded mortgage may still carry that name, but Virgin Money says its mortgage business legally transferred to Nationwide on 2 April 2026. The transfer did not itself change how an existing mortgage operates. To plan an overpayment, use your original Clydesdale or Virgin Money product terms and any subsequent notices, rather than assuming the rules for a new Nationwide deal apply.",
     keyFeatures: [
-      "Strong Scottish market presence with nationwide coverage",
-      "Part of Virgin Money UK following 2018 merger",
-      "Green mortgage products available for energy-efficient properties",
-      "Offset mortgage option available through Virgin Money range"
+      "Existing Clydesdale-branded accounts transferred legally to Nationwide in April 2026",
+      "The transfer itself did not change existing mortgage operation",
+      "Everyday and Fully Flexible products have different overpayment terms",
+      "The original offer and any later product-switch notice control the account"
     ],
-    overpaymentPolicy: "Clydesdale Bank mortgage customers can typically make overpayments on their mortgages. Fixed-rate products generally allow overpayments of up to 10% of the outstanding balance per year without early repayment charges. As part of Virgin Money UK, exact product terms may align with the wider Virgin Money range — contact Clydesdale directly to confirm your specific overpayment allowance.",
-    whatMakesThemDifferent: "Clydesdale Bank's Scottish heritage gives it particular relevance for buyers in Scotland, where property law operates under Scots law rather than English law. Their branch network across Scotland provides local support that London-centric digital lenders cannot match, while the Virgin Money merger has modernised their product range and digital capabilities.",
-    bestFor: "Scottish property buyers and remortgagers, existing Clydesdale customers, those seeking offset mortgages, and buyers of energy-efficient properties looking for green mortgage rates.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Offset", "Green mortgage", "Buy-to-let"]
+    overpaymentPolicy: "Virgin Money's existing-customer guidance says its Everyday products allow up to 10% of the mortgage balance per calendar year without an early repayment charge during the initial product period; Fully Flexible products can permit unlimited overpayments without a charge provided the loan is not fully redeemed. Those descriptions must not be applied to every legacy Clydesdale account. Check your own mortgage offer, product type and any subsequent switch terms. The April 2026 legal transfer to Nationwide did not itself change the account's operation.",
+    whatMakesThemDifferent: "The lender name on the account does not identify its overpayment facility. The published Everyday and Fully Flexible rules differ, and a later product switch can alter the terms. This calculator cannot determine which contract you hold or include an early repayment charge.",
+    bestFor: "Existing Clydesdale-branded mortgage borrowers checking their own offer and servicing notices before making a regular or one-off overpayment.",
+    typicalProducts: ["Existing Clydesdale-branded mortgage", "Everyday product where applicable", "Fully Flexible product where applicable"],
+    overpaymentSource: "https://uk.virginmoney.com/mortgages/existing-customers/our-mortgage-features/",
+    sourceChecked: "10 December 2026",
+    additionalSource: { label: "Virgin Money's Nationwide mortgage-transfer notice", url: "https://uk.virginmoney.com/nationwide-transfer/mortgages/" },
+    overpaymentQuestions: [
+      { question: "Did the Nationwide transfer reset my Clydesdale overpayment allowance?", answer: "Virgin Money says the 2 April 2026 transfer changed the legal counterparty but did not change how an existing mortgage operates. That does not tell you your allowance or reset date. Check your account's offer and later notices, and ask the servicing team if the position is unclear." },
+      { question: "Can I use the published 10% Everyday limit?", answer: "Only if your own mortgage terms place you in that product range with that facility. The public Virgin Money page also describes a different Fully Flexible product. For illustration, £200 extra each month is £2,400 over a year; neither product label nor a charge-free allowance can be inferred from that amount alone." },
+      { question: "Will a lump sum shorten my term automatically?", answer: "Do not assume so. The way an extra payment affects the contractual monthly payment can depend on the account and product. This model keeps the scheduled payment level, so ask the servicing team what will happen after your lump sum before relying on its projected payoff date." }
+    ]
   },
 
   "tsb": {
