@@ -20,6 +20,9 @@ export interface LenderContent {
   /** Lender-specific borrower questions, shown on the overpayment route only. */
   overpaymentQuestions?: { question: string; answer: string }[];
   additionalSource?: { label: string; url: string };
+  /** Distinct decision guidance for a repayment route, where verified. */
+  repaymentQuestions?: { question: string; answer: string }[];
+  repaymentSource?: string;
 }
 
 export const LENDER_CONTENT: Record<string, LenderContent> = {
@@ -351,6 +354,66 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     ]
   },
 
+  "west-one": {
+    overview: "West One offers several kinds of secured borrowing, including first-charge residential mortgages, second-charge loans and bridging finance. This monthly repayment model is for an amortising residential loan; it does not model a bridging loan, an interest-only arrangement or two loans secured on the same property.",
+    keyFeatures: [
+      "West One publishes a separate first-charge residential range",
+      "Its second-charge range can sit alongside an existing first mortgage",
+      "The product type and repayment method determine whether this model fits",
+      "The rate, fees and term must come from the individual mortgage illustration"
+    ],
+    overpaymentPolicy: "Do not infer a charge-free overpayment allowance from the West One name. First-charge, second-charge and bridging products have different contracts. Check the relevant offer and ask the lender about early repayment charges before paying extra.",
+    whatMakesThemDifferent: "A second charge adds a separate secured debt rather than replacing the first mortgage. If you have both, model each amortising balance separately and include both payments in your budget. This single-loan calculator cannot combine them or model retained-interest bridging finance.",
+    bestFor: "Borrowers with a West One first-charge residential repayment illustration who want to test the quoted loan amount, rate and term; use separate calculations for any second charge.",
+    typicalProducts: ["First-charge residential", "Second-charge mortgage", "Bridging finance"],
+    repaymentSource: "https://www.westoneloans.co.uk/residential-mortgages",
+    sourceChecked: "11 December 2026",
+    repaymentQuestions: [
+      { question: "Which West One product does this repayment estimate fit?", answer: "Use it for a first-charge residential capital-and-interest mortgage with the loan, rate and term from your illustration. West One also offers second-charge and bridging products. A bridging or interest-only deal can follow a different payment pattern, so this result is not its quoted monthly cost." },
+      { question: "What if I am keeping my current mortgage and adding a second charge?", answer: "This tool shows one loan at a time. For example, a £160,000 existing balance and a £30,000 second charge are two separate debts, not one £190,000 mortgage at a blended rate. Model each relevant repayment loan separately, then add their payments and any fees to assess your total commitment." },
+      { question: "Does the estimate tell me whether West One will lend?", answer: "No. West One describes an individual underwriting approach, but only its own assessment and offer can establish eligibility, product fees and actual repayments. The editable rate here is an example, not a current West One quotation." }
+    ]
+  },
+  "habito": {
+    overview: "Habito is a mortgage broker, not the lender that sets your mortgage rate. It became part of Monzo in April 2026, but Habito says existing customers' mortgage lender, rate and repayments did not change because of that acquisition. Use the lender named in your offer when entering details into this independent model.",
+    keyFeatures: [
+      "Habito compares mortgages from multiple lenders",
+      "The chosen lender, not Habito, sets the loan's contractual payment",
+      "The April 2026 Monzo acquisition did not itself change existing mortgages",
+      "A broker recommendation must still be checked against the lender's illustration"
+    ],
+    overpaymentPolicy: "Habito does not set one overpayment allowance across the mortgages it brokers. Your actual lender's offer determines any charge-free amount, reset date and early repayment charge. Identify that lender before using the overpayment view.",
+    whatMakesThemDifferent: "The useful comparison is between lender offers obtained through a broker, including their rates, fees and terms. A number entered here cannot represent a universal Habito product or predict which lender Habito will recommend.",
+    bestFor: "People comparing repayment scenarios for mortgage offers found through Habito, once they know the actual lender and its terms.",
+    typicalProducts: ["Brokered purchase mortgage", "Brokered remortgage", "Lender-specific product"],
+    repaymentSource: "https://www.habito.com/blog/habito-joins-monzo",
+    sourceChecked: "11 December 2026",
+    repaymentQuestions: [
+      { question: "Is Habito the lender behind this monthly payment?", answer: "No. Habito says it compares deals from many lenders and is paid by a lender if a mortgage completes. Enter the actual lender's loan amount, rate and term from your illustration; the prefilled rate here is only an example." },
+      { question: "Did Habito joining Monzo change my existing mortgage?", answer: "Habito says its April 2026 acquisition by Monzo did not change existing customers' lender, rate or repayments. If you need your current balance or payment, use your lender's statement rather than assuming a new Monzo mortgage has replaced it." },
+      { question: "How should I compare two recommendations?", answer: "Run each lender offer using the same loan amount and term, then check any product fee, other upfront costs, initial-rate end date and subsequent rate separately. This calculator estimates payments and interest; it does not rank Habito's recommendations or include every fee." }
+    ]
+  },
+  "tembo": {
+    overview: "Tembo describes itself as a specialist mortgage broker that compares lenders and schemes. Its Deposit Boost arrangement can involve a separate mortgage for a family supporter. This calculator models only one amortising loan, so it cannot show the full cost or obligations of a two-mortgage arrangement.",
+    keyFeatures: [
+      "Tembo brokers mortgages rather than setting one Tembo-wide rate",
+      "Deposit Boost can involve a separate supporter's mortgage",
+      "The chosen lender makes the final affordability and product decision",
+      "A single-loan repayment estimate does not include a supporter's debt"
+    ],
+    overpaymentPolicy: "There is no single Tembo overpayment rule for all the mortgages it brokers. Check each actual lender's offer, especially where a family-support arrangement involves more than one mortgage. This independent tool does not assess early repayment charges.",
+    whatMakesThemDifferent: "Tembo may help borrowers explore family-assisted routes such as Deposit Boost. A larger buying budget is not the same as a lower monthly payment; any supporter's separate borrowing and costs require their own assessment.",
+    bestFor: "Borrowers comparing the payment on a specific lender offer found through Tembo, while reviewing any family support commitment separately.",
+    typicalProducts: ["Brokered mortgage", "Deposit Boost arrangement", "Income Boost arrangement"],
+    repaymentSource: "https://www.tembomoney.com/mortgages/deposit-boost",
+    sourceChecked: "11 December 2026",
+    repaymentQuestions: [
+      { question: "Is the rate shown a Tembo mortgage rate?", answer: "No. Tembo is a broker and says it works with multiple lenders. Enter the rate and fees from the lender's actual illustration. A result from the prefilled example is not a Tembo offer or an affordability decision." },
+      { question: "Can this model show both parts of Deposit Boost?", answer: "No. Tembo explains that Deposit Boost can involve two separate mortgages, including one for the supporter. For illustration, a £200,000 buyer loan and a separate £25,000 supporter's loan should be assessed as two debts. This page models one repayment loan and excludes the supporter's payment and fees." },
+      { question: "What else matters before using family support?", answer: "Ask Tembo and the chosen lender to explain each person's borrowing, repayment obligation, fees and what happens if the family member needs to end their support. A single projected monthly payment cannot establish that the full arrangement is affordable for both households." }
+    ]
+  },
   "tsb": {
     overview: "TSB's mortgage guide measures the usual charge-free overpayment allowance against the amount owed on 1 January, not the balance on the day you make a payment. Regular and lump-sum extras both count toward that calendar-year limit. The amount can be higher for some products, so your offer's Flexible features section matters.",
     keyFeatures: [

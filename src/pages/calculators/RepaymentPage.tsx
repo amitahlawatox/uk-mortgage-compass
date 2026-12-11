@@ -32,6 +32,7 @@ const RepaymentPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
+  const isBroker = lender?.slug === "habito" || lender?.slug === "tembo";
 
   const [step, setStep] = useState<Step>(0);
   const [propertyPrice, setPropertyPrice] = useState(312_500);
@@ -86,20 +87,28 @@ const RepaymentPage = () => {
     return <Navigate to="/calculators/repayment" replace />;
   }
 
-  const title = lender
+  const title = isBroker
+    ? `Estimate repayments on a mortgage found through ${lender.name}`
+    : lender
     ? `Calculate monthly payments for ${lender.name} mortgages`
     : "Mortgage Repayment Calculator";
-  const intro = lender
+  const intro = isBroker
+    ? `${lender.name} is a broker, not the lender setting your mortgage terms. Enter the loan, interest rate and term from the actual lender's illustration; the prefilled rate is only an editable example.`
+    : lender
     ? `Model monthly payments for a ${lender.name} mortgage. The prefilled interest rate is an editable example, not ${lender.name}'s current standard variable rate. Enter the rate and term from your own quote to compare scenarios.`
     : "Enter a loan amount, term and illustrative rate to model monthly repayments and total interest. Results are estimates; your lender will confirm your actual payments.";
   const pagePath = city ? `calculators/repayment/${city.slug}` : lender ? `calculators/repayment/${lender.slug}` : "calculators/repayment";
   const seoTitle = city
     ? `${city.name} Mortgage Repayment Calculator | RepayWise`
+    : isBroker
+    ? `${lender.name} Mortgage Repayment Estimate | RepayWise`
     : lender
     ? `${lender.name} Mortgage Calculator — Monthly Payment in Seconds`
     : "Mortgage Repayment Calculator UK — What’s My Monthly Payment?";
   const seoDescription = city
     ? `Free mortgage repayment calculator for ${city.name}. Model monthly payments and total interest using your own loan amount, rate and term.`
+    : isBroker
+    ? `Estimate repayments for a mortgage found through ${lender.name}. Use the actual lender's offer; this is an independent, single-loan model.`
     : lender
     ? `Enter your ${lender.name} mortgage amount, rate and term to estimate monthly repayments and total interest. Free, no login.`
     : "Enter your mortgage amount, rate and term to estimate monthly repayments and total interest. Free UK calculator, no login needed.";
@@ -127,6 +136,7 @@ const RepaymentPage = () => {
           name={lender.name}
           maxLtv={lender.maxLtv}
           svr={lender.estimatedSvr}
+          showRepaymentQuestions
         />
       )}
 
@@ -135,7 +145,7 @@ const RepaymentPage = () => {
         description={seoDescription}
         path={pagePath}
         noIndex={!!city}
-        lender={lender ? { name: lender.name, maxLtv: lender.maxLtv, estimatedSvr: lender.estimatedSvr, description: lender.description, trustRating: lender.trustRating } : undefined}
+        lender={lender && !isBroker ? { name: lender.name, maxLtv: lender.maxLtv, estimatedSvr: lender.estimatedSvr, description: lender.description, trustRating: lender.trustRating } : undefined}
         calculatorType="Mortgage Repayment Calculator"
       />
 
@@ -151,7 +161,9 @@ const RepaymentPage = () => {
         <LenderContextCard
           lender={lender}
           title={`${lender.name} repayment planning`}
-          body={`Use your current deal and a current ${lender.name} quote to compare monthly payments. The prefilled rate is only an example; confirm any follow-on rate and fees with the lender.`}
+          body={isBroker
+            ? `Use the actual lender's illustration from ${lender.name} to compare monthly payments. Check the lender, product fees and term; the prefilled rate is only an example.`
+            : `Use your current deal and a current ${lender.name} quote to compare monthly payments. The prefilled rate is only an example; confirm any follow-on rate and fees with the lender.`}
           links={[
             { to: buildLenderGuidePath(lender.slug), label: `${lender.name} lender guide` },
             { to: buildLenderPath("overpayment", lender.slug), label: `${lender.name} overpayment view` },
@@ -162,7 +174,7 @@ const RepaymentPage = () => {
       ) : null}
 
       <Stepper step={step} />
-      {lender && <LenderTrustBadge lenderName={lender.name} />}
+      {lender && !isBroker && <LenderTrustBadge lenderName={lender.name} />}
       {city && <CityTrustBadge cityName={city.name} />}
       
       <div className="grid lg:grid-cols-5 gap-6 mt-8">
