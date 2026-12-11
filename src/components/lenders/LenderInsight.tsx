@@ -6,10 +6,12 @@ interface Props {
   maxLtv: number;
   svr: number;
   showOverpaymentQuestions?: boolean;
+  showRepaymentQuestions?: boolean;
 }
 
-export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestions = false }: Props) {
+export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestions = false, showRepaymentQuestions = false }: Props) {
   const content: LenderContent = LENDER_CONTENT[slug] ?? getGenericContent(name, maxLtv, svr);
+  const isBroker = slug === "habito" || slug === "tembo";
 
   return (
     <section className="mt-8 space-y-6">
@@ -17,6 +19,11 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
       <div className="rounded-xl border border-border bg-card p-6">
         <h2 className="text-lg font-semibold mb-3">About {name} Mortgages</h2>
         <p className="text-sm text-muted-foreground leading-relaxed">{content.overview}</p>
+        {content.repaymentSource && !showRepaymentQuestions && (
+          <p className="mt-3 text-xs text-muted-foreground">
+            Context checked {content.sourceChecked}. <a className="text-accent underline" href={content.repaymentSource} target="_blank" rel="noopener noreferrer">Read the {isBroker ? "broker's" : "lender's"} explanation</a> and your mortgage offer.
+          </p>
+        )}
       </div>
 
       {/* Key features */}
@@ -68,6 +75,27 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
         ))}
       </div>
 
+      {showRepaymentQuestions && content.repaymentQuestions && content.repaymentSource && (
+        <section className="rounded-xl border border-border bg-card p-6" aria-label={`${name} repayment decisions`}>
+          <h2 className="text-lg font-semibold mb-4">Checking a mortgage {isBroker ? "found through" : "from"} {name}</h2>
+          <div className="space-y-5">
+            {content.repaymentQuestions.map(({ question, answer }) => (
+              <div key={question}>
+                <h3 className="font-semibold text-sm mb-1">{question}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{answer}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-muted-foreground">
+            Guidance checked {content.sourceChecked}. Read the{" "}
+            <a className="text-accent underline" href={content.repaymentSource} target="_blank" rel="noopener noreferrer">
+              {isBroker ? "broker's explanation" : "lender's residential mortgage information"}
+            </a>{" "}
+            and the offer from the lender before making a decision.
+          </p>
+        </section>
+      )}
+
       {showOverpaymentQuestions && content.overpaymentQuestions && (
         <section className="rounded-xl border border-border bg-card p-6" aria-label={`${name} overpayment decisions`}>
           <h2 className="text-lg font-semibold mb-4">Planning a {name} overpayment</h2>
@@ -91,7 +119,7 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
       <p className="text-xs text-muted-foreground/60 px-1 leading-relaxed">
         RepayWise is an independent third-party calculator. We are not affiliated with, endorsed by, or
         partnered with {name}. All calculations use standard UK amortisation mathematics and publicly
-        available data. Always verify rates and terms directly with {name} before making financial decisions.
+        available data. Always verify rates and terms with {isBroker ? "the lender named in your offer" : name} before making financial decisions.
       </p>
     </section>
   );
