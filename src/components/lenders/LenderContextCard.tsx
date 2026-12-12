@@ -37,9 +37,9 @@ export const LenderContextCard = ({
     </p>
 
     <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-[68ch]">
-      Any prefilled rate or lending limit is an example for exploring scenarios. It is not a current{" "}
-      {lender.name} rate, lending limit or product offer. Enter the terms from your own quote and
-      check any early repayment charges before making a decision.
+      {lender.slug === "habito" || lender.slug === "tembo"
+        ? `Any prefilled rate or lending limit is an example for exploring scenarios. ${lender.name} is a broker; the lender named in your offer sets the actual rate, borrowing criteria and overpayment terms. Check that offer before making a decision.`
+        : `Any prefilled rate or lending limit is an example for exploring scenarios. It is not a current ${lender.name} rate, lending limit or product offer. Enter the terms from your own quote and check any early repayment charges before making a decision.`}
     </p>
 
     {links.length > 0 && (

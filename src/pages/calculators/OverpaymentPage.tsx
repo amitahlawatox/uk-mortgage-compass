@@ -24,6 +24,7 @@ const OverpaymentPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
+  const isBroker = lender?.slug === "habito" || lender?.slug === "tembo";
 
   const [propertyPrice, setPropertyPrice] = useState(312_500);
   const [deposit, setDeposit] = useState(62_500);
@@ -119,10 +120,14 @@ const OverpaymentPage = () => {
     return <Navigate to="/calculators/overpayment" replace />;
   }
 
-  const title = lender
+  const title = isBroker
+    ? `Plan overpayments on a mortgage found through ${lender.name}`
+    : lender
     ? `Calculate Interest Savings for ${lender.name} Mortgages`
     : "Mortgage Overpayment Calculator";
-  const intro = lender
+  const intro = isBroker
+    ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
+    : lender
     ? `Model how regular overpayments or a one-off lump sum could affect a ${lender.name} mortgage. The prefilled rate is an editable example, not ${lender.name}'s current SVR. Use the rate from your own mortgage statement or quote and check your overpayment allowance.`
     : "Enter your balance, rate and overpayment to estimate the interest and time you could save. Check your lender's allowance and charges before paying extra.";
   const pagePath = city ? `calculators/overpayment/${city.slug}` : lender ? `calculators/overpayment/${lender.slug}` : "calculators/overpayment";
@@ -135,11 +140,15 @@ const OverpaymentPage = () => {
     : "";
   const seoTitle = city
     ? `${city.name} Mortgage Overpayment Calculator | RepayWise`
+    : isBroker
+    ? `${lender.name} Mortgage Overpayment Planner | RepayWise`
     : lender
     ? `${titleName} Overpayment Calculator 2026 | RepayWise`
     : "Mortgage Overpayment Calculator UK — See How Much You Save";
   const seoDescription = city
     ? `Model mortgage overpayments in ${city.name} using your own loan balance, rate and lender terms. Check your overpayment allowance before paying extra.`
+    : isBroker
+    ? `Plan overpayments for a mortgage arranged through ${lender.name}. The actual lender's offer sets allowances and charges; this model shows one loan.`
     : lender
     ? `Estimate how extra payments could change interest and your repayment date on a ${lender.name} mortgage. Check your own deal's allowance and charges.`
     : "Model how monthly or one-off mortgage overpayments could affect interest and the repayment date. Check your lender's allowance and charges.";
@@ -172,7 +181,7 @@ const OverpaymentPage = () => {
         description={seoDescription}
         path={pagePath}
         noIndex={!!city}
-        lender={lender ? { name: lender.name, maxLtv: lender.maxLtv, estimatedSvr: lender.estimatedSvr, description: lender.description, trustRating: lender.trustRating } : undefined}
+        lender={lender && !isBroker ? { name: lender.name, maxLtv: lender.maxLtv, estimatedSvr: lender.estimatedSvr, description: lender.description, trustRating: lender.trustRating } : undefined}
         calculatorType="Mortgage Overpayment Calculator"
       />
 
@@ -188,9 +197,13 @@ const OverpaymentPage = () => {
         <LenderContextCard
           lender={lender}
           title={`${lender.name} overpayment planning`}
-          body={`Enter your actual ${lender.name} rate, remaining balance and term to explore overpayment scenarios. Confirm your product's overpayment allowance and any early repayment charge before acting.`}
+          body={isBroker
+            ? `Enter the rate, remaining balance and term from the lender that actually holds your mortgage. ${lender.name} does not set a single overpayment allowance across the deals it arranges. Confirm your lender's allowance and any early repayment charge before acting.`
+            : `Enter your actual ${lender.name} rate, remaining balance and term to explore overpayment scenarios. Confirm your product's overpayment allowance and any early repayment charge before acting.`}
+          eyebrow={isBroker ? "Broker context" : "Lender context"}
+          note={isBroker ? "This one-loan model cannot calculate charges or combine separate mortgages. Check each lender's offer and statement before paying extra." : undefined}
           links={[
-            { to: buildLenderGuidePath(lender.slug), label: `${lender.name} lender guide` },
+            { to: buildLenderGuidePath(lender.slug), label: `${lender.name} ${isBroker ? "broker" : "lender"} guide` },
             { to: buildLenderPath("repayment", lender.slug), label: `${lender.name} repayment view` },
             { to: buildLenderPath("max-borrowing", lender.slug), label: `${lender.name} borrowing view` },
           ]}
@@ -207,7 +220,7 @@ const OverpaymentPage = () => {
           <p className="text-[10px] text-muted-foreground -mt-3">Auto-calculated from property minus deposit. Edit to override.</p>
           <SliderField label="Interest rate" suffix="%" value={rate} min={0.5} max={12} step={0.05} decimals={2} onChange={setRate} />
           <SliderField label="Term (years)" value={term} min={5} max={40} step={1} onChange={setTerm} />
-      {lender && <LenderTrustBadge lenderName={lender.name} />}
+      {lender && !isBroker && <LenderTrustBadge lenderName={lender.name} />}
       {city && <CityTrustBadge cityName={city.name} />}
       
           <div className="h-px bg-border" />

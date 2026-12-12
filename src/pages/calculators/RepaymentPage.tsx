@@ -165,7 +165,7 @@ const RepaymentPage = () => {
             ? `Use the actual lender's illustration from ${lender.name} to compare monthly payments. Check the lender, product fees and term; the prefilled rate is only an example.`
             : `Use your current deal and a current ${lender.name} quote to compare monthly payments. The prefilled rate is only an example; confirm any follow-on rate and fees with the lender.`}
           links={[
-            { to: buildLenderGuidePath(lender.slug), label: `${lender.name} lender guide` },
+            { to: buildLenderGuidePath(lender.slug), label: `${lender.name} ${isBroker ? "broker" : "lender"} guide` },
             { to: buildLenderPath("overpayment", lender.slug), label: `${lender.name} overpayment view` },
             { to: buildLenderPath("max-borrowing", lender.slug), label: `${lender.name} borrowing view` },
           ]}

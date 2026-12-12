@@ -7,9 +7,10 @@ interface Props {
   svr: number;
   showOverpaymentQuestions?: boolean;
   showRepaymentQuestions?: boolean;
+  showBorrowingQuestions?: boolean;
 }
 
-export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestions = false, showRepaymentQuestions = false }: Props) {
+export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestions = false, showRepaymentQuestions = false, showBorrowingQuestions = false }: Props) {
   const content: LenderContent = LENDER_CONTENT[slug] ?? getGenericContent(name, maxLtv, svr);
   const isBroker = slug === "habito" || slug === "tembo";
 
@@ -17,7 +18,7 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
     <section className="mt-8 space-y-6">
       {/* Unique lender overview */}
       <div className="rounded-xl border border-border bg-card p-6">
-        <h2 className="text-lg font-semibold mb-3">About {name} Mortgages</h2>
+        <h2 className="text-lg font-semibold mb-3">About {name} {isBroker ? "as a mortgage broker" : "mortgages"}</h2>
         <p className="text-sm text-muted-foreground leading-relaxed">{content.overview}</p>
         {content.repaymentSource && !showRepaymentQuestions && (
           <p className="mt-3 text-xs text-muted-foreground">
@@ -42,7 +43,7 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
       {/* Overpayment policy + best for — side by side on desktop */}
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-xl border border-border bg-card p-6">
-          <h3 className="text-base font-semibold mb-3">{name} Overpayment Rules</h3>
+          <h3 className="text-base font-semibold mb-3">{isBroker ? `Who sets overpayment terms for ${name} customers?` : `${name} Overpayment Rules`}</h3>
           <p className="text-sm text-muted-foreground leading-relaxed">{content.overpaymentPolicy}</p>
           {content.overpaymentSource && (
             <p className="mt-3 text-xs text-muted-foreground">
@@ -98,7 +99,7 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
 
       {showOverpaymentQuestions && content.overpaymentQuestions && (
         <section className="rounded-xl border border-border bg-card p-6" aria-label={`${name} overpayment decisions`}>
-          <h2 className="text-lg font-semibold mb-4">Planning a {name} overpayment</h2>
+          <h2 className="text-lg font-semibold mb-4">{isBroker ? `Planning overpayments on a mortgage found through ${name}` : `Planning a ${name} overpayment`}</h2>
           <div className="space-y-5">
             {content.overpaymentQuestions.map(({ question, answer }) => (
               <div key={question}>
@@ -110,6 +111,30 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
           {content.additionalSource && (
             <p className="mt-5 text-xs text-muted-foreground">
               Further reading: <a className="text-accent underline" href={content.additionalSource.url} target="_blank" rel="noopener noreferrer">{content.additionalSource.label}</a>.
+            </p>
+          )}
+          {isBroker && content.repaymentSource && (
+            <p className="mt-5 text-xs text-muted-foreground">
+              Broker information checked {content.sourceChecked}. Read <a className="text-accent underline" href={content.repaymentSource} target="_blank" rel="noopener noreferrer">{name}&apos;s explanation</a> and the actual lender&apos;s offer.
+            </p>
+          )}
+        </section>
+      )}
+
+      {showBorrowingQuestions && content.borrowingQuestions && (
+        <section className="rounded-xl border border-border bg-card p-6" aria-label={`${name} borrowing decisions`}>
+          <h2 className="text-lg font-semibold mb-4">Assessing a mortgage found through {name}</h2>
+          <div className="space-y-5">
+            {content.borrowingQuestions.map(({ question, answer }) => (
+              <div key={question}>
+                <h3 className="font-semibold text-sm mb-1">{question}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{answer}</p>
+              </div>
+            ))}
+          </div>
+          {content.repaymentSource && (
+            <p className="mt-5 text-xs text-muted-foreground">
+              Broker information checked {content.sourceChecked}. Read <a className="text-accent underline" href={content.repaymentSource} target="_blank" rel="noopener noreferrer">{name}&apos;s explanation</a> and the actual lender&apos;s illustration.
             </p>
           )}
         </section>

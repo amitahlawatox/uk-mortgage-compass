@@ -23,6 +23,8 @@ export interface LenderContent {
   /** Distinct decision guidance for a repayment route, where verified. */
   repaymentQuestions?: { question: string; answer: string }[];
   repaymentSource?: string;
+  /** Decision guidance shown only on a broker or lender borrowing route. */
+  borrowingQuestions?: { question: string; answer: string }[];
 }
 
 export const LENDER_CONTENT: Record<string, LenderContent> = {
@@ -387,11 +389,21 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     bestFor: "People comparing repayment scenarios for mortgage offers found through Habito, once they know the actual lender and its terms.",
     typicalProducts: ["Brokered purchase mortgage", "Brokered remortgage", "Lender-specific product"],
     repaymentSource: "https://www.habito.com/blog/habito-joins-monzo",
-    sourceChecked: "11 December 2026",
+    sourceChecked: "12 December 2026",
     repaymentQuestions: [
       { question: "Is Habito the lender behind this monthly payment?", answer: "No. Habito says it compares deals from many lenders and is paid by a lender if a mortgage completes. Enter the actual lender's loan amount, rate and term from your illustration; the prefilled rate here is only an example." },
       { question: "Did Habito joining Monzo change my existing mortgage?", answer: "Habito says its April 2026 acquisition by Monzo did not change existing customers' lender, rate or repayments. If you need your current balance or payment, use your lender's statement rather than assuming a new Monzo mortgage has replaced it." },
       { question: "How should I compare two recommendations?", answer: "Run each lender offer using the same loan amount and term, then check any product fee, other upfront costs, initial-rate end date and subsequent rate separately. This calculator estimates payments and interest; it does not rank Habito's recommendations or include every fee." }
+    ],
+    overpaymentQuestions: [
+      { question: "Who decides how much I can overpay?", answer: "The lender named in your mortgage offer sets the allowance and any early repayment charge. Habito arranges mortgages from multiple lenders, so there is no single Habito allowance for every deal. Check your offer and current lender statement before entering an extra payment." },
+      { question: "Did the Monzo acquisition change my overpayment terms?", answer: "Habito says the acquisition did not change existing customers' mortgage lender, rate or repayments. It does not replace the overpayment clause in your lender's offer. If you are moving to a new deal, compare its allowance and charges with your existing one separately." },
+      { question: "What does this overpayment result leave out?", answer: "It models one repayment mortgage at a constant rate. It does not enforce your lender's allowance, calculate an early repayment charge or change the rate when a deal ends. Check those terms before treating the projected interest saving as achievable." }
+    ],
+    borrowingQuestions: [
+      { question: "Can Habito approve the amount shown here?", answer: "No. Habito compares mortgages from lenders; the lender you apply to assesses income, spending, credit, deposit and its own product rules. This page applies a simplified 4.5x income cap and budget check, not Habito's lender matching or an approval decision." },
+      { question: "How should I compare Habito recommendations?", answer: "Use the lender's illustration for each proposed loan and compare borrowing amount, deposit needed, payment, fees and deal end date. A higher modelled limit does not mean that a particular lender will offer it or that borrowing the maximum is comfortable." },
+      { question: "Does the Monzo link mean Monzo will lend?", answer: "No. Habito says Monzo is not launching mortgage products as part of the acquisition. The lender named in a recommendation or mortgage offer is the one whose criteria and terms you need to check." }
     ]
   },
   "tembo": {
@@ -407,11 +419,21 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     bestFor: "Borrowers comparing the payment on a specific lender offer found through Tembo, while reviewing any family support commitment separately.",
     typicalProducts: ["Brokered mortgage", "Deposit Boost arrangement", "Income Boost arrangement"],
     repaymentSource: "https://www.tembomoney.com/mortgages/deposit-boost",
-    sourceChecked: "11 December 2026",
+    sourceChecked: "12 December 2026",
     repaymentQuestions: [
       { question: "Is the rate shown a Tembo mortgage rate?", answer: "No. Tembo is a broker and says it works with multiple lenders. Enter the rate and fees from the lender's actual illustration. A result from the prefilled example is not a Tembo offer or an affordability decision." },
       { question: "Can this model show both parts of Deposit Boost?", answer: "No. Tembo explains that Deposit Boost can involve two separate mortgages, including one for the supporter. For illustration, a £200,000 buyer loan and a separate £25,000 supporter's loan should be assessed as two debts. This page models one repayment loan and excludes the supporter's payment and fees." },
       { question: "What else matters before using family support?", answer: "Ask Tembo and the chosen lender to explain each person's borrowing, repayment obligation, fees and what happens if the family member needs to end their support. A single projected monthly payment cannot establish that the full arrangement is affordable for both households." }
+    ],
+    overpaymentQuestions: [
+      { question: "Which mortgage should I enter for Deposit Boost?", answer: "Tembo describes Deposit Boost as involving a buyer mortgage and a separate mortgage secured on a supporter's home. Run each repayment loan separately with its own lender, balance, rate and term. One result here does not include the other loan or show the family's combined saving." },
+      { question: "Is there a Tembo-wide overpayment allowance?", answer: "No single allowance can be inferred from the broker's name. Check the offer for each lender and any early repayment charge or payment limit. The supporter's loan could have different terms from the buyer's mortgage." },
+      { question: "Will the displayed saving include fees or charges?", answer: "No. The model assumes a constant rate and applies the extra payments entered, but it does not apply either lender's allowance or an early repayment charge. Compare the projected saving against the actual costs and terms for each mortgage." }
+    ],
+    borrowingQuestions: [
+      { question: "Does this result include a Deposit Boost?", answer: "No. Tembo says Deposit Boost can use a separate mortgage on a supporter's home to provide a gifted deposit. Entering a larger deposit changes this one-loan illustration, but it does not assess the supporter's borrowing, payments or risk to their home." },
+      { question: "Can the displayed limit predict Tembo's recommendation?", answer: "No. Tembo compares lenders and specialist arrangements. This model uses a simplified income cap and budget check; each lender decides what it can lend after reviewing its own criteria and your circumstances." },
+      { question: "What should the buyer and supporter compare?", answer: "Ask for separate illustrations and a clear account of who owes each debt, the repayments, fees and security over each property. A higher purchase budget alone cannot show whether both households can afford the arrangement." }
     ]
   },
   "tsb": {
