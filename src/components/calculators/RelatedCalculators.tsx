@@ -15,7 +15,7 @@ const allCalculators: RelatedItem[] = [
   { to: "/calculators/stamp-duty", title: "Stamp Duty", blurb: "SDLT, LBTT & LTT for England, Scotland and Wales", icon: Calculator },
   { to: "/calculators/overpayment", title: "Overpayment Savings", blurb: "See how overpayments cut your interest and term", icon: TrendingDown },
   { to: "/calculators/affordability", title: "Total Cost to Buy", blurb: "Full purchase costs including fees and stamp duty", icon: Wallet },
-  { to: "/calculators/max-borrowing", title: "How Much Can I Borrow?", blurb: "Lender-style income multiplier with stress test", icon: PoundSterling },
+  { to: "/calculators/max-borrowing", title: "How Much Can I Borrow?", blurb: "Illustrative income and budget check, not lender approval", icon: PoundSterling },
   { to: "/calculators/equity", title: "Home Equity", blurb: "Your equity, LTV and net proceeds if you sell", icon: Home },
   { to: "/calculators/buy-to-let", title: "Buy-to-Let", blurb: "BTL modeller with rental yield and ICR", icon: Building2 },
   { to: "/calculators/remortgage", title: "Should I Remortgage?", blurb: "Compare your current deal vs a new rate", icon: Scale, noSlug: true },
@@ -45,6 +45,7 @@ interface RelatedCalculatorsProps {
 
 export const RelatedCalculators = ({ currentPath, max = 4, lenderSlug, lenderName }: RelatedCalculatorsProps) => {
   const currentTarget = currentPath.startsWith("/") ? currentPath : `/${currentPath}`;
+  const isBroker = lenderSlug === "habito" || lenderSlug === "tembo";
   const related = allCalculators
     .filter((c) => c.to !== "/calculators/compare" && c.to !== "/guides/help-to-buy-repayment")
     .map((c) => {
@@ -62,7 +63,9 @@ export const RelatedCalculators = ({ currentPath, max = 4, lenderSlug, lenderNam
     <section className="mt-12 pt-10 border-t border-border">
       <h2 className="text-xl font-bold tracking-tight mb-1">Related calculators</h2>
       <p className="text-sm text-muted-foreground mb-6">
-        {lenderName ? `Independent tools to plan a mortgage with ${lenderName}` : "Explore more free UK mortgage tools"}
+        {lenderName
+          ? isBroker ? `Independent tools to explore mortgage offers found through ${lenderName}` : `Independent tools to plan a mortgage with ${lenderName}`
+          : "Explore more free UK mortgage tools"}
       </p>
       <div className="grid sm:grid-cols-2 gap-3">
         {related.map((calc) => {
