@@ -24,6 +24,7 @@ const MaxBorrowingPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
+  const isBroker = lender?.slug === "habito" || lender?.slug === "tembo";
 
   const [income, setIncome] = useState(55_000);
   const [partner, setPartner] = useState(0);
@@ -57,19 +58,25 @@ const MaxBorrowingPage = () => {
 
   const totalIncome = income + partner;
   const lti = totalIncome > 0 ? result.maxBorrowing / totalIncome : 0;
-  const title = lender
+  const title = isBroker
+    ? `Explore borrowing before speaking to ${lender.name}`
+    : lender
     ? `How much could ${lender.name} lend you?`
     : "UK Mortgage Borrowing Estimate";
-  const intro = lender
+  const intro = isBroker
+    ? `${lender.name} is a mortgage broker. This simplified income and budget model cannot match you to its lenders or predict an offer. Use a current lender illustration to test a scenario; the prefilled rate is only an example.`
+    : lender
     ? `Explore a borrowing scenario for ${lender.name} using income, outgoings and deposit size. The prefilled rate is an example, not ${lender.name}'s current rate or an eligibility decision. The estimate does not apply this lender's product-specific LTV limits.`
     : "Explore an illustrative borrowing scenario using a 4.5x gross-income cap and simplified budget check. This is not a lender affordability assessment or a mortgage offer.";
   const pagePath = city ? `calculators/max-borrowing/${city.slug}` : lender ? `calculators/max-borrowing/${lender.slug}` : "calculators/max-borrowing";
   const canonicalUrl = `https://repaywise.co.uk/${pagePath}`;
   const seoTitle = city ? `${city.name} Maximum Borrowing Calculator | RepayWise` : lender
-    ? `How Much Can I Borrow with ${lender.name}? — Free Calculator`
+    ? isBroker ? `${lender.name} Mortgage Borrowing Estimate | RepayWise` : `How Much Can I Borrow with ${lender.name}? — Free Calculator`
     : "How Much Can I Borrow? UK Mortgage Calculator";
   const seoDescription = city
     ? `Explore an illustrative borrowing estimate for ${city.name} using your own income, outgoings and deposit. Confirm eligibility with a lender.`
+    : isBroker
+    ? `Explore a borrowing scenario before speaking to ${lender.name}. This independent estimate cannot predict any lender's decision or include separate family borrowing.`
     : lender
     ? `Explore an illustrative borrowing estimate for a ${lender.name} mortgage using income, outgoings and deposit. Confirm eligibility with the lender.`
     : "Explore how income, committed outgoings, rate and deposit change a modelled borrowing limit. Learn what this simplified estimate misses before speaking to a lender.";
@@ -84,7 +91,7 @@ const MaxBorrowingPage = () => {
     >
       
       {lender && (
-        <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} />
+        <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} showBorrowingQuestions />
       )}
 
 <SEO
@@ -92,10 +99,10 @@ const MaxBorrowingPage = () => {
         description={seoDescription}
         path={pagePath}
         noIndex={!!city}
-        lender={lender ? { name: lender.name, maxLtv: lender.maxLtv, estimatedSvr: lender.estimatedSvr, description: lender.description, trustRating: lender.trustRating } : undefined}
+        lender={lender && !isBroker ? { name: lender.name, maxLtv: lender.maxLtv, estimatedSvr: lender.estimatedSvr, description: lender.description, trustRating: lender.trustRating } : undefined}
         calculatorType="Maximum Mortgage Borrowing Calculator"
       />
-      {lender && <LenderTrustBadge lenderName={lender.name} />}
+      {lender && !isBroker && <LenderTrustBadge lenderName={lender.name} />}
       {city && <CityTrustBadge cityName={city.name} />}
       
 
@@ -110,10 +117,14 @@ const MaxBorrowingPage = () => {
       {lender ? (
         <LenderContextCard
           lender={lender}
-          title={`${lender.name} borrowing signals`}
-          body={`The prefilled interest rate is an example, not ${lender.name}'s published rate. This estimate does not apply product-specific LTV limits, fees or underwriting criteria. Use a current quote and check eligibility with the lender.`}
+          title={isBroker ? `${lender.name} brokered borrowing scenario` : `${lender.name} borrowing signals`}
+          body={isBroker
+            ? `This model uses its own income cap and budget check, not ${lender.name}'s lender search. Enter a lender's quoted rate and assess its fees and criteria separately. For family-assisted borrowing, include every person's mortgage commitment outside this single-loan result.`
+            : `The prefilled interest rate is an example, not ${lender.name}'s published rate. This estimate does not apply product-specific LTV limits, fees or underwriting criteria. Use a current quote and check eligibility with the lender.`}
+          eyebrow={isBroker ? "Broker context" : "Lender context"}
+          note={isBroker ? "A broker's recommendation and each lender's affordability decision are separate from this estimate. Use the actual illustrations before committing." : undefined}
           links={[
-            { to: buildLenderGuidePath(lender.slug), label: `${lender.name} lender guide` },
+            { to: buildLenderGuidePath(lender.slug), label: `${lender.name} ${isBroker ? "broker" : "lender"} guide` },
             { to: buildLenderPath("repayment", lender.slug), label: `${lender.name} repayment view` },
             { to: buildLenderPath("overpayment", lender.slug), label: `${lender.name} overpayment view` },
           ]}
