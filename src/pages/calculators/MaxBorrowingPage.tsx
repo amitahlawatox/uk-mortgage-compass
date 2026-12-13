@@ -10,7 +10,7 @@ import { LenderTrustBadge, CityTrustBadge } from "@/components/LenderTrustBadge"
 import { ShareCalculation } from "@/components/calculators/ShareCalculation";
 import { calculateAffordability } from "@/lib/finance/affordability";
 import { formatGBP } from "@/lib/finance/decimal";
-import { buildLenderGuidePath, buildLenderPath, getLenderBySlug } from "@/lib/uk/lenders";
+import { buildLenderGuidePath, buildLenderPath, getLenderBySlug, isBrokerSlug } from "@/lib/uk/lenders";
 import { getCityBySlug } from "@/lib/uk/cities";
 import { BigStat, SliderField } from "./RepaymentPage";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
@@ -24,7 +24,7 @@ const MaxBorrowingPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
-  const isBroker = lender?.slug === "habito" || lender?.slug === "tembo";
+  const isBroker = isBrokerSlug(lender?.slug);
 
   const [income, setIncome] = useState(55_000);
   const [partner, setPartner] = useState(0);
@@ -119,7 +119,9 @@ const MaxBorrowingPage = () => {
           lender={lender}
           title={isBroker ? `${lender.name} brokered borrowing scenario` : `${lender.name} borrowing signals`}
           body={isBroker
-            ? `This model uses its own income cap and budget check, not ${lender.name}'s lender search. Enter a lender's quoted rate and assess its fees and criteria separately. For family-assisted borrowing, include every person's mortgage commitment outside this single-loan result.`
+            ? lender.slug === "mojo"
+              ? "This model does not search Mojo's lender panel or direct-only deals. It applies its own income cap and budget check, so compare each proposed lender's illustration, fees and criteria rather than treating the displayed limit as an offer."
+              : `This model uses its own income cap and budget check, not ${lender.name}'s lender search. Enter a lender's quoted rate and assess its fees and criteria separately. For family-assisted borrowing, include every person's mortgage commitment outside this single-loan result.`
             : `The prefilled interest rate is an example, not ${lender.name}'s published rate. This estimate does not apply product-specific LTV limits, fees or underwriting criteria. Use a current quote and check eligibility with the lender.`}
           eyebrow={isBroker ? "Broker context" : "Lender context"}
           note={isBroker ? "A broker's recommendation and each lender's affordability decision are separate from this estimate. Use the actual illustrations before committing." : undefined}

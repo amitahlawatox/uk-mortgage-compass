@@ -1,4 +1,5 @@
 import { LENDER_CONTENT, getGenericContent, type LenderContent } from "@/lib/uk/lenderContent";
+import { isBrokerSlug } from "@/lib/uk/lenders";
 
 interface Props {
   slug: string;
@@ -12,7 +13,7 @@ interface Props {
 
 export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestions = false, showRepaymentQuestions = false, showBorrowingQuestions = false }: Props) {
   const content: LenderContent = LENDER_CONTENT[slug] ?? getGenericContent(name, maxLtv, svr);
-  const isBroker = slug === "habito" || slug === "tembo";
+  const isBroker = isBrokerSlug(slug);
 
   return (
     <section className="mt-8 space-y-6">

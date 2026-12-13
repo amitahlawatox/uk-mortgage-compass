@@ -11,7 +11,7 @@ import { ShareCalculation } from "@/components/calculators/ShareCalculation";
 import { trackIntentClick } from "@/lib/analytics";
 import { formatGBP } from "@/lib/finance/decimal";
 import { buildSchedule, calculateRepayment } from "@/lib/finance/repayment";
-import { buildLenderGuidePath, buildLenderPath, getLenderBySlug } from "@/lib/uk/lenders";
+import { buildLenderGuidePath, buildLenderPath, getLenderBySlug, isBrokerSlug } from "@/lib/uk/lenders";
 import { getCityBySlug } from "@/lib/uk/cities";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import { RelatedCalculators } from "@/components/calculators/RelatedCalculators";
@@ -32,7 +32,7 @@ const RepaymentPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
-  const isBroker = lender?.slug === "habito" || lender?.slug === "tembo";
+  const isBroker = isBrokerSlug(lender?.slug);
 
   const [step, setStep] = useState<Step>(0);
   const [propertyPrice, setPropertyPrice] = useState(312_500);

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Calculator, TrendingDown, Wallet, Home, Building2, Scale, LineChart, PoundSterling } from "lucide-react";
 import { trackIntentClick } from "@/lib/analytics";
+import { isBrokerSlug } from "@/lib/uk/lenders";
 
 interface RelatedItem {
   to: string;
@@ -45,7 +46,7 @@ interface RelatedCalculatorsProps {
 
 export const RelatedCalculators = ({ currentPath, max = 4, lenderSlug, lenderName }: RelatedCalculatorsProps) => {
   const currentTarget = currentPath.startsWith("/") ? currentPath : `/${currentPath}`;
-  const isBroker = lenderSlug === "habito" || lenderSlug === "tembo";
+  const isBroker = isBrokerSlug(lenderSlug);
   const related = allCalculators
     .filter((c) => c.to !== "/calculators/compare" && c.to !== "/guides/help-to-buy-repayment")
     .map((c) => {
