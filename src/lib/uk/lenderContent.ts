@@ -436,6 +436,37 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
       { question: "What should the buyer and supporter compare?", answer: "Ask for separate illustrations and a clear account of who owes each debt, the repayments, fees and security over each property. A higher purchase budget alone cannot show whether both households can afford the arrangement." }
     ]
   },
+  "mojo": {
+    overview: "Mojo Mortgages is a broker, not the lender that advances your mortgage. Its current service description says its advice covers first-charge mortgages from lenders it can access, and excludes deals available only by applying directly to a lender. Use the actual lender's illustration when testing a repayment or borrowing scenario here.",
+    keyFeatures: [
+      "Mojo recommends first-charge mortgage products from its accessible lender panel",
+      "Its advice does not compare direct-only lender deals",
+      "The chosen lender sets the rate, payment, overpayment terms and lending decision",
+      "This independent calculator models one capital-and-interest loan, not a recommendation"
+    ],
+    overpaymentPolicy: "Mojo cannot set one overpayment allowance across the mortgages it brokers. The actual lender's offer determines any charge-free amount, reset date and early repayment charge. If you are considering a new deal through Mojo, check both the cost of leaving your current mortgage and the terms of the proposed lender's product.",
+    whatMakesThemDifferent: "Mojo's published service scope is first-charge mortgage advice across lenders it can access. That panel does not include deals available only direct from a lender, and Mojo says it does not compare the merits of further advances, separate second charges or unsecured loans when making its mortgage recommendation.",
+    bestFor: "Borrowers comparing a first-charge lender offer found through Mojo with their current deal or another quoted offer, while checking fees and eligibility separately.",
+    typicalProducts: ["Brokered first-charge purchase", "Brokered first-charge remortgage", "Lender-specific offer"],
+    repaymentSource: "https://mojomortgages.com/how-we-help-you",
+    additionalSource: { label: "Mojo's broker-versus-lender explanation", url: "https://mojomortgages.com/broker-guides/mortgage-broker-vs-lender" },
+    sourceChecked: "13 December 2026",
+    repaymentQuestions: [
+      { question: "Is the prefilled rate a Mojo mortgage rate?", answer: "No. Mojo is a broker and the lender named in its illustration sets the loan rate and payment. Replace the example rate, amount and term with that lender's figures. This tool models a single capital-and-interest loan; it does not include a product fee or a later rate change." },
+      { question: "Can I compare a direct-only deal here?", answer: "Yes, if you have that lender's quote: enter the same loan amount and term as a Mojo recommendation, then compare payments and total costs. Mojo says its advice does not include deals available only by applying directly to a lender. The calculator does not search or rank either set of offers for you." },
+      { question: "What if I am adding borrowing to my existing mortgage?", answer: "Mojo's service document says it does not compare the merits of a further advance, a separate second charge or an unsecured loan when recommending a first-charge product. This page models one repayment loan only, so assess any existing debt, extra loan, fees and security separately before deciding." }
+    ],
+    overpaymentQuestions: [
+      { question: "Which overpayment allowance applies after using Mojo?", answer: "The allowance in the offer from the lender you actually choose, not a Mojo-wide rule. Check the lender's statement or offer for the relevant balance, allowance period and any early repayment charge before entering an extra payment." },
+      { question: "Should I overpay my current loan or switch to a Mojo-recommended deal?", answer: "Model the current loan with its own rate and allowance, then model the proposed lender's loan separately. Compare the projected interest with any exit charge, new product fee and rate after the initial deal. This calculator does not combine those costs or decide which path is cheaper." },
+      { question: "What if I make a lump sum near a remortgage?", answer: "A lump sum may use part of your current lender's charge-free allowance or trigger a charge, depending on your contract. Ask that lender for the payoff and charge position on your intended date. The model assumes extra payments are accepted without a charge and keeps the scheduled payment unchanged." }
+    ],
+    borrowingQuestions: [
+      { question: "Can Mojo approve the borrowing limit shown here?", answer: "No. This result uses RepayWise's simplified income cap and budget check. Mojo can recommend lenders from its accessible panel, but the chosen lender assesses eligibility and sets its own maximum after reviewing the application." },
+      { question: "Does the estimate cover every lender Mojo could approach?", answer: "No. It does not search Mojo's panel at all. Mojo also says its advice excludes deals available only direct from a lender. Use an actual lender's illustration and compare the deposit, rate, fees and loan amount rather than treating this modelled limit as an offer." },
+      { question: "Should I borrow the highest amount displayed?", answer: "The highest modelled amount is a scenario, not a target. Try a lower loan or a higher illustrative rate to see the payment change, then allow for tax, fees and spending the model does not assess fully. A lender and your own budget determine whether a proposed payment is workable." }
+    ]
+  },
   "tsb": {
     overview: "TSB's mortgage guide measures the usual charge-free overpayment allowance against the amount owed on 1 January, not the balance on the day you make a payment. Regular and lump-sum extras both count toward that calendar-year limit. The amount can be higher for some products, so your offer's Flexible features section matters.",
     keyFeatures: [

@@ -51,7 +51,7 @@ export const lenders: LenderData[] = [
   { name: "Perenna", slug: "perenna", estimatedSvr: 7.49, maxLtv: 95, category: "Digital", trustRating: 4, description: "Perenna offers innovative long-term fixed rate mortgages up to 30 years for UK homebuyers." },
   { name: "Habito", slug: "habito", estimatedSvr: 7.99, maxLtv: 90, category: "Broker", trustRating: 3, description: "Habito is a mortgage broker owned by Monzo; the chosen lender sets the rate and terms." },
   { name: "Generation Home", slug: "gen-h", estimatedSvr: 7.99, maxLtv: 95, category: "Digital", trustRating: 4, description: "Generation Home offers innovative mortgages allowing family members to boost a buyer's deposit and income." },
-  { name: "Mojo Mortgages", slug: "mojo", estimatedSvr: 7.99, maxLtv: 90, category: "Digital", trustRating: 3, description: "Mojo is a digital mortgage broker helping buyers find and apply for the best mortgage deals online." },
+  { name: "Mojo Mortgages", slug: "mojo", estimatedSvr: 7.99, maxLtv: 90, category: "Broker", trustRating: 3, description: "Mojo is a mortgage broker; the lender chosen from its panel sets the mortgage rate and terms." },
   { name: "Accord Mortgages", slug: "accord", estimatedSvr: 7.99, maxLtv: 95, category: "Building Society", trustRating: 4, description: "Accord Mortgages, part of Yorkshire Building Society, offers residential and buy-to-let products via brokers." },
   { name: "BM Solutions", slug: "bm-solutions", estimatedSvr: 7.99, maxLtv: 80, category: "Buy to Let", trustRating: 4, description: "BM Solutions, part of Lloyds Banking Group, is one of the UK's largest buy-to-let mortgage lenders." },
   { name: "Clydesdale Bank", slug: "clydesdale", estimatedSvr: 7.49, maxLtv: 95, category: "High Street", trustRating: 3, description: "Existing Clydesdale-branded mortgages transferred legally to Nationwide in April 2026; borrowers should check their own product terms." },
@@ -162,6 +162,10 @@ export const lenders: LenderData[] = [
 
 // Count reachable lender views, not repeated catalogue entries.
 export const distinctLenderCount = new Set(lenders.map((lender) => lender.slug)).size;
+
+/** Brokers arrange mortgages; they do not set a single lender-wide rate or allowance. */
+export const isBrokerSlug = (slug?: string): boolean =>
+  slug === "habito" || slug === "tembo" || slug === "mojo";
 
 export function getLenderBySlug(slug: string): LenderData | undefined {
   return lenders.find((l) => l.slug === slug);

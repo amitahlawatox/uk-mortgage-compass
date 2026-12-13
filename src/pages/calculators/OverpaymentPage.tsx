@@ -11,7 +11,7 @@ import { LenderTrustBadge, CityTrustBadge } from "@/components/LenderTrustBadge"
 import { ShareCalculation } from "@/components/calculators/ShareCalculation";
 import { formatGBP } from "@/lib/finance/decimal";
 import { buildSchedule, calculateRepayment } from "@/lib/finance/repayment";
-import { buildLenderGuidePath, buildLenderPath, getLenderBySlug } from "@/lib/uk/lenders";
+import { buildLenderGuidePath, buildLenderPath, getLenderBySlug, isBrokerSlug } from "@/lib/uk/lenders";
 import { getCityBySlug } from "@/lib/uk/cities";
 import { BigStat, SliderField } from "./RepaymentPage";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
@@ -24,7 +24,7 @@ const OverpaymentPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
-  const isBroker = lender?.slug === "habito" || lender?.slug === "tembo";
+  const isBroker = isBrokerSlug(lender?.slug);
 
   const [propertyPrice, setPropertyPrice] = useState(312_500);
   const [deposit, setDeposit] = useState(62_500);

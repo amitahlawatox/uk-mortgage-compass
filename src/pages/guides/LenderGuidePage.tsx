@@ -15,6 +15,8 @@ const LenderGuidePage = () => {
     return <Navigate to="/guides" replace />;
   }
 
+  const isMojo = lender.slug === "mojo";
+
   const overpaymentPath = buildLenderPath("overpayment", lender.slug);
   const repaymentPath = buildLenderPath("repayment", lender.slug);
   const maxBorrowingPath = buildLenderPath("max-borrowing", lender.slug);
@@ -23,8 +25,10 @@ const LenderGuidePage = () => {
   return (
     <SiteShell>
       <SEO
-        title={`${lender.name} Mortgage Guide 2026 | RepayWise`}
-        description={`Planning a ${lender.name} mortgage? Use repayment, overpayment and borrowing calculators with your own quoted rate and product terms.`}
+        title={isMojo ? "Mojo Mortgages Broker Planning Guide | RepayWise" : `${lender.name} Mortgage Guide 2026 | RepayWise`}
+        description={isMojo
+          ? "Use a lender's actual offer to compare repayment, overpayment and borrowing scenarios after speaking with Mojo Mortgages."
+          : `Planning a ${lender.name} mortgage? Use repayment, overpayment and borrowing calculators with your own quoted rate and product terms.`}
         path={buildLenderGuidePath(lender.slug)}
         // These pages currently share one navigation template and do not yet
         // provide enough independently checked lender-specific guidance.
@@ -32,9 +36,11 @@ const LenderGuidePage = () => {
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: `${lender.name} mortgage guide`,
+          name: isMojo ? "Mojo Mortgages broker planning guide" : `${lender.name} mortgage guide`,
           url: `https://repaywise.co.uk${buildLenderGuidePath(lender.slug)}`,
-          description: `RepayWise guide to planning a ${lender.name} mortgage with repayment, overpayment, and borrowing calculators.`,
+          description: isMojo
+            ? "RepayWise guide to comparing an actual lender's mortgage offer found through Mojo Mortgages."
+            : `RepayWise guide to planning a ${lender.name} mortgage with repayment, overpayment, and borrowing calculators.`,
         }}
       />
       <BreadcrumbJsonLd
@@ -52,20 +58,23 @@ const LenderGuidePage = () => {
             <Link className="hover:text-foreground" to="/guides">Guides</Link> /{" "}
             <span aria-current="page">{lender.name}</span>
           </nav>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-accent mb-3">Lender Guide</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-accent mb-3">{isMojo ? "Broker Guide" : "Lender Guide"}</p>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
-            {lender.name} mortgage planning, without the guesswork
+            {isMojo ? "Plan a mortgage found through Mojo Mortgages" : `${lender.name} mortgage planning, without the guesswork`}
           </h1>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-[68ch] leading-relaxed">
-            Use these calculators to compare repayment, overpayment and borrowing scenarios for a {lender.name}
-            mortgage. Replace the example figures with the rate, deposit and terms you have been offered before
-            using the results to inform a decision.
+            {isMojo
+              ? "Mojo is a broker, not the lender that provides your mortgage. Its published advice service covers first-charge mortgages from lenders it can access, excluding direct-only deals. Use these models with the actual lender's illustration, then compare fees and your existing mortgage separately."
+              : `Use these calculators to compare repayment, overpayment and borrowing scenarios for a ${lender.name} mortgage. Replace the example figures with the rate, deposit and terms you have been offered before using the results to inform a decision.`}
           </p>
 
           <LenderContextCard
             lender={lender}
             title={`What to watch with ${lender.name}`}
-            body={`If you are comparing deals or preparing for a remortgage, check your current payment, any early repayment charge, the new deal's fees and the rate that would apply when your current deal ends. Confirm those terms directly with ${lender.name}.`}
+            body={isMojo
+              ? "For a Mojo recommendation, identify the actual lender and check its quoted rate, product fee, initial deal end date and overpayment terms. Compare any early repayment charge on your current loan. Mojo does not set those lender terms."
+              : `If you are comparing deals or preparing for a remortgage, check your current payment, any early repayment charge, the new deal's fees and the rate that would apply when your current deal ends. Confirm those terms directly with ${lender.name}.`}
+            eyebrow={isMojo ? "Broker context" : "Lender context"}
             links={[
               { to: repaymentPath, label: `${lender.name} repayment calculator` },
               { to: overpaymentPath, label: `${lender.name} overpayment calculator` },
@@ -73,6 +82,12 @@ const LenderGuidePage = () => {
             ]}
             className="mt-8"
           />
+
+          {isMojo && checkedOverpayment?.repaymentSource && (
+            <p className="mt-4 text-sm text-muted-foreground">
+              Broker scope checked {checkedOverpayment.sourceChecked}. Read <a className="text-accent underline" href={checkedOverpayment.repaymentSource} target="_blank" rel="noopener noreferrer">Mojo&apos;s service description</a> and the actual lender&apos;s offer before relying on a result.
+            </p>
+          )}
 
           {checkedOverpayment?.overpaymentSource && (
             <p className="mt-4 text-sm text-muted-foreground">
@@ -95,7 +110,9 @@ const LenderGuidePage = () => {
             <Card
               icon={TrendingDown}
               title="Overpayment strategy"
-              text={`See how regular or one-off overpayments could reduce interest if you are already with ${lender.name} or comparing whether staying put beats refinancing.`}
+              text={isMojo
+                ? "Model extra payments on your current or proposed lender's loan separately. Check each lender's allowance, early repayment charge and product fees before comparing the results."
+                : `See how regular or one-off overpayments could reduce interest if you are already with ${lender.name} or comparing whether staying put beats refinancing.`}
               to={overpaymentPath}
               cta="Open overpayment model"
             />
@@ -122,12 +139,16 @@ const LenderGuidePage = () => {
               <Step
                 number="2"
                 title="Check the overpayment trade-off"
-                body={`If you already hold a ${lender.name} mortgage, use the overpayment calculator to see whether spare cash is better used reducing interest or staying liquid.`}
+                body={isMojo
+                  ? "If you have an existing mortgage, model an extra payment against that lender's terms. A Mojo recommendation for a new deal may involve different rates, fees and charges."
+                  : `If you already hold a ${lender.name} mortgage, use the overpayment calculator to see whether spare cash is better used reducing interest or staying liquid.`}
               />
               <Step
                 number="3"
                 title="Sense-check affordability"
-                body={`Finish with the borrowing calculator to see whether income, deposit, and lender-style stress tests still line up with the price bracket you want.`}
+                body={isMojo
+                  ? "Use the borrowing page for an illustrative income and budget check, then ask the proposed lender to confirm eligibility."
+                  : `Finish with the borrowing calculator to see whether income, deposit, and lender-style stress tests still line up with the price bracket you want.`}
               />
             </div>
           </section>
