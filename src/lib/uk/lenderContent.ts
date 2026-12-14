@@ -488,6 +488,68 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     ]
   },
 
+  "bm-solutions": {
+    overview: "BM Solutions is a buy-to-let and let-to-buy lender. If you already have a BM mortgage, the date of your 1 January balance matters when you plan an extra payment during an early repayment charge period. This independent calculator assumes a capital-and-interest mortgage; it cannot model an interest-only rental loan's repayment strategy.",
+    keyFeatures: [
+      "BM's published charge-free allowance during an ERC period uses the balance on 1 January",
+      "One-off and regular overpayments can both use that allowance",
+      "The mortgage offer and servicing team can confirm charges for your account",
+      "An interest-only loan needs a separate plan to repay its capital"
+    ],
+    overpaymentPolicy: "BM's intermediary criteria say that, where an early repayment charge applies, up to 10% of the amount outstanding can be repaid without that charge. BM calculates the limit from the balance on 1 January of the current calendar year and says it may change or withdraw the concession. Amounts above the limit may incur a charge, including around a product transfer or further advance. Check the offer, earlier overpayments and remaining allowance with BM before sending money.",
+    whatMakesThemDifferent: "The 1 January reference balance may be different from today's balance. If you plan to switch products, BM says the concession on charges near the end of an ERC period does not excuse overpayments above the 10% allowance. The calculator does not test either condition.",
+    bestFor: "Existing BM capital-and-interest borrowers comparing a planned extra payment with their remaining calendar-year allowance. Interest-only landlords should use a model suited to their repayment method and check their capital repayment plan.",
+    typicalProducts: ["Buy-to-let", "Let-to-buy", "Product transfer"],
+    overpaymentSource: "https://www.bmsolutions.co.uk/personal-criteria",
+    additionalSource: { label: "BM's product-transfer process", url: "https://www.bmsolutions.co.uk/placing-business/product-transfers" },
+    sourceChecked: "14 December 2026",
+    overpaymentQuestions: [
+      { question: "How do I estimate the annual allowance?", answer: "If the balance on 1 January was £180,000, 10% is £18,000. Twelve extra payments of £500 total £6,000, leaving £12,000 in this simple illustration before any other overpayments. Your actual offer, account history and BM's confirmed allowance control." },
+      { question: "Does a product transfer reset or remove the charge?", answer: "Do not assume so. BM says overpayments above the 10% limit can still attract an ERC when a product transfer or further advance is involved, even close to the ERC expiry. Ask BM for the amount and timing before combining a lump sum with a switch." },
+      { question: "Can I use the interest saving shown for an interest-only mortgage?", answer: "No. This calculator keeps a scheduled capital-and-interest payment in place and estimates an earlier payoff. An interest-only mortgage pays interest differently and requires a way to repay the principal; use your actual loan terms and ask BM how a capital payment changes the balance and future interest." }
+    ]
+  },
+  "tmw": {
+    overview: "The Mortgage Works (TMW) provides buy-to-let mortgages and lets borrowers make regular or one-off overpayments. The charge-free limit depends on the mortgage product. This calculator illustrates a capital-and-interest loan only; it does not reproduce an interest-only landlord's payment schedule.",
+    keyFeatures: [
+      "Managed Rate and Variable Rate mortgages allow unlimited overpayments without an ERC under TMW's current guidance",
+      "Fixed and Lifetime Variable mortgages usually have a 10% annual allowance, subject to the offer",
+      "TMW normally allocates an overpayment to interest-only parts first",
+      "Borrowers can ask TMW to apply an overpayment differently"
+    ],
+    overpaymentPolicy: "TMW says Managed Rate and Variable Rate mortgages can be overpaid without an early repayment charge. Fixed and Lifetime Variable mortgages usually permit 10% a year without a charge, although some products differ. Check the mortgage offer or latest annual statement for your own allowance; the calculator does not know the relevant balance, reset date, earlier payments or ERC.",
+    whatMakesThemDifferent: "TMW's published allocation order matters for mortgages with several parts: unless instructed otherwise, it applies extra money to interest-only parts first, then the highest-rate part and then the highest balance. A single-loan calculator cannot predict the saving across those parts.",
+    bestFor: "TMW capital-and-interest borrowers testing an extra payment against the terms in their offer or annual statement. Landlords with interest-only or split mortgages should check TMW's allocation and calculate each part separately.",
+    typicalProducts: ["Buy-to-let fixed rate", "Lifetime Variable", "Managed Rate", "Variable Rate"],
+    overpaymentSource: "https://www.themortgageworks.co.uk/manage-your-mortgage/overpayments",
+    sourceChecked: "14 December 2026",
+    overpaymentQuestions: [
+      { question: "Is every TMW mortgage limited to 10%?", answer: "No. TMW's guidance says Managed Rate and Variable Rate products have no charge-free overpayment limit, while fixed and Lifetime Variable products usually allow 10% annually. Some deals differ. Use your offer or annual statement, not a generic 10% assumption." },
+      { question: "What does a regular extra payment add up to?", answer: "An extra £250 each month totals £3,000 over 12 months. That is arithmetic, not a confirmed TMW allowance. Include lump sums and previous extras, and ask TMW for the remaining charge-free amount before making a payment." },
+      { question: "What if my mortgage has an interest-only part?", answer: "TMW says it normally allocates overpayments to interest-only parts first unless you request otherwise. This model assumes one capital-and-interest balance and cannot show that allocation or an interest-only repayment plan. Ask TMW how it will apply the money and what future payment changes to expect." }
+    ]
+  },
+  "progressive": {
+    overview: "Progressive Building Society serves mortgage borrowers in Northern Ireland. Its overpayment FAQ sets a minimum capital payment and describes an annual charge-free allowance tied to the start of the mortgage or latest rate deal. The calculator below estimates a capital-and-interest scenario, not Progressive's account-specific charge or payment recalculation.",
+    keyFeatures: [
+      "Progressive's published minimum overpayment is £500",
+      "Its FAQ describes up to 10% of the relevant outstanding balance each allowance year without an ERC",
+      "The allowance year begins at mortgage completion or the latest rate deal's start date",
+      "An overpayment reduces the balance and interest from the date it is credited"
+    ],
+    overpaymentPolicy: "Progressive's FAQ says up to 10% of the balance outstanding can be overpaid each year without an early repayment charge, with the year beginning at original completion or the start of the latest interest-rate deal. It also states a £500 minimum capital overpayment. Paying above the limit or repaying in full may incur an ERC; check the offer and ask Progressive for your current allowance and charge before paying.",
+    whatMakesThemDifferent: "The £500 minimum means a small monthly-extra scenario in this calculator may not be a payment Progressive will accept as a capital overpayment. The allowance period may also start on a deal anniversary rather than 1 January. Progressive's own account records determine both points.",
+    bestFor: "Progressive borrowers testing a qualifying lump-sum or regular capital payment after checking their deal anniversary, earlier overpayments and current balance with the Society.",
+    typicalProducts: ["Residential fixed rate", "Discounted rate", "Existing mortgage"],
+    overpaymentSource: "https://theprogressive.com/faqs?page=7",
+    additionalSource: { label: "Progressive's mortgage tariff of charges", url: "https://theprogressive.com/support/mortgage-support/mortgage-tariff-of-charges" },
+    sourceChecked: "14 December 2026",
+    overpaymentQuestions: [
+      { question: "Will Progressive accept £200 extra each month?", answer: "Its published minimum capital overpayment is £500, so do not treat a £200 monthly setting here as an available payment method. Ask the Society whether you can save toward a qualifying lump sum and how it should be marked as a capital payment." },
+      { question: "Which year does the 10% allowance use?", answer: "Progressive says it starts at original mortgage completion or the start of your latest rate deal. For illustration, 10% of a £150,000 balance at the relevant start date is £15,000, but only Progressive can confirm your applicable balance, year and amount remaining after earlier extras." },
+      { question: "Does the displayed saving include an early repayment charge?", answer: "No. Progressive's tariff says a charge can apply if you exceed the mortgage's allowed overpayment or leave during a special-rate period. The model assumes extra payments are accepted without a fee and keeps the scheduled repayment unchanged; compare its result with Progressive's account-specific charge and payment treatment." }
+    ]
+  },
   "kent-reliance": {
     overview: "Kent Reliance stopped accepting new intermediary mortgage business in December 2025, but continues to support existing customers and product transfers. This page is for borrowers who already hold a Kent Reliance mortgage and want to assess an extra payment against the terms of that account.",
     keyFeatures: [
