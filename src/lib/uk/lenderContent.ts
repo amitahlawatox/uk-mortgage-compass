@@ -79,30 +79,45 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     sourceChecked: "27 November 2026"
   },
   "halifax": {
-    overview: "Halifax is the UK's largest mortgage lender by volume, part of Lloyds Banking Group. Known for consistent availability and straightforward products, Halifax serves first-time buyers, home movers and remortgagers through its extensive branch network and online platform. They process more mortgage applications than any other UK lender.",
+    overview: "Halifax's overpayment guidance is most useful when read alongside your 1 January balance and any separate mortgage sub-accounts. A regular extra payment and a later lump sum can use the same annual allowance. This independent calculator models one capital-and-interest balance, so it cannot allocate money between sub-accounts or calculate an early repayment charge.",
     keyFeatures: [
-      "UK's largest mortgage lender by volume — extensive processing capacity",
-      "Cashback on completion available on selected products",
-      "Shared Equity scheme available for new-build properties",
-      "Speed Promise guarantees on mortgage application processing times"
+      "Where an ERC applies, Halifax's published allowance uses the amount owed on 1 January",
+      "Regular and one-off extras both count towards the calendar-year allowance",
+      "A payment can be directed to a particular sub-account; otherwise Halifax normally divides it across the account",
+      "Extra payments do not automatically shorten the contractual term or lower the monthly payment"
     ],
-    overpaymentPolicy: "Halifax permits overpayments of up to 10% of the outstanding balance per year on fixed-rate mortgages without early repayment charges. Their Standard Variable Rate mortgage allows unlimited overpayments at any time.",
-    whatMakesThemDifferent: "Halifax's scale means they can process applications faster than many competitors. Their cashback offers on completion can offset moving costs, and their dedicated first-time buyer range makes them one of the most accessible lenders for new entrants to the property market.",
-    bestFor: "First-time buyers wanting a straightforward application process, borrowers who value cashback on completion, and anyone who wants the security of the UK's largest mortgage lender.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "10-year fixed", "Tracker", "Shared Equity new-build"]
+    overpaymentPolicy: "Halifax says that where an early repayment charge applies, up to 10% of the balance owed on 1 January can be overpaid during that calendar year without the charge. Regular and one-off overpayments share the allowance. If the total exceeds it, Halifax says it charges only on the excess. The account's offer, earlier payments and sub-account terms still determine the actual cost; request your remaining allowance before paying.",
+    whatMakesThemDifferent: "Halifax lets borrowers choose a sub-account in online or mobile banking. Without an instruction, it normally spreads an extra payment across parts in the same proportions as the monthly payment. Those parts may have different rates, repayment methods or charges, which a one-loan estimate cannot represent.",
+    bestFor: "Existing Halifax repayment borrowers checking how an extra payment could affect one loan before confirming the allowance and any sub-account allocation with Halifax.",
+    typicalProducts: ["Repayment mortgage", "Interest-only mortgage", "Split sub-accounts"],
+    overpaymentSource: "https://www.halifax.co.uk/mortgages/existing-customers/set-up-a-regular-overpayment.html",
+    additionalSource: { label: "Halifax's annual payment recalculation guidance", url: "https://www.halifax.co.uk/mortgages/existing-customers/annual-recalculation.html" },
+    sourceChecked: "15 December 2026",
+    overpaymentQuestions: [
+      { question: "How much of the calendar-year allowance might remain?", answer: "If your 1 January balance was £180,000, 10% is £18,000. Twelve extra payments of £250 total £3,000; a further £5,000 lump sum would bring the illustrative total to £8,000. That leaves £10,000 only if the standard allowance applies and there were no other extras. Ask Halifax for the actual remainder." },
+      { question: "Which part of a split mortgage will receive my overpayment?", answer: "Halifax says you can select a sub-account. Otherwise it normally allocates the money across parts in proportion to their monthly payments. Check each part's rate, ERC and repayment method; the calculator's single balance cannot show the combined result." },
+      { question: "Will my Halifax mortgage end on the earlier date shown here?", answer: "Not automatically. The model keeps your scheduled payment steady; Halifax may recalculate a monthly payment, and a contractual term change may require a separate request. Check the account after paying rather than treating the modelled payoff date as a promise." }
+    ]
   },
   "lloyds-bank": {
-    overview: "Lloyds Bank is one of the UK's oldest and most established banks, part of Lloyds Banking Group alongside Halifax and Scottish Widows. Lloyds offers a comprehensive mortgage range with competitive rates, particularly for existing banking customers. They are a major force in both residential and buy-to-let lending.",
+    overview: "Lloyds Bank distinguishes the interest saving from an overpayment and what happens to your contractual monthly payment. Paying extra reduces the balance, but Lloyds may recalculate the payment rather than shorten the term. Use this calculator to test a steady-payment scenario, then confirm the treatment on your own account.",
     keyFeatures: [
-      "Existing Lloyds current account holders may access preferential rates",
-      "Lend a Hand mortgage allows family members to use savings as security",
-      "Competitive buy-to-let products through specialist division",
-      "Green Living Reward offers reduced rates for energy-efficient homes"
+      "Lloyds says the usual charge-free limit is up to 10% of the year-start balance, subject to the deal",
+      "Tracker and standard variable-rate products may allow more without an ERC",
+      "Interest is calculated daily, so payment timing can affect actual interest",
+      "Interest-only borrowers still need a plan to repay the remaining capital"
     ],
-    overpaymentPolicy: "Lloyds allows overpayments of up to 10% of the outstanding balance per calendar year on fixed-rate products without incurring ERCs. Tracker and variable rate mortgages typically allow unlimited overpayments.",
-    whatMakesThemDifferent: "Lloyds's Green Living Reward offers a rate reduction for borrowers buying or remortgaging energy-efficient properties. Their Lend a Hand product is popular with first-time buyers whose parents want to help without gifting a deposit outright.",
-    bestFor: "Existing Lloyds customers, buyers of energy-efficient homes, first-time buyers with family financial support, and buy-to-let investors.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Green Living", "Lend a Hand", "Buy-to-let"]
+    overpaymentPolicy: "Lloyds says borrowers can usually overpay up to 10% of their year-start balance before an early repayment charge may apply. A tracker or standard variable-rate deal may have no such charge, but the offer controls. Ask Lloyds for your remaining allowance and the charge on any proposed excess or full repayment; the calculator does not apply either.",
+    whatMakesThemDifferent: "Lloyds explains that daily interest can make the date of a payment matter, while a later payment recalculation can lower the monthly bill instead of bringing forward the payoff date. The calculator uses monthly steps and holds the original repayment steady, so its interest and term figures are illustrations.",
+    bestFor: "Existing Lloyds repayment borrowers comparing an extra payment with keeping cash available, after checking the deal's charge-free allowance and how Lloyds will set future payments.",
+    typicalProducts: ["Repayment mortgage", "Interest-only mortgage", "Tracker", "Standard variable rate"],
+    overpaymentSource: "https://www.lloydsbank.com/mortgages/help-and-guidance/should-i-overpay-my-mortgage.html",
+    sourceChecked: "15 December 2026",
+    overpaymentQuestions: [
+      { question: "Is 10% of today's Lloyds balance my allowance?", answer: "Usually not. Lloyds describes a limit of up to 10% of the year-start balance, subject to your deal. If that balance was £150,000, 10% is £15,000; £200 extra each month totals £2,400 over a full year. The illustrative £12,600 remainder assumes no earlier extras and the standard limit. Check your account before paying more." },
+      { question: "Does an overpayment guarantee an earlier payoff?", answer: "No. Lloyds says it may work payments out again so they are lower, which does not automatically shorten the mortgage term. This model holds the scheduled payment constant. Confirm whether you want a lower payment or a shorter term and what Lloyds can arrange." },
+      { question: "Can an interest-only borrower use this saving figure?", answer: "No. On an interest-only loan, normal monthly payments do not repay capital. A capital overpayment can reduce the balance and interest, but this page models a repayment loan and cannot replace the plan to clear the remaining capital at term end." }
+    ]
   },
   "santander": {
     overview: "Santander UK offers mortgages with fixed and non-fixed rates. Its overpayment limits depend on the type of deal you hold, so use your current mortgage offer and online account when planning an extra payment.",
@@ -194,17 +209,25 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     typicalProducts: ["2-year fixed", "5-year fixed", "10-year fixed", "Tracker", "Green Mortgage", "Family Deposit"]
   },
   "coventry": {
-    overview: "Coventry Building Society is the UK's second-largest building society by assets, known for consistently offering some of the most competitive mortgage rates in the market. As a mutual owned by its members, Coventry reinvests profits into better rates rather than shareholder dividends, which is reflected in their regularly appearing at the top of best-buy tables.",
+    overview: "Coventry Building Society distinguishes a smaller overpayment from a larger capital repayment. That distinction affects whether it recalculates the monthly payment or changes the term. Check how Coventry will classify the amount you plan to send before treating this calculator's earlier payoff date as an account outcome.",
     keyFeatures: [
-      "Frequently tops best-buy rate tables across multiple LTV brackets",
-      "No arrangement fees on many standard products",
-      "Member-owned mutual — profits go to better rates, not shareholders",
-      "Strong intermediary presence — widely available through mortgage brokers"
+      "Coventry asks borrowers to contact it before making extra payments",
+      "The threshold for a capital repayment depends on three times the contractual monthly payment, with a £1,000 floor",
+      "An ordinary overpayment does not automatically trigger a payment recalculation",
+      "Early repayment charges depend on the actual mortgage terms"
     ],
-    overpaymentPolicy: "Coventry Building Society typically allows overpayments of up to 10% of the outstanding mortgage balance per year on fixed-rate deals without early repayment charges. Contact Coventry directly for current terms on your specific product.",
-    whatMakesThemDifferent: "Coventry BS is remarkable for the consistency of their competitive pricing. While other lenders occasionally appear in best-buy tables, Coventry is almost always there. Their low-fee, low-rate model makes them particularly attractive for remortgagers who want a clean, competitive deal without hidden costs.",
-    bestFor: "Rate-sensitive borrowers who want the cheapest deal, remortgagers looking for low fees, and anyone who prefers dealing with a mutual rather than a shareholder-owned bank.",
-    typicalProducts: ["2-year fixed", "3-year fixed", "5-year fixed", "Tracker", "Buy-to-let fixed"]
+    overpaymentPolicy: "Coventry's customer guidance treats an extra payment as a capital repayment when it is at least three times the contractual monthly payment, provided that amount is £1,000 or more; where three times the payment is below £1,000, the capital-repayment threshold is £1,000. Smaller extras are overpayments. Coventry says the account's terms may include an early repayment charge, so confirm the charge-free amount and how an extra payment will be applied before acting.",
+    whatMakesThemDifferent: "For daily-interest accounts, Coventry says an overpayment is credited immediately but does not automatically recalculate monthly payments. Annual or half-yearly interest accounts can follow a different interest-recalculation timetable. A single monthly-step model cannot reproduce those account rules.",
+    bestFor: "Existing Coventry repayment borrowers deciding whether to make smaller regular extras or a larger capital repayment, after asking Coventry how the payment and any ERC will be handled.",
+    typicalProducts: ["Repayment mortgage", "Interest-only mortgage", "Daily-interest account", "Annual-interest account"],
+    overpaymentSource: "https://www.coventrybuildingsociety.co.uk/member/help/mortgages/paying-more.html",
+    additionalSource: { label: "Coventry's early-repayment charge guidance", url: "https://www.coventrybuildingsociety.co.uk/member/help/mortgages/charges-repaying-early.html" },
+    sourceChecked: "15 December 2026",
+    overpaymentQuestions: [
+      { question: "How could Coventry classify a £2,500 extra payment?", answer: "If the contractual payment is £800, three times that is £2,400, so Coventry's published rule would treat £2,500 as a capital repayment. A £2,000 extra would be an overpayment under that threshold. Ask Coventry before paying: previous instructions and account terms can affect processing." },
+      { question: "Will a smaller extra payment reduce next month's bill?", answer: "Not automatically on Coventry's daily-interest scheme. Coventry says an ordinary overpayment is credited to the account but it does not recalculate the contractual payment unless you request a capital repayment and the terms allow it. This model assumes the payment remains steady." },
+      { question: "What if my mortgage uses annual or half-yearly interest?", answer: "Coventry says the balance falls when it receives an overpayment, but interest may not be recalculated until the next applicable 1 January or 1 July. This calculator cannot reproduce that timing; ask Coventry for the actual interest effect and any charge." }
+    ]
   },
 
   "accord": {
@@ -221,17 +244,25 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Buy-to-let fixed", "Remortgage"]
   },
   "leeds": {
-    overview: "Leeds Building Society is one of the UK's largest building societies, with over 150 years of history serving members across the UK. As a mutual organisation, Leeds Building Society is owned by its members rather than external shareholders, which allows it to focus on delivering competitive mortgage products and strong service. They offer a comprehensive range of residential mortgages with particular strength in higher LTV lending.",
+    overview: "Leeds Building Society says the effect of an extra payment depends in part on whether the mortgage uses daily or annual interest. For an annual-interest account, a payment below £1,000 does not reduce the balance on which interest is charged immediately. Use this calculator as a scenario and check your statement and offer before expecting the modelled saving.",
     keyFeatures: [
-      "Specialist products for first-time buyers including 95% LTV deals",
-      "Shared ownership mortgages with competitive rates",
-      "Holiday let mortgages — one of few lenders in this specialist niche",
-      "Offset mortgages allowing savings to reduce interest charges"
+      "Leeds says the fee-free annual allowance depends on the mortgage product; 10% is usual, not universal",
+      "A daily-interest account reduces the interest-bearing balance when an overpayment is credited",
+      "On an annual-interest account, an overpayment must be at least £1,000 for an immediate interest-bearing balance reduction",
+      "An early repayment charge or exit fee may apply under the offer"
     ],
-    overpaymentPolicy: "Leeds Building Society typically allows overpayments of up to 10% of the outstanding mortgage balance per year on fixed-rate products without incurring early repayment charges. Tracker and variable-rate mortgage holders can usually overpay without limit. Check your specific mortgage offer document for your exact terms.",
-    whatMakesThemDifferent: "Leeds Building Society stands out for its willingness to lend in specialist areas that larger banks avoid — most notably holiday let mortgages and shared ownership. Their mutual structure means policy decisions are made with members in mind, which often translates into more sensible underwriting decisions for borrowers in unusual situations.",
-    bestFor: "First-time buyers with smaller deposits, shared ownership purchasers, holiday let investors, and savers interested in offset mortgages.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Offset", "Holiday let", "Shared ownership"]
+    overpaymentPolicy: "Leeds' mortgage-statement guidance says some products allow overpayments without fees up to a product-specific yearly limit, usually 10% of the balance. It does not promise that every tracker or variable-rate borrower has an unlimited allowance. Check the mortgage offer or ask Leeds for your remaining limit and any early repayment charge or exit fee before an extra payment or full redemption.",
+    whatMakesThemDifferent: "Leeds distinguishes daily interest from annual interest. A qualifying overpayment on a daily-interest mortgage reduces the balance on which interest is charged straight away; on an annual-interest account, Leeds says the overpayment must be at least £1,000 for that immediate effect. The calculator does not identify your interest scheme.",
+    bestFor: "Existing Leeds repayment borrowers comparing a lump sum with smaller regular extras, after identifying the interest scheme and checking the offer's allowance and charges.",
+    typicalProducts: ["Daily-interest mortgage", "Annual-interest mortgage", "Repayment mortgage", "Interest-only mortgage"],
+    overpaymentSource: "https://www.leedsbuildingsociety.co.uk/mortgages/mortgage-statement/",
+    additionalSource: { label: "Leeds' tariff of mortgage charges", url: "https://www.leedsbuildingsociety.co.uk/mortgages/tariff-of-mortgage-charges/" },
+    sourceChecked: "15 December 2026",
+    overpaymentQuestions: [
+      { question: "Does a £600 extra payment reduce interest immediately?", answer: "On Leeds' daily-interest scheme, the credited payment reduces the interest-bearing balance straight away. On its annual-interest scheme, Leeds says an overpayment must be at least £1,000 for that immediate effect. Ask which scheme your mortgage uses; the calculator applies one simplified monthly schedule." },
+      { question: "Is my charge-free allowance always 10%?", answer: "No. Leeds describes 10% as usual, with the amount depending on the product. If a £160,000 balance were subject to a 10% limit, £16,000 would be a simple annual illustration, not a confirmed allowance. Check the offer and previous overpayments with Leeds." },
+      { question: "Should I use the modelled saving as my net benefit?", answer: "No. This estimate assumes extra payments are accepted without a fee and the scheduled repayment stays steady. Leeds says an ERC or mortgage exit fee may apply; compare those actual costs and the account's interest timing before deciding." }
+    ]
   },
   "precise": {
     overview: "Precise's residential mortgage guidance explains a practical difference between applications submitted before and after 28 September 2026: how an overpayment is applied can affect your actual balance and monthly payment. The calculator's shorter-term illustration assumes the scheduled payment stays level, so check which treatment applies to your account.",
