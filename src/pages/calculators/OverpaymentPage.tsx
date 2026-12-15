@@ -25,6 +25,7 @@ const OverpaymentPage = () => {
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
   const isBroker = isBrokerSlug(lender?.slug);
+  const isHalifax = lender?.slug === "halifax";
 
   const [propertyPrice, setPropertyPrice] = useState(312_500);
   const [deposit, setDeposit] = useState(62_500);
@@ -120,26 +121,31 @@ const OverpaymentPage = () => {
     return <Navigate to="/calculators/overpayment" replace />;
   }
 
-  const title = isBroker
+  const title = isHalifax
+    ? "Halifax Mortgage Overpayment Calculator"
+    : isBroker
     ? `Plan overpayments on a mortgage found through ${lender.name}`
     : lender
     ? `Calculate Interest Savings for ${lender.name} Mortgages`
     : "Mortgage Overpayment Calculator";
-  const intro = isBroker
+  const intro = isHalifax
+    ? "Enter your balance, rate and extra payment to estimate interest saved and a possible earlier payoff. Where an early repayment charge applies, Halifax's published allowance is up to 10% of the amount owed on 1 January. Check your remaining allowance and mortgage parts before paying."
+    : isBroker
     ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
     : lender
     ? `Model how regular overpayments or a one-off lump sum could affect a ${lender.name} mortgage. The prefilled rate is an editable example, not ${lender.name}'s current SVR. Use the rate from your own mortgage statement or quote and check your overpayment allowance.`
     : "Enter your balance, rate and overpayment to estimate the interest and time you could save. Check your lender's allowance and charges before paying extra.";
   const pagePath = city ? `calculators/overpayment/${city.slug}` : lender ? `calculators/overpayment/${lender.slug}` : "calculators/overpayment";
   const canonicalUrl = `https://repaywise.co.uk/${pagePath}`;
-  // Titles must stay under ~60 chars or Google truncates them (Ahrefs flagged
-  // 9 pages at 71-80). "Building Society" alone eats 16 characters, so we
-  // abbreviate it in the title only — the H1 and body keep the full name.
+  // Keep titles concise and descriptive; Google may truncate them to fit a device.
+  // Abbreviate "Building Society" in generic lender titles only.
   const titleName = lender
     ? lender.name.replace(/ Building Society$/, " BS").replace(/ Bank$/, "")
     : "";
   const seoTitle = city
     ? `${city.name} Mortgage Overpayment Calculator | RepayWise`
+    : isHalifax
+    ? "Halifax Mortgage Overpayment Calculator | RepayWise"
     : isBroker
     ? `${lender.name} Mortgage Overpayment Planner | RepayWise`
     : lender
@@ -147,6 +153,8 @@ const OverpaymentPage = () => {
     : "Mortgage Overpayment Calculator UK — See How Much You Save";
   const seoDescription = city
     ? `Model mortgage overpayments in ${city.name} using your own loan balance, rate and lender terms. Check your overpayment allowance before paying extra.`
+    : isHalifax
+    ? "Estimate interest and time saved on a Halifax mortgage. Check its 1 January allowance and split-account rules before paying extra."
     : isBroker
     ? `Plan overpayments for a mortgage arranged through ${lender.name}. The actual lender's offer sets allowances and charges; this model shows one loan.`
     : lender
@@ -172,7 +180,7 @@ const OverpaymentPage = () => {
       }}
     >
       
-      {lender && (
+      {lender && !isHalifax && (
         <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} showOverpaymentQuestions />
       )}
 
@@ -193,7 +201,7 @@ const OverpaymentPage = () => {
         ]}
       />
 
-      {lender ? (
+      {lender && !isHalifax ? (
         <LenderContextCard
           lender={lender}
           title={`${lender.name} overpayment planning`}
@@ -210,6 +218,16 @@ const OverpaymentPage = () => {
           className="mb-6"
         />
       ) : null}
+
+      {isHalifax && (
+        <p className="mb-5 text-sm text-muted-foreground">
+          This tool estimates savings, not your remaining charge-free allowance. Check your offer and{" "}
+          <a className="text-accent underline" href="https://www.halifax.co.uk/mortgages/existing-customers/set-up-a-regular-overpayment.html" target="_blank" rel="noopener noreferrer">
+            Halifax&apos;s current overpayment guidance
+          </a>{" "}
+          before sending money.
+        </p>
+      )}
 
       <div className="grid lg:grid-cols-5 gap-6">
         <div className="lg:col-span-2 glass-card rounded-2xl p-6 space-y-5">
@@ -336,6 +354,10 @@ const OverpaymentPage = () => {
           />
         </div>
       </div>
+
+      {isHalifax && lender && (
+        <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} showOverpaymentQuestions />
+      )}
 
       {!lender && !city && <LastUpdated date="8 December 2026" />}
       <section className="mt-8 rounded-2xl border border-border p-5 text-sm">
