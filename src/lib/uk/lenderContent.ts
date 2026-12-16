@@ -120,19 +120,25 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     ]
   },
   "santander": {
-    overview: "Santander UK offers mortgages with fixed and non-fixed rates. Its overpayment limits depend on the type of deal you hold, so use your current mortgage offer and online account when planning an extra payment.",
+    overview: "Santander's overpayment rules turn on whether each loan part is fixed-rate. A fixed-rate allowance runs from January to December and does not restart if you switch deals during the year. This independent calculator models one repayment balance at a constant rate; it cannot read your Santander account or decide whether an extra payment will incur a charge.",
     keyFeatures: [
-      "A fixed-rate loan has a 10% overpayment allowance per calendar year",
-      "Unused fixed-rate allowance cannot be carried into the next calendar year",
-      "Non-fixed-rate mortgages allow unlimited overpayments without an early repayment charge",
-      "The remaining allowance and any charge can be checked in Santander online banking"
+      "Santander publishes a charge-free allowance of up to 10% of each fixed-rate loan in a calendar year",
+      "Unused allowance does not carry forward, and changing deals during the year does not reset it",
+      "Santander says non-fixed-rate loans have no overpayment limit or early repayment charge for overpayments",
+      "Its app and online banking show the remaining allowance and any early repayment charge"
     ],
-    overpaymentPolicy: "Santander says you can overpay up to 10% of each fixed-rate loan in a calendar year without an early repayment charge. Unused allowance cannot be carried forward. Paying off the mortgage in full or making certain other changes may be treated differently, so check your offer and the remaining allowance in online banking. Santander says non-fixed-rate borrowers can overpay without an early repayment charge.",
-    whatMakesThemDifferent: "Santander's allowance uses a January-to-December year; changing to a different deal during that year does not reset it. The lender explains that regular and one-off overpayments can be combined.",
-    bestFor: "Santander borrowers comparing a planned overpayment with their remaining calendar-year allowance and any early repayment charge in their own account.",
+    overpaymentPolicy: "Santander says you can overpay up to 10% of each fixed-rate loan between January and December without an early repayment charge. The unused part expires at year end and switching deals does not restart the allowance. This 10% allowance cannot be used when repaying the mortgage in full or making another change that triggers an early repayment charge. On a non-fixed-rate loan Santander says overpayments have no limit or early repayment charge. Check the remaining allowance and any charge in your account, offer or annual statement before paying.",
+    whatMakesThemDifferent: "Santander lets borrowers choose to shorten the term or lower the monthly payment after a single overpayment; regular Direct Debit overpayments reduce the term. RepayWise holds the scheduled payment steady and shows only the shorter-term scenario. It does not model the lower-payment choice, multiple loan parts or a changing rate.",
+    bestFor: "Existing Santander repayment borrowers testing how monthly extras and a lump sum might change interest before choosing a payment option and checking their account's remaining allowance.",
     typicalProducts: ["Fixed rate", "Non-fixed rate"],
     overpaymentSource: "https://www.santander.co.uk/personal/mortgages/existing-customers/mortgage-overpayments",
-    sourceChecked: "27 November 2026"
+    additionalSource: { label: "Santander's own overpayment calculator and assumptions", url: "https://www.santander.co.uk/personal/mortgages/mortgage-calculators/overpayment-calculator" },
+    sourceChecked: "16 December 2026",
+    overpaymentQuestions: [
+      { question: "Does my allowance reset when I switch Santander deals?", answer: "No. Santander says changing deals during the calendar year does not reset a fixed-rate loan's 10% allowance. Unused allowance also cannot be carried into the next year. Check your remaining amount in the app or online banking." },
+      { question: "Can I use the 10% allowance when paying off my mortgage in full?", answer: "No. Santander says the fixed-rate overpayment allowance cannot be used for full repayment or another change that triggers an early repayment charge. Request a transaction-specific redemption figure before committing to pay off or switch the loan." },
+      { question: "What if I pay £200 extra each month and add a £5,000 lump sum?", answer: "Twelve £200 payments total £2,400; with the lump sum, the extra payments total £7,400 over those 12 months. The calculator can model the possible interest saving, but it cannot decide whether £7,400 falls within your charge-free calendar-year allowance. The payment dates, earlier extras and each fixed-rate loan's remaining allowance matter." }
+    ]
   },
   "atom-bank": {
     overview: "Atom bank describes its residential mortgages as fixed-term products. This independent calculator models the balance, rate and term you enter; it does not use a live Atom product rate or apply an overpayment allowance or early repayment charge.",
