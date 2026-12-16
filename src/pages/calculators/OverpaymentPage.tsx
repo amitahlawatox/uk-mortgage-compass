@@ -26,6 +26,8 @@ const OverpaymentPage = () => {
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
   const isBroker = isBrokerSlug(lender?.slug);
   const isHalifax = lender?.slug === "halifax";
+  const isSantander = lender?.slug === "santander";
+  const leadWithCalculator = isHalifax || isSantander;
 
   const [propertyPrice, setPropertyPrice] = useState(312_500);
   const [deposit, setDeposit] = useState(62_500);
@@ -123,6 +125,8 @@ const OverpaymentPage = () => {
 
   const title = isHalifax
     ? "Halifax Mortgage Overpayment Calculator"
+    : isSantander
+    ? "Santander Mortgage Overpayment Calculator"
     : isBroker
     ? `Plan overpayments on a mortgage found through ${lender.name}`
     : lender
@@ -130,6 +134,8 @@ const OverpaymentPage = () => {
     : "Mortgage Overpayment Calculator";
   const intro = isHalifax
     ? "Enter your balance, rate and extra payment to estimate interest saved and a possible earlier payoff. Where an early repayment charge applies, Halifax's published allowance is up to 10% of the amount owed on 1 January. Check your remaining allowance and mortgage parts before paying."
+    : isSantander
+    ? "Use your mortgage balance, rate and extra payment to estimate interest saved and a possible earlier payoff. Santander says fixed-rate borrowers can overpay up to 10% of each fixed-rate loan per calendar year without an early repayment charge. Check the allowance remaining on your own account before paying."
     : isBroker
     ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
     : lender
@@ -146,6 +152,8 @@ const OverpaymentPage = () => {
     ? `${city.name} Mortgage Overpayment Calculator | RepayWise`
     : isHalifax
     ? "Halifax Mortgage Overpayment Calculator | RepayWise"
+    : isSantander
+    ? "Santander Mortgage Overpayment Calculator | RepayWise"
     : isBroker
     ? `${lender.name} Mortgage Overpayment Planner | RepayWise`
     : lender
@@ -155,6 +163,8 @@ const OverpaymentPage = () => {
     ? `Model mortgage overpayments in ${city.name} using your own loan balance, rate and lender terms. Check your overpayment allowance before paying extra.`
     : isHalifax
     ? "Estimate interest and time saved on a Halifax mortgage. Check its 1 January allowance and split-account rules before paying extra."
+    : isSantander
+    ? "Model Santander mortgage overpayments and interest saved. Check the fixed-rate calendar-year allowance and your account before paying extra."
     : isBroker
     ? `Plan overpayments for a mortgage arranged through ${lender.name}. The actual lender's offer sets allowances and charges; this model shows one loan.`
     : lender
@@ -180,7 +190,7 @@ const OverpaymentPage = () => {
       }}
     >
       
-      {lender && !isHalifax && (
+      {lender && !leadWithCalculator && (
         <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} showOverpaymentQuestions />
       )}
 
@@ -201,7 +211,7 @@ const OverpaymentPage = () => {
         ]}
       />
 
-      {lender && !isHalifax ? (
+      {lender && !leadWithCalculator ? (
         <LenderContextCard
           lender={lender}
           title={`${lender.name} overpayment planning`}
@@ -226,6 +236,16 @@ const OverpaymentPage = () => {
             Halifax&apos;s current overpayment guidance
           </a>{" "}
           before sending money.
+        </p>
+      )}
+
+      {isSantander && (
+        <p className="mb-5 text-sm text-muted-foreground">
+          This one-loan model estimates interest and time saved; it does not check your remaining allowance, calculate an early repayment charge or model a lower monthly payment. Santander says regular overpayments reduce the term, while a one-off overpayment can reduce the term or monthly payment. Check{" "}
+          <a className="text-accent underline" href="https://www.santander.co.uk/personal/mortgages/existing-customers/mortgage-overpayments" target="_blank" rel="noopener noreferrer">
+            Santander&apos;s overpayment guidance
+          </a>{" "}
+          and your account before acting.
         </p>
       )}
 
@@ -355,7 +375,7 @@ const OverpaymentPage = () => {
         </div>
       </div>
 
-      {isHalifax && lender && (
+      {leadWithCalculator && lender && (
         <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} showOverpaymentQuestions />
       )}
 
