@@ -28,7 +28,8 @@ const OverpaymentPage = () => {
   const isHalifax = lender?.slug === "halifax";
   const isSantander = lender?.slug === "santander";
   const isNatWest = lender?.slug === "natwest";
-  const leadWithCalculator = isHalifax || isSantander || isNatWest;
+  const isBarclays = lender?.slug === "barclays";
+  const leadWithCalculator = isHalifax || isSantander || isNatWest || isBarclays;
 
   const [propertyPrice, setPropertyPrice] = useState(312_500);
   const [deposit, setDeposit] = useState(62_500);
@@ -130,6 +131,8 @@ const OverpaymentPage = () => {
     ? "Santander Mortgage Overpayment Calculator"
     : isNatWest
     ? "NatWest Mortgage Overpayment Calculator"
+    : isBarclays
+    ? "Barclays Mortgage Overpayment Calculator"
     : isBroker
     ? `Plan overpayments on a mortgage found through ${lender.name}`
     : lender
@@ -141,6 +144,8 @@ const OverpaymentPage = () => {
     ? "Use your mortgage balance, rate and extra payment to estimate interest saved and a possible earlier payoff. Santander says fixed-rate borrowers can overpay up to 10% of each fixed-rate loan per calendar year without an early repayment charge. Check the allowance remaining on your own account before paying."
     : isNatWest
     ? "Enter your balance, rate and extra payment to estimate interest saved and a possible earlier payoff. NatWest says eligible fixed and tracker mortgages usually allow up to 20% annual overpayments on each sub-account without an early repayment charge. Check your own offer and remaining allowance before paying."
+    : isBarclays
+    ? "Use your balance, mortgage rate and extra payment to estimate interest saved and a possible earlier payoff. Barclays publishes different charge-free overpayment limits by deal. Enter the rate from your own offer; the prefilled rate is only an example."
     : isBroker
     ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
     : lender
@@ -161,6 +166,8 @@ const OverpaymentPage = () => {
     ? "Santander Mortgage Overpayment Calculator | RepayWise"
     : isNatWest
     ? "NatWest Mortgage Overpayment Calculator | RepayWise"
+    : isBarclays
+    ? "Barclays Mortgage Overpayment Calculator | RepayWise"
     : isBroker
     ? `${lender.name} Mortgage Overpayment Planner | RepayWise`
     : lender
@@ -174,6 +181,8 @@ const OverpaymentPage = () => {
     ? "Model Santander mortgage overpayments and interest saved. Check the fixed-rate calendar-year allowance and your account before paying extra."
     : isNatWest
     ? "Estimate NatWest mortgage overpayment savings. Check the 20% rule for eligible deals, each sub-account and your remaining allowance before paying."
+    : isBarclays
+    ? "Estimate interest and time saved on a Barclays mortgage. Compare published 10% and 25% overpayment limits, then check your own offer and charges."
     : isBroker
     ? `Plan overpayments for a mortgage arranged through ${lender.name}. The actual lender's offer sets allowances and charges; this model shows one loan.`
     : lender
@@ -266,6 +275,30 @@ const OverpaymentPage = () => {
           </a>{" "}
           and the terms in your own account.
         </p>
+      )}
+
+      {isBarclays && (
+        <section className="mb-6 rounded-2xl border border-border p-5 text-sm" aria-labelledby="barclays-allowances">
+          <h2 id="barclays-allowances" className="text-lg font-semibold">Which Barclays allowance should you check?</h2>
+          <p className="mt-2 text-muted-foreground">
+            Barclays&apos; customer rate sheet gives these charge-free overpayment limits during an early repayment charge period. Your mortgage offer sets the terms for your account.
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left">
+              <thead><tr className="border-b border-border"><th className="py-2 pr-4 font-semibold">Product in the rate sheet</th><th className="py-2 font-semibold">Published annual limit</th></tr></thead>
+              <tbody>
+                <tr className="border-b border-border"><td className="py-2 pr-4">Standard fixed rate</td><td className="py-2">Up to 10% of outstanding balance</td></tr>
+                <tr className="border-b border-border"><td className="py-2 pr-4">Premier Exclusive fixed rate</td><td className="py-2">Up to 25%</td></tr>
+                <tr><td className="py-2 pr-4">Tracker with an early repayment charge</td><td className="py-2">Up to 25%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            This calculator estimates savings, not your remaining allowance or charge. Read the{" "}
+            <a className="text-accent underline" href="https://www.barclays.co.uk/content/dam/documents/personal/mortgages/CoreRangeCustomerRateSheet.pdf" target="_blank" rel="noopener noreferrer">Barclays customer rate sheet</a>{" "}
+            and your mortgage information sheet before acting.
+          </p>
+        </section>
       )}
 
       <div className="grid lg:grid-cols-5 gap-6">

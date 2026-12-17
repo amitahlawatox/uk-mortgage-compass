@@ -29,7 +29,7 @@ export interface LenderContent {
 
 export const LENDER_CONTENT: Record<string, LenderContent> = {
   "barclays": {
-    overview: "Barclays borrowers need to check the overpayment terms for their particular mortgage account. Its published customer rate sheet distinguishes standard fixed-rate deals, Premier Exclusive fixed rates and tracker products with an early repayment charge. The calculator below does not identify which of those applies to you.",
+    overview: "Barclays borrowers need to check the overpayment terms for their particular mortgage account. Its published customer rate sheet distinguishes standard fixed-rate deals, Premier Exclusive fixed rates and tracker products with an early repayment charge. This calculator does not identify which of those applies to you or calculate the remaining allowance.",
     keyFeatures: [
       "Standard fixed-rate products: published charge-free allowance of up to 10% of the outstanding balance each year",
       "Eligible Premier Exclusive fixed rates: published allowance of up to 25% per year",
@@ -41,7 +41,7 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     bestFor: "Existing Barclays borrowers with their mortgage offer and current balance to hand who want to test monthly or lump-sum overpayments before checking the product's allowance.",
     typicalProducts: ["Fixed rate", "Premier Exclusive fixed rate", "Tracker with ERC"],
     overpaymentSource: "https://www.barclays.co.uk/content/dam/documents/personal/mortgages/CoreRangeCustomerRateSheet.pdf",
-    sourceChecked: "9 December 2026",
+    sourceChecked: "17 December 2026",
     overpaymentQuestions: [
       { question: "Does the 10% allowance apply to my Barclays deal?", answer: "It is the published allowance for standard fixed-rate products, but eligible Premier Exclusive fixed and tracker products with an early repayment charge have a published 25% allowance. Find your product and its Flexible features in your own offer before treating either percentage as your limit." },
       { question: "How should I use the calculator with a £200,000 balance?", answer: "As a simple illustration, 10% of £200,000 is £20,000 and £200 a month is £2,400 over 12 months. That arithmetic is not a Barclays allowance calculation: the balance date, product type, other overpayments and allowance period can change the amount left for you." },
