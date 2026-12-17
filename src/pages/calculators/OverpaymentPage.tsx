@@ -27,7 +27,8 @@ const OverpaymentPage = () => {
   const isBroker = isBrokerSlug(lender?.slug);
   const isHalifax = lender?.slug === "halifax";
   const isSantander = lender?.slug === "santander";
-  const leadWithCalculator = isHalifax || isSantander;
+  const isNatWest = lender?.slug === "natwest";
+  const leadWithCalculator = isHalifax || isSantander || isNatWest;
 
   const [propertyPrice, setPropertyPrice] = useState(312_500);
   const [deposit, setDeposit] = useState(62_500);
@@ -127,6 +128,8 @@ const OverpaymentPage = () => {
     ? "Halifax Mortgage Overpayment Calculator"
     : isSantander
     ? "Santander Mortgage Overpayment Calculator"
+    : isNatWest
+    ? "NatWest Mortgage Overpayment Calculator"
     : isBroker
     ? `Plan overpayments on a mortgage found through ${lender.name}`
     : lender
@@ -136,6 +139,8 @@ const OverpaymentPage = () => {
     ? "Enter your balance, rate and extra payment to estimate interest saved and a possible earlier payoff. Where an early repayment charge applies, Halifax's published allowance is up to 10% of the amount owed on 1 January. Check your remaining allowance and mortgage parts before paying."
     : isSantander
     ? "Use your mortgage balance, rate and extra payment to estimate interest saved and a possible earlier payoff. Santander says fixed-rate borrowers can overpay up to 10% of each fixed-rate loan per calendar year without an early repayment charge. Check the allowance remaining on your own account before paying."
+    : isNatWest
+    ? "Enter your balance, rate and extra payment to estimate interest saved and a possible earlier payoff. NatWest says eligible fixed and tracker mortgages usually allow up to 20% annual overpayments on each sub-account without an early repayment charge. Check your own offer and remaining allowance before paying."
     : isBroker
     ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
     : lender
@@ -154,6 +159,8 @@ const OverpaymentPage = () => {
     ? "Halifax Mortgage Overpayment Calculator | RepayWise"
     : isSantander
     ? "Santander Mortgage Overpayment Calculator | RepayWise"
+    : isNatWest
+    ? "NatWest Mortgage Overpayment Calculator | RepayWise"
     : isBroker
     ? `${lender.name} Mortgage Overpayment Planner | RepayWise`
     : lender
@@ -165,6 +172,8 @@ const OverpaymentPage = () => {
     ? "Estimate interest and time saved on a Halifax mortgage. Check its 1 January allowance and split-account rules before paying extra."
     : isSantander
     ? "Model Santander mortgage overpayments and interest saved. Check the fixed-rate calendar-year allowance and your account before paying extra."
+    : isNatWest
+    ? "Estimate NatWest mortgage overpayment savings. Check the 20% rule for eligible deals, each sub-account and your remaining allowance before paying."
     : isBroker
     ? `Plan overpayments for a mortgage arranged through ${lender.name}. The actual lender's offer sets allowances and charges; this model shows one loan.`
     : lender
@@ -246,6 +255,16 @@ const OverpaymentPage = () => {
             Santander&apos;s overpayment guidance
           </a>{" "}
           and your account before acting.
+        </p>
+      )}
+
+      {isNatWest && (
+        <p className="mb-5 text-sm text-muted-foreground">
+          NatWest&apos;s published 20% allowance does not automatically reset on 1 January or apply as one pot across every loan part. This model shows one repayment balance with its scheduled payment held steady; it does not check your allowance, calculate a charge or model a lower monthly payment. Read{" "}
+          <a className="text-accent underline" href="https://www.natwest.com/mortgages/mortgage-calculators/mortgage-overpayment-tool.html" target="_blank" rel="noopener noreferrer">
+            NatWest&apos;s overpayment guidance
+          </a>{" "}
+          and the terms in your own account.
         </p>
       )}
 
