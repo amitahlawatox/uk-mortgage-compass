@@ -29,17 +29,19 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
       </div>
 
       {/* Key features */}
-      <div className="rounded-xl border border-border bg-card p-6">
-        <h3 className="text-base font-semibold mb-3">{name} Key Features</h3>
-        <ul className="space-y-2">
-          {content.keyFeatures.map((feature, i) => (
-            <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-              <span className="mt-1 size-1.5 rounded-full bg-accent shrink-0" />
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {!(slug === "barclays" && showOverpaymentQuestions) && (
+        <div className="rounded-xl border border-border bg-card p-6">
+          <h3 className="text-base font-semibold mb-3">{name} Key Features</h3>
+          <ul className="space-y-2">
+            {content.keyFeatures.map((feature, i) => (
+              <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
+                <span className="mt-1 size-1.5 rounded-full bg-accent shrink-0" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Overpayment policy + best for — side by side on desktop */}
       <div className="grid gap-4 md:grid-cols-2">
