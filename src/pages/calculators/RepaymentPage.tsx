@@ -33,6 +33,7 @@ const RepaymentPage = () => {
   const lender = slug ? getLenderBySlug(slug) : undefined;
   const city = slug && !lender ? getCityBySlug(slug) : undefined;
   const isBroker = isBrokerSlug(lender?.slug);
+  const isNatWest = lender?.slug === "natwest";
 
   const [step, setStep] = useState<Step>(0);
   const [propertyPrice, setPropertyPrice] = useState(312_500);
@@ -87,12 +88,16 @@ const RepaymentPage = () => {
     return <Navigate to="/calculators/repayment" replace />;
   }
 
-  const title = isBroker
+  const title = isNatWest
+    ? "NatWest Mortgage Repayment Calculator"
+    : isBroker
     ? `Estimate repayments on a mortgage found through ${lender.name}`
     : lender
     ? `Calculate monthly payments for ${lender.name} mortgages`
     : "Mortgage Repayment Calculator";
-  const intro = isBroker
+  const intro = isNatWest
+    ? "Estimate the monthly payment and total interest on a NatWest repayment mortgage using your loan amount, rate and term. Enter the rate from your own offer: the prefilled rate is only an example, and this model holds it constant for the full term."
+    : isBroker
     ? `${lender.name} is a broker, not the lender setting your mortgage terms. Enter the loan, interest rate and term from the actual lender's illustration; the prefilled rate is only an editable example.`
     : lender
     ? `Model monthly payments for a ${lender.name} mortgage. The prefilled interest rate is an editable example, not ${lender.name}'s current standard variable rate. Enter the rate and term from your own quote to compare scenarios.`
@@ -100,6 +105,8 @@ const RepaymentPage = () => {
   const pagePath = city ? `calculators/repayment/${city.slug}` : lender ? `calculators/repayment/${lender.slug}` : "calculators/repayment";
   const seoTitle = city
     ? `${city.name} Mortgage Repayment Calculator | RepayWise`
+    : isNatWest
+    ? "NatWest Mortgage Repayment Calculator | RepayWise"
     : isBroker
     ? `${lender.name} Mortgage Repayment Estimate | RepayWise`
     : lender
@@ -107,6 +114,8 @@ const RepaymentPage = () => {
     : "Mortgage Repayment Calculator UK — What’s My Monthly Payment?";
   const seoDescription = city
     ? `Free mortgage repayment calculator for ${city.name}. Model monthly payments and total interest using your own loan amount, rate and term.`
+    : isNatWest
+    ? "Model NatWest monthly mortgage repayments with your own rate and term. Compare a rate one point higher; check your offer for actual rates and fees."
     : isBroker
     ? `Estimate repayments for a mortgage found through ${lender.name}. Use the actual lender's offer; this is an independent, single-loan model.`
     : lender
@@ -129,8 +138,7 @@ const RepaymentPage = () => {
       }}
     >
       
-      {/* Unique lender content — defeats duplicate content filter */}
-      {lender && (
+      {lender && !isNatWest && (
         <LenderInsight
           slug={lender.slug}
           name={lender.name}
@@ -157,7 +165,7 @@ const RepaymentPage = () => {
         ]}
       />
 
-      {lender ? (
+      {lender && !isNatWest ? (
         <LenderContextCard
           lender={lender}
           title={`${lender.name} repayment planning`}
@@ -174,6 +182,14 @@ const RepaymentPage = () => {
         />
       ) : null}
 
+      {isNatWest && (
+        <p className="mb-5 text-sm text-muted-foreground">
+          This tool models capital-and-interest repayments, not an interest-only loan or a rate change partway through the term. For those cases, compare your offer with{" "}
+          <a className="text-accent underline" href="https://www.natwest.com/mortgages/mortgage-calculators/interest-rate-calculator.html" target="_blank" rel="noopener noreferrer">
+            NatWest&apos;s rate-change calculator
+          </a>.
+        </p>
+      )}
       <Stepper step={step} />
       {lender && !isBroker && <LenderTrustBadge lenderName={lender.name} />}
       {city && <CityTrustBadge cityName={city.name} />}
@@ -546,6 +562,9 @@ const RepaymentPage = () => {
         </aside>
       </div>
 
+      {isNatWest && lender && (
+        <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} showRepaymentQuestions />
+      )}
       {!lender && !city && <LastUpdated date="8 December 2026" />}
       {!lender && !city && <RepaymentGuideContent />}
       <RelatedCalculators currentPath={pagePath} lenderSlug={lender?.slug} lenderName={lender?.name} citySlug={city?.slug} cityName={city?.name} />

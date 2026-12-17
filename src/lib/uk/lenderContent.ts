@@ -202,17 +202,31 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Offset", "Buy-to-let"]
   },
   "natwest": {
-    overview: "NatWest is one of the UK's Big Six banks, part of the NatWest Group alongside Royal Bank of Scotland and Ulster Bank. A major mortgage provider, NatWest offers products across the full LTV range with competitive rates for both residential and buy-to-let borrowers. Their digital mortgage application process has been significantly improved in recent years.",
+    overview: "NatWest's current customer guidance distinguishes fixed and tracker mortgages from Standard Variable Rate and Lifetime Tracker mortgages when explaining overpayment limits. Your offer and the allowance shown in Manage your Mortgage determine what applies to your account. RepayWise models one capital-and-interest loan at a constant rate; it does not calculate an early repayment charge or combine sub-accounts.",
     keyFeatures: [
-      "Large Deposit Mortgage offers competitive rates at 60% LTV and below",
-      "Family Deposit Mortgage allows parents to support without gifting",
-      "Green Mortgage offers reduced rates for energy-efficient homes",
-      "Existing NatWest current account holders may access loyalty rates"
+      "NatWest says fixed and tracker products, except Lifetime Tracker, usually allow up to 20% annual overpayments without an early repayment charge",
+      "Standard Variable Rate and Lifetime Tracker mortgages have no overpayment limit or charge in NatWest's guidance",
+      "The allowance applies to each mortgage sub-account; check the amount and period in your offer",
+      "A one-off extra payment may reduce your term or your contractual monthly payment"
     ],
-    overpaymentPolicy: "NatWest permits overpayments of up to 10% of the outstanding balance per calendar year on fixed-rate mortgages without early repayment charges. Variable and tracker products typically allow unlimited overpayments.",
-    whatMakesThemDifferent: "NatWest's Green Mortgage is increasingly popular, offering reduced rates for properties with high EPC ratings. Their Family Deposit Mortgage provides an alternative to gifted deposits, allowing parents to support their children's purchase while retaining ownership of their savings.",
-    bestFor: "Existing NatWest customers, buyers of energy-efficient properties, first-time buyers with parental financial support, and borrowers with large deposits (40%+).",
-    typicalProducts: ["2-year fixed", "5-year fixed", "10-year fixed", "Tracker", "Green Mortgage", "Family Deposit"]
+    overpaymentPolicy: "NatWest says fixed and tracker borrowers, excluding Lifetime Tracker, can usually overpay up to 20% of the outstanding balance on each sub-account each year without an early repayment charge. Its intermediary criteria say the year runs from the mortgage or current product date, rather than automatically from 1 January. Standard Variable Rate and Lifetime Tracker borrowers can overpay without a limit or charge under NatWest's published guidance. Check your offer and the allowance or charge shown in Manage your Mortgage before paying; the calculator cannot enforce either.",
+    whatMakesThemDifferent: "NatWest's published allowance is 20% for eligible fixed and tracker products, and it is specific to each sub-account. A one-off payment always reduces the balance; eligible borrowers may choose a shorter term or lower contractual payment. RepayWise shows the shorter-payoff scenario with the scheduled payment held steady, so it cannot predict NatWest's account-level recalculation.",
+    bestFor: "Existing NatWest repayment borrowers who want to test extra payments against their own balance and rate, then confirm the allowance and payment choice in their account.",
+    typicalProducts: ["Fixed rate", "Tracker", "Lifetime Tracker", "Standard Variable Rate"],
+    overpaymentSource: "https://www.natwest.com/mortgages/mortgage-calculators/mortgage-overpayment-tool.html",
+    repaymentSource: "https://www.natwest.com/mortgages/mortgage-calculators/interest-rate-calculator.html",
+    additionalSource: { label: "NatWest's intermediary criteria on allowance periods and sub-accounts", url: "https://www.intermediary.natwest.com/lending-criteria.html" },
+    sourceChecked: "17 December 2026",
+    overpaymentQuestions: [
+      { question: "Is NatWest's overpayment allowance 10%?", answer: "NatWest currently says eligible fixed and tracker mortgages, excluding Lifetime Tracker, usually allow up to 20% of the outstanding balance on each sub-account each year without an early repayment charge. The allowance in your own offer and online account controls; this calculator does not check it." },
+      { question: "Does NatWest's allowance reset on 1 January?", answer: "Do not assume a calendar-year reset. NatWest's intermediary criteria say the year runs from the mortgage or current product date. Check the dates and prior payments for each sub-account in Manage your Mortgage." },
+      { question: "What if my NatWest mortgage has two parts?", answer: "For illustration, 20% of £120,000 is £24,000 and 20% of £80,000 is £16,000. Those are separate arithmetic examples, not a £40,000 allowance that can be spent on either part. Confirm each part's actual balance, previous extras, product terms and remaining allowance with NatWest." }
+    ],
+    repaymentQuestions: [
+      { question: "Does this calculator use a live NatWest mortgage rate?", answer: "No. The prefilled rate is an editable example. Enter the rate, balance and remaining term from your NatWest illustration or statement. NatWest's rate-change calculator can help compare a different rate; this independent page models repayments using the rate you enter." },
+      { question: "Can I use this monthly payment for an interest-only NatWest mortgage?", answer: "No. This page models capital and interest repaid every month. NatWest explains that an interest-only payment covers interest while the capital remains due at the end, so use the repayment type in your offer and NatWest's own tools for that case." },
+      { question: "What if my NatWest rate changes before the term ends?", answer: "The model holds one rate for the full term. NatWest says payments may change when a deal ends or a variable rate moves. Enter a second rate to compare scenarios, then check the actual payment and fees in your new offer." }
+    ]
   },
   "coventry": {
     overview: "Coventry Building Society distinguishes a smaller overpayment from a larger capital repayment. That distinction affects whether it recalculates the monthly payment or changes the term. Check how Coventry will classify the amount you plan to send before treating this calculator's earlier payoff date as an account outcome.",
