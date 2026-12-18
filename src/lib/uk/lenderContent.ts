@@ -176,17 +176,25 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
     ]
   },
   "danske": {
-    overview: "Danske Bank is Northern Ireland's largest bank and a significant mortgage lender in the region, operating under the wider Danske Bank Group headquartered in Denmark. While primarily serving Northern Ireland, Danske offers competitive mortgage products including fixed rates, trackers and buy-to-let products through their branch network and intermediary channel.",
+    overview: "Danske Bank offers mortgages for properties in Northern Ireland. For an existing mortgage, the overpayment rule depends on whether the deal is fixed or variable and, for a fixed rate, the date of the mortgage illustration. This independent calculator models one repayment balance; it cannot read the terms of your account.",
     keyFeatures: [
-      "Northern Ireland's largest bank with deep local market knowledge",
-      "Competitive fixed rates often beating mainland UK high-street lenders",
-      "Dedicated local branch network across Northern Ireland",
-      "Business banking customers may access preferential mortgage terms"
+      "Fixed-rate charge-free allowance is one qualifying lump sum per calendar year",
+      "The published fixed-rate ceiling is 10% of the outstanding balance for qualifying offers",
+      "Danske's variable-rate guidance has no overpayment limit or early repayment charge",
+      "Older fixed-rate mortgage illustrations may have an early repayment charge on overpayments"
     ],
-    overpaymentPolicy: "Danske Bank typically permits overpayments of up to 10% of the outstanding balance per year on fixed-rate products. Terms vary by product, so always confirm current overpayment limits directly with Danske Bank before making additional payments.",
-    whatMakesThemDifferent: "As Northern Ireland's dominant lender, Danske Bank has unmatched local knowledge of the NI property market. Their rates are frequently competitive with or below mainland UK alternatives, making them the go-to lender for many Northern Irish buyers.",
-    bestFor: "Northern Ireland property buyers and remortgagers, Danske Bank existing customers, and anyone buying property in NI who wants a lender with deep local market expertise.",
-    typicalProducts: ["2-year fixed", "3-year fixed", "5-year fixed", "Tracker", "Buy-to-let"]
+    overpaymentPolicy: "Danske Bank's published fixed-rate rule permits one charge-free lump sum of up to 10% of the outstanding loan balance once between 1 January and 31 December, during the fixed period. Its glossary says this applies to illustrations dated 4 February 2019 or later; earlier fixed-rate illustrations incur an early repayment charge on overpayments while that fixed deal applies. Its variable-rate guidance permits overpayments without an amount or frequency limit or early repayment charge. Your offer sets the terms for your own account.",
+    whatMakesThemDifferent: "Danske asks fixed-rate borrowers to arrange an overpayment through secure message or its mortgage customer line. Its variable-rate guidance also allows a direct transfer through eBanking or mobile banking. This calculator only estimates a repayment path; it cannot arrange a payment or show how Danske will apply it to your account.",
+    bestFor: "People with a Danske Bank mortgage on a Northern Ireland property who have their balance, current rate and mortgage offer available to check an overpayment scenario.",
+    typicalProducts: ["Fixed rate", "Tracker Home Loan", "Standard Variable Rate"],
+    overpaymentSource: "https://danskebank.co.uk/personal/products/mortgages/overpayments",
+    additionalSource: { label: "Danske's explanation of older mortgage illustrations", url: "https://danskebank.co.uk/personal/help/glossary-terms" },
+    sourceChecked: "18 December 2026",
+    overpaymentQuestions: [
+      { question: "Is Danske's fixed-rate 10% allowance for regular monthly payments?", answer: "No. Danske's published charge-free fixed-rate rule describes one lump sum, once in a calendar year. The monthly field above models interest savings only; check your own offer before setting up recurring payments." },
+      { question: "What would 10% mean on a £200,000 outstanding balance?", answer: "Ten per cent of £200,000 is £20,000. That is only an arithmetic illustration of the published ceiling, not your available allowance: the relevant balance, illustration date and offer terms still need checking." },
+      { question: "Does the fixed-rate allowance reset on my mortgage anniversary?", answer: "Danske describes a calendar year from 1 January to 31 December, rather than a mortgage anniversary. Check whether your offer has a different condition before timing a payment." }
+    ]
   },
   "virgin-money": {
     overview: "Virgin Money is a digital-first bank offering competitive mortgage products online and through intermediaries. Formed from the merger of Virgin Money and Clydesdale Bank, they have grown to become a significant mortgage lender known for straightforward products and competitive pricing, particularly in the 75-90% LTV range.",
