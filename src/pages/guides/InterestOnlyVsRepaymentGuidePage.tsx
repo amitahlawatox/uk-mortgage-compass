@@ -9,6 +9,7 @@ const repaymentOptions = "https://www.moneyhelper.org.uk/en/homes/buying-a-home/
 const interestOnlyPlan = "https://www.moneyhelper.org.uk/en/homes/buying-a-home/ways-of-repaying-an-interest-only-mortgage";
 const fcaSupport = "https://www.fca.org.uk/news/statements/guidance-firms-supporting-mortgage-borrowers-rising-cost-living";
 const fcaPartAndPart = "https://www.fca.org.uk/publication/discussion/dp25-2.pdf#page=21";
+const fcaMortgageRules = "https://www.fca.org.uk/publication/policy/ps26-30.pdf";
 
 const SourceLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <a className="text-accent underline" href={href} target="_blank" rel="noopener noreferrer">{children}</a>
@@ -18,7 +19,7 @@ const InterestOnlyVsRepaymentGuidePage = () => (
   <SiteShell>
     <SEO
       title="Interest-only vs repayment mortgage: compare the real cost | RepayWise"
-      description="Compare interest-only and repayment mortgages using a worked £250,000 example. Check the capital still owed, repayment plan, savings gap and questions to ask your lender."
+      description="Compare interest-only and repayment mortgages with a worked example. Check the capital due and the FCA's new repayment-strategy threshold."
       path={path}
       jsonLd={{
         "@context": "https://schema.org",
@@ -27,7 +28,7 @@ const InterestOnlyVsRepaymentGuidePage = () => (
         description: "A UK decision guide to mortgage repayment type, end-of-term capital and repayment plans.",
         url: `https://repaywise.co.uk${path}`,
         datePublished: "2026-11-19",
-        dateModified: "2026-12-08",
+        dateModified: "2026-12-18",
         author: { "@type": "Organization", name: "RepayWise", url: "https://repaywise.co.uk" },
         publisher: { "@type": "Organization", name: "RepayWise", url: "https://repaywise.co.uk" },
       }}
@@ -53,14 +54,16 @@ const InterestOnlyVsRepaymentGuidePage = () => (
           <p className="mt-4 text-lg text-muted-foreground">
             Interest-only can lower the monthly mortgage payment, but it does not clear the
             loan. Before comparing products, put a value and a date on the capital you must
-            repay. A credible plan matters as much as an affordable payment today.
+            repay. A practical way to clear that capital matters even where the lender is
+            not required to obtain a formal repayment strategy.
           </p>
-          <p className="mt-4 text-sm text-muted-foreground">Published 19 November 2026 · Updated and sources checked 8 December 2026</p>
+          <p className="mt-4 text-sm text-muted-foreground">Published 19 November 2026 · Updated and sources checked 18 December 2026</p>
         </header>
 
         <nav aria-label="On this page" className="flex flex-wrap gap-3 text-sm">
           <a className="text-accent underline" href="#comparison">Worked comparison</a>
           <a className="text-accent underline" href="#part-and-part">Part-and-part example</a>
+          <a className="text-accent underline" href="#rules">FCA rule change</a>
           <a className="text-accent underline" href="#plan">Repayment plan</a>
           <a className="text-accent underline" href="#existing">Existing interest-only loan</a>
           <a className="text-accent underline" href="#questions">Decision checklist</a>
@@ -73,10 +76,12 @@ const InterestOnlyVsRepaymentGuidePage = () => (
             as well as the interest. If you keep up the agreed payments and the assumptions
             in the offer hold, the mortgage is scheduled to be cleared at the end of its
             term. On an interest-only mortgage, the monthly mortgage payment covers interest;
-            the original capital remains to be repaid at the end. MoneyHelper says the borrower
-            needs a repayment plan for that capital and that relatively few new residential
-            interest-only mortgages are offered. Availability and acceptable plans depend on
-            the lender and product, so this guide is not an eligibility promise.
+            the original capital remains to be repaid at the end. MoneyHelper recommends a
+            plan for clearing that capital and says relatively few new residential
+            interest-only mortgages are offered. The FCA changed when a lender must obtain
+            a credible repayment strategy in December 2026; the debt at term end did not
+            change. Availability depends on the lender and product, so this guide is not an
+            eligibility promise.
           </p>
           <p>
             A fixed interest rate is a separate choice from repayment type. A mortgage can
@@ -84,6 +89,34 @@ const InterestOnlyVsRepaymentGuidePage = () => (
             quoted rate, how long it lasts, the follow-on rate and any product or switching
             fees when comparing actual offers. Our <Link className="text-accent underline" to="/guides/fixed-rate-ending">fixed-rate ending guide</Link>{" "}
             covers that timing decision.
+          </p>
+        </section>
+
+        <section id="rules" className="space-y-3 scroll-mt-24">
+          <h2 className="text-2xl font-semibold">What changed in the FCA's interest-only rules?</h2>
+          <p>
+            From <strong>17 December 2026</strong>, for new interest-only borrowing or a switch
+            from repayment, the FCA's rules for regulated residential mortgages no longer
+            require a lender to establish a credible repayment strategy when the{" "}
+            <strong>interest-only amount is less than 25% of the lender's property valuation</strong>.
+            For such borrowing at 25% or more, the lender still needs to assess a credible
+            strategy. The threshold is based on the interest-only portion, not the whole
+            mortgage or the borrower's estimate of the property's price. Read the{" "}
+            <SourceLink href={fcaMortgageRules}>FCA policy statement</SourceLink>.
+          </p>
+          <p>
+            For example, if the lender values a property at £400,000, an £80,000 interest-only
+            portion is 20% and falls below the threshold; £100,000 is exactly 25% and does not.
+            In both cases, the interest-only capital is still due at term end. The rule change
+            does not make either mortgage automatically available: lenders choose whether to
+            offer these products and must still assess affordability and protect borrowers.
+          </p>
+          <p>
+            The FCA says the changes apply when a borrower enters a new interest-only mortgage
+            or switches from repayment to interest-only or part-and-part. An existing loan does
+            not automatically change. A later increase that takes the interest-only portion to
+            25% or more of the lender's valuation can trigger the need for a credible strategy.
+            Ask the lender which rules and evidence apply to your proposed change.
           </p>
         </section>
 
@@ -160,10 +193,12 @@ const InterestOnlyVsRepaymentGuidePage = () => (
         <section id="plan" className="space-y-3 scroll-mt-24">
           <h2 className="text-2xl font-semibold">Make the end-of-term plan testable</h2>
           <p>
-            MoneyHelper says you must be able to show the lender how you will repay the
-            original loan. Savings, investments or other assets may form part of a plan, but
-            the lender decides what is acceptable. A hoped-for inheritance, bonus or future
-            house-price rise is not a dependable substitute for a credible strategy.
+            Whether or not the lender must obtain a formal strategy under the new FCA
+            threshold, you still need a realistic way to pay the original capital at term
+            end. MoneyHelper recommends planning for this. Savings, investments or other
+            assets may form part of a plan; where a strategy is required, the lender decides
+            what it will accept. A hoped-for inheritance, bonus or future house-price rise
+            is not a dependable substitute for a realistic plan.
           </p>
           <ol className="list-decimal space-y-2 pl-6">
             <li><strong>Write down the target:</strong> the capital due and the date it becomes payable. Include any part of the mortgage that is interest-only.</li>
@@ -188,7 +223,8 @@ const InterestOnlyVsRepaymentGuidePage = () => (
             available for your circumstances. MoneyHelper suggests checking savings and
             investments, asking about overpayments or moving part of the balance onto
             repayment, and checking fees before changing the mortgage. A new lender may
-            assess affordability and scrutinise the repayment plan if you remortgage.
+            assess affordability and ask for repayment-plan evidence if you remortgage.
+            The December 2026 FCA change does not automatically rewrite an existing offer.
           </p>
           <p>
             Temporary interest-only payments used as mortgage support are a different
@@ -204,7 +240,7 @@ const InterestOnlyVsRepaymentGuidePage = () => (
           <h2 className="text-2xl font-semibold">Questions to ask before choosing</h2>
           <ul className="list-disc space-y-2 pl-6">
             <li>How much of the loan is interest-only, and what exact amount must be repaid at the end?</li>
-            <li>Which repayment vehicles will this lender accept, and what evidence or periodic reviews will it require?</li>
+            <li>Will this lender require a credible repayment strategy, and if so, which vehicles, evidence and reviews will it accept?</li>
             <li>What is the total mortgage interest under each option at the same assumed rate and term, including product fees?</li>
             <li>Could you still afford the payment and capital-plan contributions if your rate rises after an initial deal?</li>
             <li>What are the early repayment charges, overpayment limits and costs of switching part or all of the balance to repayment?</li>
@@ -230,11 +266,12 @@ const InterestOnlyVsRepaymentGuidePage = () => (
 
         <footer className="space-y-2 rounded-2xl border p-5 text-sm text-muted-foreground">
           <p>
-            <strong>Primary sources checked 8 December 2026:</strong>{" "}
+            <strong>Primary sources checked 18 December 2026:</strong>{" "}
             <SourceLink href={repaymentOptions}>MoneyHelper on repayment types</SourceLink>,{" "}
-            <SourceLink href={interestOnlyPlan}>MoneyHelper on interest-only repayment plans</SourceLink>{" "}
-            <SourceLink href={fcaSupport}>FCA guidance on mortgage payment changes</SourceLink>, and{" "}
-            <SourceLink href={fcaPartAndPart}>FCA discussion of part-and-part mortgages</SourceLink>.
+            <SourceLink href={interestOnlyPlan}>MoneyHelper on interest-only repayment plans</SourceLink>,{" "}
+            <SourceLink href={fcaSupport}>FCA guidance on mortgage payment changes</SourceLink>,{" "}
+            <SourceLink href={fcaPartAndPart}>FCA discussion of part-and-part mortgages</SourceLink>, and{" "}
+            <SourceLink href={fcaMortgageRules}>FCA mortgage rule changes from 17 December 2026</SourceLink>.
           </p>
           <p>
             General UK information, not personal mortgage, investment or tax advice. The
