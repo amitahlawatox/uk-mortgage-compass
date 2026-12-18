@@ -29,7 +29,8 @@ const OverpaymentPage = () => {
   const isSantander = lender?.slug === "santander";
   const isNatWest = lender?.slug === "natwest";
   const isBarclays = lender?.slug === "barclays";
-  const leadWithCalculator = isHalifax || isSantander || isNatWest || isBarclays;
+  const isDanske = lender?.slug === "danske";
+  const leadWithCalculator = isHalifax || isSantander || isNatWest || isBarclays || isDanske;
 
   const [propertyPrice, setPropertyPrice] = useState(312_500);
   const [deposit, setDeposit] = useState(62_500);
@@ -133,6 +134,8 @@ const OverpaymentPage = () => {
     ? "NatWest Mortgage Overpayment Calculator"
     : isBarclays
     ? "Barclays Mortgage Overpayment Calculator"
+    : isDanske
+    ? "Danske Bank Mortgage Overpayment Calculator"
     : isBroker
     ? `Plan overpayments on a mortgage found through ${lender.name}`
     : lender
@@ -146,6 +149,8 @@ const OverpaymentPage = () => {
     ? "Enter your balance, rate and extra payment to estimate interest saved and a possible earlier payoff. NatWest says eligible fixed and tracker mortgages usually allow up to 20% annual overpayments on each sub-account without an early repayment charge. Check your own offer and remaining allowance before paying."
     : isBarclays
     ? "Use your balance, mortgage rate and extra payment to estimate interest saved and a possible earlier payoff. Barclays publishes different charge-free overpayment limits by deal. Enter the rate from your own offer; the prefilled rate is only an example."
+    : isDanske
+    ? "Estimate how a lump sum or regular extra payment could change your mortgage interest and payoff date. Danske Bank's charge-free fixed-rate allowance is a single lump sum once per calendar year, subject to your offer. The prefilled rate and monthly overpayment are examples, not your account terms."
     : isBroker
     ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
     : lender
@@ -168,6 +173,8 @@ const OverpaymentPage = () => {
     ? "NatWest Mortgage Overpayment Calculator | RepayWise"
     : isBarclays
     ? "Barclays Mortgage Overpayment Calculator | RepayWise"
+    : isDanske
+    ? "Danske Bank Mortgage Overpayment Calculator | RepayWise"
     : isBroker
     ? `${lender.name} Mortgage Overpayment Planner | RepayWise`
     : lender
@@ -183,6 +190,8 @@ const OverpaymentPage = () => {
     ? "Estimate NatWest mortgage overpayment savings. Check the 20% rule for eligible deals, each sub-account and your remaining allowance before paying."
     : isBarclays
     ? "Estimate interest and time saved on a Barclays mortgage. Compare published 10% and 25% overpayment limits, then check your own offer and charges."
+    : isDanske
+    ? "Model Danske Bank mortgage overpayments. Check the single fixed-rate lump sum rule, calendar-year limit and your offer before paying extra."
     : isBroker
     ? `Plan overpayments for a mortgage arranged through ${lender.name}. The actual lender's offer sets allowances and charges; this model shows one loan.`
     : lender
@@ -297,6 +306,30 @@ const OverpaymentPage = () => {
             This calculator estimates savings, not your remaining allowance or charge. Read the{" "}
             <a className="text-accent underline" href="https://www.barclays.co.uk/content/dam/documents/personal/mortgages/CoreRangeCustomerRateSheet.pdf" target="_blank" rel="noopener noreferrer">Barclays customer rate sheet</a>{" "}
             and your mortgage information sheet before acting.
+          </p>
+        </section>
+      )}
+
+      {isDanske && (
+        <section className="mb-6 rounded-2xl border border-border p-5 text-sm" aria-labelledby="danske-allowances">
+          <h2 id="danske-allowances" className="text-lg font-semibold">What does Danske Bank allow you to overpay?</h2>
+          <p className="mt-2 text-muted-foreground">
+            Danske Bank distinguishes fixed and variable rate mortgages. Check your mortgage illustration and offer before using an estimate to plan a payment.
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left">
+              <thead><tr className="border-b border-border"><th className="py-2 pr-4 font-semibold">Mortgage type</th><th className="py-2 font-semibold">Published overpayment rule</th></tr></thead>
+              <tbody>
+                <tr className="border-b border-border"><td className="py-2 pr-4">Fixed rate, illustration dated 4 February 2019 or later</td><td className="py-2">One lump sum up to 10% of the outstanding balance, once per calendar year during the fixed period, without an early repayment charge</td></tr>
+                <tr className="border-b border-border"><td className="py-2 pr-4">Fixed-rate illustration before 4 February 2019</td><td className="py-2">Danske says overpayments incur a charge while that fixed-rate period applies</td></tr>
+                <tr><td className="py-2 pr-4">Variable rate</td><td className="py-2">No limit on amount or frequency and no early repayment charge under its current guidance</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            The monthly and quarterly fields model savings; they do not mean regular payments are charge-free on a fixed deal. This tool cannot calculate an allowance or charge. See Danske Bank&apos;s{" "}
+            <a className="text-accent underline" href="https://danskebank.co.uk/personal/products/mortgages/overpayments" target="_blank" rel="noopener noreferrer">overpayment guidance</a>{" "}
+            and <a className="text-accent underline" href="https://danskebank.co.uk/personal/help/glossary-terms" target="_blank" rel="noopener noreferrer">older-offer explanation</a>.
           </p>
         </section>
       )}
