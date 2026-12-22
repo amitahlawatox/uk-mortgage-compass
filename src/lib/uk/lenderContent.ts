@@ -259,17 +259,26 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
   },
 
   "accord": {
-    overview: "Accord Mortgages is the intermediary-only lending arm of Yorkshire Building Society, one of the UK's largest building societies. Operating exclusively through mortgage brokers rather than direct to consumers, Accord offers competitive residential and buy-to-let products with underwriting that is often described as pragmatic and borrower-friendly. Their strong broker relationships mean faster processing for eligible cases.",
+    overview: "Accord accepts new mortgage business through brokers, but existing borrowers deal with Accord when checking payments on their account. Its published overpayment guidance does not give one allowance for every mortgage: your illustration and offer set the limit and any early repayment charge. This independent calculator cannot read those terms.",
     keyFeatures: [
-      "Broker-only lender — only accessible through an FCA-authorised mortgage broker",
-      "Flexible income assessment including complex employment structures",
-      "Buy-to-let products available for individual and portfolio landlords",
-      "Part of Yorkshire Building Society — mutually owned with no shareholder pressure"
+      "Regular and one-off extra payments reduce the mortgage balance and interest charged",
+      "Many products limit overpayments during their early repayment charge period",
+      "Accord may adjust future payments at annual review rather than shorten the mortgage term",
+      "Accord says an agreed payment holiday is unavailable to buy-to-let customers"
     ],
-    overpaymentPolicy: "Accord Mortgages typically permits overpayments of up to 10% of the outstanding balance per year on fixed-rate products without early repayment charges. On tracker and variable-rate deals, unlimited overpayments are usually allowed. Always confirm current terms with your broker or Accord directly.",
-    whatMakesThemDifferent: "Accord's exclusivity to the broker channel means their products are rarely compared directly against high-street lenders, yet they frequently offer rates competitive with the best in the market. Their underwriting approach tends to be more flexible for borrowers with non-standard income, making them a go-to choice for brokers with complex cases.",
-    bestFor: "Borrowers working through a mortgage broker, those with complex income structures such as contractors or self-employed, and buy-to-let investors.",
-    typicalProducts: ["2-year fixed", "5-year fixed", "Tracker", "Buy-to-let fixed", "Remortgage"]
+    overpaymentPolicy: "Accord says many products have a yearly overpayment limit while an early repayment charge applies. The allowance and charge period vary by deal and are set out in your mortgage illustration and offer; do not assume that every fixed-rate mortgage has a 10% limit or that a tracker has no limit. Accord says both regular and occasional extra payments reduce the balance and interest charged. Paying above your own allowance, repaying in full or changing product during a charge period may trigger a charge, so confirm the amount remaining before paying.",
+    whatMakesThemDifferent: "Accord says it normally adjusts payments at annual review after overpayments rather than automatically reducing the mortgage term. If your aim is an earlier payoff, contact Accord about keeping your payment level. The calculator models that fixed-payment scenario; it does not predict the payment Accord will set at review. Accord notes a different annual-review process for some buy-to-let accounts, so those borrowers need account-specific guidance.",
+    bestFor: "Existing Accord repayment borrowers with their current balance, rate, mortgage offer and overpayment history who want to compare regular extras with a lump sum before asking Accord about charges and payment treatment.",
+    typicalProducts: ["Residential repayment mortgage", "Buy-to-let mortgage"],
+    overpaymentSource: "https://www.ybs.co.uk/web/accord/existing-customers/help/paying-your-mortgage/overpayments",
+    additionalSource: { label: "Accord's explanation of deal-specific overpayment allowances", url: "https://www.accordmortgages.com/mortgages/mortgage-glossary" },
+    sourceChecked: "21 December 2026",
+    overpaymentQuestions: [
+      { question: "Is every Accord overpayment allowance 10%?", answer: "No. Accord says the amount varies between mortgage deals. Check the allowance, charge period and any earlier extra payments in your own offer or with Accord; a percentage shown for another borrower or a current product is not your limit." },
+      { question: "What if I pay monthly extras and then add a lump sum?", answer: "Accord says both regular and occasional extras reduce the balance and interest charged. As an illustration only, if your offer allows £12,000 extra in a year and you have already paid £3,000, £9,000 remains before any other extras. Check the actual allowance period and remaining amount with Accord before sending the lump sum." },
+      { question: "Will overpaying automatically shorten my Accord mortgage?", answer: "Not necessarily. Accord says it normally adjusts the monthly payment at annual review; contact it if you want to pay the mortgage off faster. This calculator holds the scheduled payment steady, so its earlier payoff date depends on continuing that outlay." },
+      { question: "Can earlier overpayments fund a payment break?", answer: "Accord says underpayments or a payment holiday must be agreed with it and cannot exceed previous overpayments. Interest continues during a break, and Accord says it does not currently offer this option to buy-to-let customers. Do not stop a payment based on the calculator's balance." }
+    ]
   },
   "leeds": {
     overview: "Leeds Building Society says the effect of an extra payment depends in part on whether the mortgage uses daily or annual interest. For an annual-interest account, a payment below £1,000 does not reduce the balance on which interest is charged immediately. Use this calculator as a scenario and check your statement and offer before expecting the modelled saving.",

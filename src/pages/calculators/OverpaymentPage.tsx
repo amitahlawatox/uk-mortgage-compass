@@ -30,7 +30,8 @@ const OverpaymentPage = () => {
   const isNatWest = lender?.slug === "natwest";
   const isBarclays = lender?.slug === "barclays";
   const isDanske = lender?.slug === "danske";
-  const leadWithCalculator = isHalifax || isSantander || isNatWest || isBarclays || isDanske;
+  const isAccord = lender?.slug === "accord";
+  const leadWithCalculator = isHalifax || isSantander || isNatWest || isBarclays || isDanske || isAccord;
 
   const [propertyPrice, setPropertyPrice] = useState(312_500);
   const [deposit, setDeposit] = useState(62_500);
@@ -136,6 +137,8 @@ const OverpaymentPage = () => {
     ? "Barclays Mortgage Overpayment Calculator"
     : isDanske
     ? "Danske Bank Mortgage Overpayment Calculator"
+    : isAccord
+    ? "Accord Mortgage Overpayment Calculator"
     : isBroker
     ? `Plan overpayments on a mortgage found through ${lender.name}`
     : lender
@@ -151,6 +154,8 @@ const OverpaymentPage = () => {
     ? "Use your balance, mortgage rate and extra payment to estimate interest saved and a possible earlier payoff. Barclays publishes different charge-free overpayment limits by deal. Enter the rate from your own offer; the prefilled rate is only an example."
     : isDanske
     ? "Estimate how a lump sum or regular extra payment could change your mortgage interest and payoff date. Danske Bank's charge-free fixed-rate allowance is a single lump sum once per calendar year, subject to your offer. The prefilled rate and monthly overpayment are examples, not your account terms."
+    : isAccord
+    ? "Estimate the effect of regular or one-off extras on an Accord mortgage. Your offer sets the charge-free allowance. Accord may adjust your payment at annual review, so ask how to keep payments level if you want a shorter term."
     : isBroker
     ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
     : lender
@@ -175,6 +180,8 @@ const OverpaymentPage = () => {
     ? "Barclays Mortgage Overpayment Calculator | RepayWise"
     : isDanske
     ? "Danske Bank Mortgage Overpayment Calculator | RepayWise"
+    : isAccord
+    ? "Accord Mortgage Overpayment Calculator | RepayWise"
     : isBroker
     ? `${lender.name} Mortgage Overpayment Planner | RepayWise`
     : lender
@@ -192,6 +199,8 @@ const OverpaymentPage = () => {
     ? "Estimate interest and time saved on a Barclays mortgage. Compare published 10% and 25% overpayment limits, then check your own offer and charges."
     : isDanske
     ? "Model Danske Bank mortgage overpayments. Check the single fixed-rate lump sum rule, calendar-year limit and your offer before paying extra."
+    : isAccord
+    ? "Model Accord mortgage overpayments, then check your deal's allowance and whether Accord will reduce your payment or shorten your term."
     : isBroker
     ? `Plan overpayments for a mortgage arranged through ${lender.name}. The actual lender's offer sets allowances and charges; this model shows one loan.`
     : lender
