@@ -29,7 +29,7 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
       </div>
 
       {/* Key features */}
-      {!(["barclays", "danske"].includes(slug) && showOverpaymentQuestions) && (
+      {!(["barclays", "danske", "accord"].includes(slug) && showOverpaymentQuestions) && (
         <div className="rounded-xl border border-border bg-card p-6">
           <h3 className="text-base font-semibold mb-3">{name} Key Features</h3>
           <ul className="space-y-2">
