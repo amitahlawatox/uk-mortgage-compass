@@ -155,7 +155,7 @@ const OverpaymentPage = () => {
     : isDanske
     ? "Estimate how a lump sum or regular extra payment could change your mortgage interest and payoff date. Danske Bank's charge-free fixed-rate allowance is a single lump sum once per calendar year, subject to your offer. The prefilled rate and monthly overpayment are examples, not your account terms."
     : isAccord
-    ? "Estimate the effect of regular or one-off extras on an Accord mortgage. Your offer sets the charge-free allowance. Accord may adjust your payment at annual review, so ask how to keep payments level if you want a shorter term."
+    ? "Estimate the effect of regular or one-off extras on an Accord mortgage. The prefilled rate is an editable example, not your account rate. Your offer sets the charge-free allowance, and Accord may adjust your payment at annual review; ask how to keep payments level if you want a shorter term."
     : isBroker
     ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
     : lender

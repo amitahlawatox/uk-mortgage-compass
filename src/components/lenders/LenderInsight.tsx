@@ -19,7 +19,7 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
     <section className="mt-8 space-y-6">
       {/* Unique lender overview */}
       <div className="rounded-xl border border-border bg-card p-6">
-        <h2 className="text-lg font-semibold mb-3">About {name} {isBroker ? "as a mortgage broker" : "mortgages"}</h2>
+        <h2 className="text-lg font-semibold mb-3">About {name}{isBroker ? " as a mortgage broker" : name.toLowerCase().endsWith("mortgages") ? "" : " mortgages"}</h2>
         <p className="text-sm text-muted-foreground leading-relaxed">{content.overview}</p>
         {content.repaymentSource && !showRepaymentQuestions && (
           <p className="mt-3 text-xs text-muted-foreground">
@@ -102,7 +102,7 @@ export function LenderInsight({ slug, name, maxLtv, svr, showOverpaymentQuestion
 
       {showOverpaymentQuestions && content.overpaymentQuestions && (
         <section className="rounded-xl border border-border bg-card p-6" aria-label={`${name} overpayment decisions`}>
-          <h2 className="text-lg font-semibold mb-4">{isBroker ? `Planning overpayments on a mortgage found through ${name}` : `Planning a ${name} overpayment`}</h2>
+          <h2 className="text-lg font-semibold mb-4">{isBroker ? `Planning overpayments on a mortgage found through ${name}` : `Planning overpayments with ${name}`}</h2>
           <div className="space-y-5">
             {content.overpaymentQuestions.map(({ question, answer }) => (
               <div key={question}>
