@@ -4,12 +4,14 @@ import { SEO } from "@/components/SEO";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
 const source = "https://www.gov.uk/government/publications/your-first-home/your-first-home";
+const capsSource = "https://www.gov.uk/government/publications/your-first-home/your-first-home-local-authority-property-price-caps";
+const registrationSource = "https://www.gov.uk/guidance/pre-register-your-interest-in-your-first-home";
 
 const YourFirstHomeNewsPage = () => (
   <SiteShell>
     <SEO
-      title="Your First Home equity loan: Budget 2026 rules | RepayWise"
-      description="What the new England-only Your First Home equity loan could mean for first-time buyers, with an illustrative mortgage and equity-loan example."
+      title="Your First Home: pre-registration and equity loan | RepayWise"
+      description="Your First Home pre-registration is open in England. Check the deposit, equity loan, income and local price-cap rules with a worked mortgage example."
       path="/news/your-first-home-equity-loan-2026"
     />
     <BreadcrumbJsonLd
@@ -23,29 +25,32 @@ const YourFirstHomeNewsPage = () => (
     <article className="px-4 pt-16 pb-20 sm:pt-24">
       <div className="max-w-3xl mx-auto space-y-8 leading-relaxed">
         <header>
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Mortgage news · England</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Mortgage news - England</p>
           <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-            Your First Home: how the new equity loan could work
+            Your First Home: pre-registration is open
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            The government published details of a new first-time-buyer scheme on 28 October 2026.
-            Applications are not open yet. Here is what buyers can check now, and what still needs confirming.
+            First-time buyers can now pre-register for Your First Home in England, but formal applications
+            are expected to open in February 2027. The scheme combines a participating lender&apos;s
+            repayment mortgage with a government equity loan for an eligible new-build home.
           </p>
-          <p className="mt-4 text-sm text-muted-foreground">As of 30 October 2026 · Official guidance published 28 October 2026</p>
+          <p className="mt-4 text-sm text-muted-foreground">Checked 27 December 2026 against GOV.UK guidance updated 22 December 2026.</p>
         </header>
 
         <section className="space-y-3">
           <h2 className="text-2xl font-semibold">What has been announced?</h2>
           <p>
             Eligible first-time buyers in England could buy a participating new-build home with a deposit
-            of at least 2.5%, a repayment mortgage from a participating lender, and a government equity
-            loan worth 20% of the purchase price. The equity loan is interest-free for five years. It is
+            of 2.5% to 15%, a repayment mortgage from a participating lender, and a government equity
+            loan worth 10%, 15% or 20% of the purchase price. The equity loan is interest-free for five years. It is
             a loan linked to the home&apos;s value, not a grant or a discount on the purchase price.
           </p>
           <p>
-            Lenders will still carry out affordability and credit checks. The government says full
-            eligibility rules, local property price caps, participating lenders and developers will be
-            published before applications open.
+            The government opened pre-registration on 22 December and published
+            <a className="text-accent underline" href={capsSource} target="_blank" rel="noopener noreferrer"> local property price caps</a>.
+            Pre-registering signs you up for an email when applications open; it does not establish
+            eligibility or reserve a home. Participating lenders will still carry out affordability and
+            credit checks. Full eligibility and application rules are still to come.
           </p>
         </section>
 
@@ -54,7 +59,8 @@ const YourFirstHomeNewsPage = () => (
           <p>
             The published outline is for first-time buyers using the new-build property as their main
             home. Household income must normally be no more than £110,000 outside London or £140,000
-            in London. The home must fall within its area&apos;s price cap, and the buyer must obtain a
+            in London. The home must fall within its
+            <a className="text-accent underline" href={capsSource} target="_blank" rel="noopener noreferrer"> local authority price cap</a>, and the buyer must obtain a
             mortgage from a participating lender. Check the final rules when applications open before
             making a purchase decision.
           </p>
@@ -63,11 +69,11 @@ const YourFirstHomeNewsPage = () => (
         <section className="space-y-3">
           <h2 className="text-2xl font-semibold">An illustrative £250,000 purchase</h2>
           <p>
-            If a £250,000 new-build home and its buyer qualified, a 2.5% deposit would be £6,250.
-            The 20% equity loan would be £50,000, leaving a £193,750 repayment mortgage. Enter
-            £193,750, 5% and 30 years in the <Link className="text-accent underline" to="/calculators/repayment">repayment calculator</Link>:
-            the illustrative mortgage payment is about £1,040 a month. The 5% rate is an example,
-            not a current offer or a forecast.
+            Assume a £250,000 new-build home is below its local cap, the buyer meets the eventual rules,
+            and the equity-loan share is 20%. A 2.5% deposit is £6,250; the equity loan is £50,000;
+            the remaining repayment mortgage is £193,750. Enter £193,750, 5% and 30 years in the
+            <Link className="text-accent underline" to="/calculators/repayment"> repayment calculator</Link>:
+            the model gives about £1,040.09 a month. The 5% rate is an illustration, not a current offer or forecast.
           </p>
           <p>
             On an unchanged £50,000 equity-loan amount, the published interest schedule would add
@@ -86,9 +92,10 @@ const YourFirstHomeNewsPage = () => (
         <section className="space-y-3">
           <h2 className="text-2xl font-semibold">When can buyers apply?</h2>
           <p>
-            Government guidance expects pre-registration before the end of December 2026, full
-            applications from February 2027 and the first sales from April 2027. Those dates are
-            plans, not an open application service. Check the official page for changes.
+            <a className="text-accent underline" href={registrationSource} target="_blank" rel="noopener noreferrer">Pre-registration is open on GOV.UK</a>.
+            It is an email sign-up, not a mortgage or scheme application. The government expects full
+            applications to open in February 2027 and the first purchases in April 2027. Those later
+            dates are plans; check the official guidance before making commitments.
           </p>
         </section>
 
@@ -96,7 +103,7 @@ const YourFirstHomeNewsPage = () => (
           <p>
             <strong>Primary source:</strong>{" "}
             <a className="text-accent underline" href={source} rel="noopener noreferrer" target="_blank">
-              GOV.UK Your First Home guidance, published 28 October 2026
+              GOV.UK Your First Home guidance, updated 22 December 2026
             </a>.
           </p>
           <p>
