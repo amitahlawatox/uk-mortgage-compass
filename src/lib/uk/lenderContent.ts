@@ -618,6 +618,29 @@ export const LENDER_CONTENT: Record<string, LenderContent> = {
       { question: "Does the displayed saving include an early repayment charge?", answer: "No. Progressive's tariff says a charge can apply if you exceed the mortgage's allowed overpayment or leave during a special-rate period. The model assumes extra payments are accepted without a fee and keeps the scheduled repayment unchanged; compare its result with Progressive's account-specific charge and payment treatment." }
     ]
   },
+  "gen-h": {
+    overview: "Generation Home (Gen H) bases its fixed-rate overpayment allowance on the loan balance when your current fixed rate began. That may differ from today's balance. This calculator can model the effect of extra payments on one capital-repayment loan, but it cannot check the allowance or instructions on your Gen H account.",
+    keyFeatures: [
+      "Gen H says the charge-free annual allowance is up to 10% of the balance when the current fixed rate began",
+      "One-off and recurring extras can be arranged from the Gen H dashboard",
+      "For a repayment mortgage, Gen H normally applies extras to shorten the term unless you ask otherwise",
+      "Interest savings begin when Gen H receives the payment; account payment or term changes follow its review milestones"
+    ],
+    overpaymentPolicy: "Gen H says you may overpay up to 10% of the loan balance at the start of your current fixed initial interest rate in each year without an early repayment charge. An excess may attract a charge under your offer. Gen H asks for eight working days' notice before your mortgage anniversary if you want an overpayment to use the current year's allowance. Check the opening balance, previous extras, allowance year and any charge with Gen H before sending a lump sum.",
+    whatMakesThemDifferent: "Gen H normally uses an overpayment on a capital-repayment mortgage to shorten the term, but you can ask it to reduce the monthly payment instead. It says interest savings start once it receives the money, while a formal term or payment change occurs at a loan anniversary or after another 5% of the balance has been repaid. The model keeps your scheduled payment fixed and shows a smooth monthly path, so its payoff date is an illustration rather than your account schedule.",
+    bestFor: "Existing Gen H capital-repayment borrowers comparing a regular extra payment with a lump sum, with their fixed-rate start balance, anniversary date, offer and overpayment history to hand.",
+    typicalProducts: ["Residential capital-repayment mortgage", "Residential interest-only mortgage", "Part-and-part mortgage"],
+    overpaymentSource: "https://www.generationhome.com/help/managing-your-mortgage/how-do-i-make-a-mortgage-overpayment",
+    additionalSource: { label: "Gen H on when savings and payment changes take effect", url: "https://www.generationhome.com/help/managing-your-mortgage/what-is-an-overpayment-and-what-are-the-benefits" },
+    sourceChecked: "27 December 2026",
+    overpaymentQuestions: [
+      { question: "Which balance sets my Gen H overpayment limit?", answer: "Gen H uses the loan balance when your current fixed initial rate began, not the balance on the payment date. For illustration, 10% of a £200,000 start balance is £20,000 for the year; twelve £500 extras total £6,000, leaving £14,000 before any other extras. Confirm your actual opening balance and remaining allowance with Gen H." },
+      { question: "Will Gen H reduce my payment or shorten my term?", answer: "On a capital-repayment mortgage, Gen H normally applies overpayments to shorten the term unless you ask it to lower the monthly payment. It says the formal change happens at a loan anniversary or after another 5% of the balance has been repaid. This calculator assumes you keep paying the scheduled amount." },
+      { question: "Can I make a lump sum just before my mortgage anniversary?", answer: "Gen H asks for eight working days' notice before the anniversary for an overpayment to count against the current year's allowance. Check the deadline and available allowance in your dashboard or with its servicing team before timing the payment." },
+      { question: "Does this calculator fit an interest-only or part-and-part Gen H loan?", answer: "No. Gen H says an interest-only overpayment normally lowers the monthly interest payment without shortening the term; a part-and-part borrower must choose which portion receives the money. This model assumes one capital-repayment balance, so ask Gen H for the effect on each part instead." },
+      { question: "Can I take an overpayment back if my budget changes?", answer: "Gen H says an overpayment cannot be refunded or used to cover a later missed contractual payment. Keep cash you may need before paying extra; the model does not assess your emergency reserve." }
+    ]
+  },
   "kent-reliance": {
     overview: "Kent Reliance stopped accepting new intermediary mortgage business in December 2025, but continues to support existing customers and product transfers. This page is for borrowers who already hold a Kent Reliance mortgage and want to assess an extra payment against the terms of that account.",
     keyFeatures: [

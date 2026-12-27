@@ -31,7 +31,8 @@ const OverpaymentPage = () => {
   const isBarclays = lender?.slug === "barclays";
   const isDanske = lender?.slug === "danske";
   const isAccord = lender?.slug === "accord";
-  const leadWithCalculator = isHalifax || isSantander || isNatWest || isBarclays || isDanske || isAccord;
+  const isGenH = lender?.slug === "gen-h";
+  const leadWithCalculator = isHalifax || isSantander || isNatWest || isBarclays || isDanske || isAccord || isGenH;
 
   const [propertyPrice, setPropertyPrice] = useState(312_500);
   const [deposit, setDeposit] = useState(62_500);
@@ -139,6 +140,8 @@ const OverpaymentPage = () => {
     ? "Danske Bank Mortgage Overpayment Calculator"
     : isAccord
     ? "Accord Mortgage Overpayment Calculator"
+    : isGenH
+    ? "Generation Home Mortgage Overpayment Calculator"
     : isBroker
     ? `Plan overpayments on a mortgage found through ${lender.name}`
     : lender
@@ -156,6 +159,8 @@ const OverpaymentPage = () => {
     ? "Estimate how a lump sum or regular extra payment could change your mortgage interest and payoff date. Danske Bank's charge-free fixed-rate allowance is a single lump sum once per calendar year, subject to your offer. The prefilled rate and monthly overpayment are examples, not your account terms."
     : isAccord
     ? "Estimate the effect of regular or one-off extras on an Accord mortgage. The prefilled rate is an editable example, not your account rate. Your offer sets the charge-free allowance, and Accord may adjust your payment at annual review; ask how to keep payments level if you want a shorter term."
+    : isGenH
+    ? "Model regular or one-off overpayments on a Generation Home repayment mortgage. Gen H bases its fixed-rate allowance on the balance when your current deal began, and its account updates follow review milestones. Enter your own rate; the prefilled rate is only an example."
     : isBroker
     ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
     : lender
@@ -182,6 +187,8 @@ const OverpaymentPage = () => {
     ? "Danske Bank Mortgage Overpayment Calculator | RepayWise"
     : isAccord
     ? "Accord Mortgage Overpayment Calculator | RepayWise"
+    : isGenH
+    ? "Generation Home Overpayment Calculator | RepayWise"
     : isBroker
     ? `${lender.name} Mortgage Overpayment Planner | RepayWise`
     : lender
@@ -201,6 +208,8 @@ const OverpaymentPage = () => {
     ? "Model Danske Bank mortgage overpayments. Check the single fixed-rate lump sum rule, calendar-year limit and your offer before paying extra."
     : isAccord
     ? "Model Accord mortgage overpayments, then check your deal's allowance and whether Accord will reduce your payment or shorten your term."
+    : isGenH
+    ? "Estimate Generation Home repayment overpayments. Check Gen H's fixed-rate allowance, anniversary notice and how it applies extra payments."
     : isBroker
     ? `Plan overpayments for a mortgage arranged through ${lender.name}. The actual lender's offer sets allowances and charges; this model shows one loan.`
     : lender
