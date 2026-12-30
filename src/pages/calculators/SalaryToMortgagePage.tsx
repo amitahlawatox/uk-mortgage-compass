@@ -11,7 +11,8 @@ import { SliderField, BigStat } from "@/pages/calculators/RepaymentPage";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from "recharts";
 import { Briefcase, Home, PoundSterling } from "lucide-react";
 
-// Simplified UK income tax calculation (2024/25 tax year)
+// Simplified 2026/27 PAYE illustration for England, Wales and Northern Ireland.
+// The current model does not calculate Scottish income tax or individual deductions.
 function calculateNetMonthly(grossAnnual: number): number {
   const personalAllowance = 12_570;
   const basicRateLimit = 50_270;
@@ -66,6 +67,9 @@ const SalaryToMortgagePage = () => {
 
   const totalGross = salary + partnerSalary;
   const netMonthly = calculateNetMonthly(salary) + calculateNetMonthly(partnerSalary);
+  // Do not display net-pay-derived figures where the existing model's
+  // personal-allowance taper can misstate tax.
+  const netPayEstimateSupported = salary <= 100_000 && partnerSalary <= 100_000;
   const disposableMonthly = netMonthly - monthlyCommitments;
 
   // Standard lender multiplier: 4.5x combined income
@@ -83,35 +87,32 @@ const SalaryToMortgagePage = () => {
     [maxBorrowing45, rate, term],
   );
 
-  // Affordability check: is monthly payment < 35% of net income?
+  // Display-only share of the estimated take-home pay, not a lender test.
   const paymentToIncomeRatio = netMonthly > 0 ? (mortgageResult.monthlyPayment / netMonthly) * 100 : 0;
-  const affordable = paymentToIncomeRatio < 40;
 
-  // Stress test at +3%
+  // Illustrative payment at a rate three percentage points higher.
   const stressedResult = useMemo(
     () => calculateRepayment({ principal: maxBorrowing45, annualRate: rate + 3, termYears: term }),
     [maxBorrowing45, rate, term],
   );
   const stressedRatio = netMonthly > 0 ? (stressedResult.monthlyPayment / netMonthly) * 100 : 0;
-  const passesStressTest = stressedRatio < 50;
 
   const budgetChart = useMemo(() => [
     { name: "Mortgage payment", value: mortgageResult.monthlyPayment, color: "hsl(var(--accent))" },
     { name: "Other commitments", value: monthlyCommitments, color: "hsl(var(--accent-secondary))" },
-    { name: "Remaining", value: Math.max(0, netMonthly - mortgageResult.monthlyPayment - monthlyCommitments), color: "hsl(var(--muted-foreground))" },
+    { name: "Before living costs", value: Math.max(0, netMonthly - mortgageResult.monthlyPayment - monthlyCommitments), color: "hsl(var(--muted-foreground))" },
   ], [mortgageResult.monthlyPayment, monthlyCommitments, netMonthly]);
 
   const pagePath = "calculators/salary-to-mortgage";
-  const seoTitle = "Salary to Mortgage Calculator — How Much Can I Get?";
-  const seoDescription = "Enter your salary and see how much mortgage you could get. UK income multiples (4-5x), affordability check, stress test, and net pay breakdown. Free, no login.";
+  const seoTitle = "Mortgage Calculator Based on Salary | RepayWise";
+  const seoDescription = "Compare 4x, 4.5x and 5x salary examples, mortgage payments and a rate-rise scenario. See what lenders assess beyond an income multiple.";
 
   return (
     <CalculatorShell
-      eyebrow="Salary → Mortgage"
-      title="What Mortgage Can My Salary Get?"
-      intro="Enter your gross salary and we'll calculate your maximum mortgage using standard UK lender multiples (4–5× income). Includes a stress test, affordability check against your net pay, and shows exactly what property price you can target."
+      eyebrow="Salary to mortgage"
+      title="Mortgage Calculator Based on Salary"
+      intro="Enter your gross annual salary to compare illustrative loans at 4, 4.5 and 5 times income, their payments and a higher-rate scenario. These are planning examples, not a lender's maximum or affordability decision."
       leadCalculator="salary-to-mortgage"
-      leadContext={{ salary, maxBorrowing: maxBorrowing45, maxPropertyPrice, affordable }}
     >
       <SEO
         title={seoTitle}
@@ -142,10 +143,18 @@ const SalaryToMortgagePage = () => {
               <span className="text-muted-foreground">Combined gross</span>
               <span className="font-semibold tabular-nums">{formatGBP(totalGross)}</span>
             </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Net monthly take-home</span>
-              <span className="font-semibold tabular-nums">{formatGBP(netMonthly)}</span>
-            </div>
+            {netPayEstimateSupported ? (
+              <div className="flex flex-col gap-1 text-xs sm:flex-row sm:items-center sm:justify-between">
+                <span className="text-muted-foreground">Estimated monthly pay (England, Wales and NI)</span>
+                <span className="font-semibold tabular-nums">{formatGBP(netMonthly)}</span>
+              </div>
+            ) : (
+              <p className="text-xs text-muted-foreground leading-relaxed">Net pay is not shown when either salary exceeds £100,000. The current estimate does not reliably model the Personal Allowance taper; use your payslip.</p>
+            )}
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Illustrative 2026/27 income tax and employee National Insurance for standard employment.
+              Excludes pension contributions, student loans and individual tax codes; Scottish income tax differs.
+            </p>
           </div>
 
           <div className="glass-card rounded-2xl p-6 space-y-5">
@@ -155,7 +164,7 @@ const SalaryToMortgagePage = () => {
             </div>
             <SliderField label="Deposit saved" prefix="£" value={deposit} min={0} max={500_000} step={5_000} onChange={setDeposit} />
             <SliderField label="Mortgage term (years)" value={term} min={5} max={40} step={1} onChange={setTerm} />
-            <SliderField label="Expected rate" suffix="%" value={rate} min={1} max={8} step={0.05} decimals={2} onChange={setRate} />
+            <SliderField label="Illustrative rate (edit to your quote)" suffix="%" value={rate} min={1} max={8} step={0.05} decimals={2} onChange={setRate} />
           </div>
 
           <div className="glass-card rounded-2xl p-6 space-y-5">
@@ -163,63 +172,68 @@ const SalaryToMortgagePage = () => {
               <PoundSterling className="size-4 text-accent" />
               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">3. Commitments</p>
             </div>
-            <SliderField label="Monthly outgoings (loans, cards, etc)" prefix="£" value={monthlyCommitments} min={0} max={3_000} step={50} onChange={setMonthlyCommitments} />
+            <SliderField label="Monthly debt commitments" prefix="£" value={monthlyCommitments} min={0} max={3_000} step={50} onChange={setMonthlyCommitments} />
+            <p className="text-xs text-muted-foreground leading-relaxed">Include regular loan and credit repayments. This input does not cover food, energy, childcare, Council Tax or other living costs.</p>
           </div>
         </div>
 
         {/* Results */}
         <div className="lg:col-span-3 space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <BigStat label="Max borrowing (4.5×)" value={formatGBP(maxBorrowing45)} highlight />
-            <BigStat label="Max property price" value={formatGBP(maxPropertyPrice)} />
-            <BigStat label="Monthly payment" value={formatGBP(mortgageResult.monthlyPayment)} />
-            <BigStat label="Income ratio" value={`${lti.toFixed(1)}×`} />
+            <BigStat label="Illustrative 4.5× loan" value={formatGBP(maxBorrowing45)} highlight />
+            <BigStat label="Price plus deposit at 4.5×" value={formatGBP(maxPropertyPrice)} />
+            <BigStat label="Payment at 4.5×" value={formatGBP(mortgageResult.monthlyPayment)} />
+            <BigStat label="Modelled income multiple" value={`${lti.toFixed(1)}×`} />
           </div>
 
           {/* Multiplier breakdown */}
           <div className="glass-card rounded-2xl p-6 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Lender multiples</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Income-multiple examples</p>
             <div className="space-y-2">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-muted-foreground">Conservative (4.0×)</span>
+                <span className="text-muted-foreground">4.0× scenario</span>
                 <span className="font-semibold tabular-nums">{formatGBP(maxBorrowing40)} → {formatGBP(maxBorrowing40 + deposit)} property</span>
               </div>
               <div className="flex justify-between items-center text-sm font-bold">
-                <span>Standard (4.5×)</span>
+                <span>4.5× scenario</span>
                 <span className="tabular-nums">{formatGBP(maxBorrowing45)} → {formatGBP(maxPropertyPrice)} property</span>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="text-muted-foreground">Generous (5.0×)</span>
+                <span className="text-muted-foreground">5.0× scenario</span>
                 <span className="font-semibold tabular-nums">{formatGBP(maxBorrowing50)} → {formatGBP(maxBorrowing50 + deposit)} property</span>
               </div>
             </div>
           </div>
 
-          {/* Affordability checks */}
-          <div className={`rounded-2xl p-6 border ${affordable ? "border-green-500/30 bg-green-50/5" : "border-amber-500/30 bg-amber-50/5"}`}>
-            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Affordability checks</p>
+          {/* Planning comparisons, not a lender's affordability decision. */}
+          <div className="rounded-2xl p-6 border border-border bg-card">
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">Payment and rate scenarios</p>
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between items-center">
-                <span>Payment-to-income ratio</span>
-                <span className={`font-semibold ${paymentToIncomeRatio < 35 ? "text-green-500" : paymentToIncomeRatio < 45 ? "text-amber-500" : "text-red-500"}`}>
-                  {paymentToIncomeRatio.toFixed(1)}% {paymentToIncomeRatio < 35 ? "— Comfortable" : paymentToIncomeRatio < 45 ? "— Tight" : "— Stretched"}
+              {netPayEstimateSupported && (
+                <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center">
+                  <span>Payment share of estimated net pay</span>
+                  <span className="font-semibold tabular-nums">{paymentToIncomeRatio.toFixed(1)}%</span>
+                </div>
+              )}
+              <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center">
+                <span>Payment if rate were 3 points higher</span>
+                <span className="font-semibold tabular-nums">
+                  {formatGBP(stressedResult.monthlyPayment)}/mo
+                  {netPayEstimateSupported && ` (${stressedRatio.toFixed(1)}% of estimated net pay)`}
                 </span>
               </div>
-              <div className="flex justify-between items-center">
-                <span>Stress test (+3%)</span>
-                <span className={`font-semibold ${passesStressTest ? "text-green-500" : "text-red-500"}`}>
-                  {formatGBP(stressedResult.monthlyPayment)}/mo ({stressedRatio.toFixed(1)}%) {passesStressTest ? "— Pass" : "— Fail"}
-                </span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span>Remaining after mortgage</span>
-                <span className="font-semibold tabular-nums">{formatGBP(Math.max(0, disposableMonthly - mortgageResult.monthlyPayment))}/mo</span>
-              </div>
+              {netPayEstimateSupported && (
+                <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center">
+                  <span>After mortgage and entered debts</span>
+                  <span className="font-semibold tabular-nums">{formatGBP(Math.max(0, disposableMonthly - mortgageResult.monthlyPayment))}/mo</span>
+                </div>
+              )}
             </div>
+            <p className="mt-3 text-xs text-muted-foreground leading-relaxed">The higher-rate comparison is a what-if, not a lender stress test. When shown, remaining cash excludes living costs and can be zero even when monthly costs exceed pay.</p>
           </div>
 
           {/* Budget chart */}
-          <div className="glass-card rounded-2xl p-6">
+          {netPayEstimateSupported && <div className="glass-card rounded-2xl p-6">
             <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">Monthly budget split</p>
             <div className="h-48 flex items-center justify-center">
               <ResponsiveContainer width="100%" height="100%">
@@ -241,10 +255,10 @@ const SalaryToMortgagePage = () => {
                 </span>
               ))}
             </div>
-          </div>
+          </div>}
 
           <RelatedCalculators currentPath="/calculators/salary-to-mortgage" />
-          <LastUpdated date="4 June 2026" />
+          <LastUpdated date="28 December 2026" />
         </div>
       </div>
           <SalaryToMortgageSEOContent />

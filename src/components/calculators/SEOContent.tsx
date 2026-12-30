@@ -107,21 +107,32 @@ export const InterestOnlySEOContent = () => (
 );
 
 export const SalaryToMortgageSEOContent = () => (
-  <section className="mt-12 pt-10 border-t border-border space-y-8">
-    <div>
-      <h2 className="text-xl font-bold tracking-tight mb-3">How Much Mortgage Can You Get From Your Salary?</h2>
-      <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
-        <p>Lenders translate salary into borrowing using an income multiple, typically 4 to 4.5 times gross annual income, then refine it with an affordability and stress test. A £45,000 salary usually supports a mortgage of around £180,000–£202,500 before other factors are considered.</p>
-        <p>Your take-home pay, existing commitments and deposit all influence the final figure. Joint applications combine both incomes, which can substantially increase borrowing. The calculator above turns your salary into an estimated mortgage and property budget in seconds.</p>
-      </div>
+  <section className="mt-12 pt-10 border-t border-border space-y-8 text-sm text-muted-foreground leading-relaxed">
+    <div className="space-y-3">
+      <h2 className="text-xl font-bold tracking-tight text-foreground">How much mortgage could your salary support?</h2>
+      <p>Use an income multiple as a starting comparison, not a promise of borrowing. For a £45,000 gross salary, 4 times income is £180,000, 4.5 times is £202,500 and 5 times is £225,000. The calculator shows what those loan sizes and your chosen deposit imply; a lender may offer less, more or nothing after assessing your application.</p>
+      <p><a className="text-accent underline" href="https://www.bankofengland.co.uk/prudential-regulation/publication/2026/october/high-loan-to-income-lending-policy-statement" target="_blank" rel="noopener noreferrer">The Bank of England classifies mortgages at or above 4.5 times income as high loan-to-income lending</a>. That is a market-level regulatory measure, not a universal borrower limit or lender offer. Our three multiples are examples for comparison, not lender product criteria.</p>
+    </div>
+    <div className="space-y-3">
+      <h2 className="text-xl font-bold tracking-tight text-foreground">What is the difference between a loan estimate and a house budget?</h2>
+      <p>The displayed property figure simply adds your entered deposit to a modelled loan. It does not check whether a lender accepts that loan-to-value ratio, property or deposit source, and it leaves out stamp duty, legal fees and other moving costs. Try the <Link className="text-accent underline" to="/calculators/stamp-duty">property-tax calculator</Link> for the relevant nation and compare the <Link className="text-accent underline" to="/calculators/repayment">repayment at a loan size you could sustain</Link>.</p>
+    </div>
+    <div className="space-y-3">
+      <h2 className="text-xl font-bold tracking-tight text-foreground">Can this calculator decide whether you will pass affordability?</h2>
+      <p>No. It subtracts only the debt commitments you enter from a simplified take-home-pay estimate, and it shows a hypothetical payment if the interest rate were three percentage points higher. It does not assess childcare, food, household bills, dependants, credit history, future changes or a lender&apos;s own criteria. A zero &ldquo;remaining&rdquo; figure may also conceal a shortfall because this display does not show negative cash.</p>
+      <p><a className="text-accent underline" href="https://www.fca.org.uk/consumers/financial-impact-rising-costs-living/support-mortgages-interest-rates" target="_blank" rel="noopener noreferrer">The FCA explains</a> how lenders assess income, expenditure and, where required, potential rate rises. For a fuller planning exercise, use our <Link className="text-accent underline" to="/calculators/max-borrowing">borrowing estimate with expenditure inputs</Link>, then obtain a lender-specific illustration before making an offer.</p>
+    </div>
+    <div className="space-y-3">
+      <h2 className="text-xl font-bold tracking-tight text-foreground">How is the take-home-pay estimate calculated?</h2>
+      <p>For each salary up to £100,000, it applies the standard 2026/27 employment income-tax bands and employee Class 1 National Insurance rates for England, Wales and Northern Ireland. Net pay and the budget comparison are hidden above that per-person limit because the existing model does not reliably handle the Personal Allowance taper. It also does not model Scottish income-tax bands, personal tax codes, student-loan repayments, pensions, salary sacrifice or non-employment income. Check your payslip for an amount you can actually budget with.</p>
+      <p>Sources checked 28 December 2026: <a className="text-accent underline" href="https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past" target="_blank" rel="noopener noreferrer">HMRC income-tax rates and allowances</a> and <a className="text-accent underline" href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" target="_blank" rel="noopener noreferrer">2026/27 payroll and National Insurance thresholds</a>.</p>
     </div>
     <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">Frequently Asked Questions</h2>
+      <h2 className="text-lg font-bold tracking-tight text-foreground mb-3">Other questions</h2>
       <div className="rounded-2xl border border-border p-4">
-        <FAQItem question="What mortgage can I get on a £30,000 salary?" answer="At 4–4.5 times income, a £30,000 salary typically supports a mortgage of around £120,000–£135,000, before accounting for your deposit, outgoings and the affordability stress test. A joint application would increase this." />
-        <FAQItem question="Do lenders use gross or net salary?" answer="Income multiples are based on gross (pre-tax) annual salary. However, the affordability assessment then looks at your net income and outgoings to check the payments are sustainable." />
-        <FAQItem question="Does overtime or bonus count towards a mortgage?" answer="Many lenders include a proportion of regular overtime, bonus or commission, often 50–100% if it is consistent and evidenced on payslips. Policies vary between lenders." />
-        <FAQItem question="How can I borrow more on the same salary?" answer="Clear existing debts, increase your deposit, apply jointly, keep your credit record clean, and consider a longer term. Each can improve the amount a lender is willing to offer." />
+        <FAQItem question="Can I add my partner's salary?" answer="Yes, for an arithmetic joint-income scenario. Enter each gross salary separately so the take-home-pay illustration applies tax bands to each person. A lender will still assess both applicants' circumstances and may not use the same income multiple." />
+        <FAQItem question="Will a lender count my overtime or bonus?" answer="It depends on the lender, the type and history of the income, and the evidence it asks for. Do not assume that irregular pay counts in full; ask the lender or adviser which amount it will assess." />
+        <FAQItem question="Can I use the net-pay estimate if I pay Scottish income tax?" answer="No. Scotland has different employment income-tax bands, which this model does not calculate. Use your actual payslip for budgeting and treat the loan-multiple examples separately from the net-pay display." />
       </div>
     </div>
   </section>
