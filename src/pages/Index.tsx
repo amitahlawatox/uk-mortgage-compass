@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Calculator, TrendingDown, Wallet, LineChart, Home as HomeIcon, Building2, Scale } from "lucide-react";
+import { ArrowRight, ArrowLeftRight, Calculator, TrendingDown, Wallet, LineChart, Home as HomeIcon, Building2, Scale, PoundSterling, Hammer } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SEO } from "@/components/SEO";
 import { trackIntentClick } from "@/lib/analytics";
@@ -28,9 +28,51 @@ const calculators = [
   },
   {
     to: "/calculators/max-borrowing",
-    title: "Affordability",
+    title: "Borrowing Estimate",
     blurb: "Explore an illustrative borrowing range using income and commitments; a lender makes the actual affordability decision.",
     icon: Wallet,
+    accent: "none" as const,
+  },
+  {
+    to: "/calculators/affordability",
+    title: "Total Cost to Buy",
+    blurb: "Bring together your deposit, property tax, buying costs and an estimated mortgage payment in one plan.",
+    icon: Calculator,
+    accent: "lime" as const,
+  },
+  {
+    to: "/calculators/remortgage",
+    title: "Remortgage",
+    blurb: "Compare your current deal with a new one over the same period, including fees and the balance left to repay.",
+    icon: ArrowLeftRight,
+    accent: "cyan" as const,
+  },
+  {
+    to: "/calculators/rate-compare",
+    title: "Compare Rates",
+    blurb: "Compare mortgage deal examples side by side using rates, fees and the same loan assumptions.",
+    icon: Scale,
+    accent: "none" as const,
+  },
+  {
+    to: "/calculators/fix-or-track",
+    title: "Fix or Track?",
+    blurb: "Test fixed and tracker mortgage costs under different rate paths. Scenarios are not forecasts.",
+    icon: LineChart,
+    accent: "lime" as const,
+  },
+  {
+    to: "/calculators/salary-to-mortgage",
+    title: "Salary to Mortgage",
+    blurb: "Explore illustrative income multiples and payments, then check what a lender would assess separately.",
+    icon: PoundSterling,
+    accent: "cyan" as const,
+  },
+  {
+    to: "/calculators/home-improvement",
+    title: "Home Improvement",
+    blurb: "Compare a personal loan with adding the project cost to your mortgage under stated assumptions.",
+    icon: Hammer,
     accent: "none" as const,
   },
   {
@@ -166,7 +208,9 @@ const Index = () => {
     </section>
 
     <section className="px-4 pb-16">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-2xl font-bold tracking-tight mb-6">Explore all mortgage tools</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {calculators.map(c => {
           const Icon = c.icon;
           const glow =
@@ -199,6 +243,7 @@ const Index = () => {
             </Link>
           );
         })}
+        </div>
       </div>
     </section>
 
