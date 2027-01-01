@@ -165,7 +165,7 @@ const OverpaymentPage = () => {
     ? `${lender.name} is a broker, not your mortgage lender. Use the balance and rate from the actual lender's statement, then check that lender's overpayment allowance and charges. The prefilled rate is only an editable example.`
     : lender
     ? `Model how regular overpayments or a one-off lump sum could affect a ${lender.name} mortgage. The prefilled rate is an editable example, not ${lender.name}'s current SVR. Use the rate from your own mortgage statement or quote and check your overpayment allowance.`
-    : "Enter your balance, rate and overpayment to estimate the interest and time you could save. Check your lender's allowance and charges before paying extra.";
+    : "Use your current mortgage balance, rate and remaining term to estimate how extra payments could reduce interest and shorten a repayment mortgage. Check your lender's allowance and charges before paying extra.";
   const pagePath = city ? `calculators/overpayment/${city.slug}` : lender ? `calculators/overpayment/${lender.slug}` : "calculators/overpayment";
   const canonicalUrl = `https://repaywise.co.uk/${pagePath}`;
   // Keep titles concise and descriptive; Google may truncate them to fit a device.
@@ -352,15 +352,27 @@ const OverpaymentPage = () => {
         </section>
       )}
 
+      {!lender && !city && (
+        <p className="mb-5 text-sm text-muted-foreground">
+          Start with the outstanding balance on your latest mortgage statement, not the original loan or your home's value.
+          The figures below are editable examples. This tool models one repayment loan with a constant rate and scheduled
+          payment; it does not check overpayment limits, calculate charges or predict a lender's payment recalculation.
+        </p>
+      )}
+
       <div className="grid lg:grid-cols-5 gap-6">
         <div className="lg:col-span-2 glass-card rounded-2xl p-6 space-y-5">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">Property and loan</p>
-          <SliderField label="Property price" prefix="£" value={propertyPrice} min={50_000} max={2_500_000} step={5_000} onChange={handlePropertyChange} />
-          <DepositField value={deposit} onChange={handleDepositChange} referencePrice={propertyPrice} />
-          <SliderField label="Loan amount (override)" prefix="£" value={principal} min={0} max={2_500_000} step={5_000} onChange={setPrincipal} />
-          <p className="text-[10px] text-muted-foreground -mt-3">Auto-calculated from property minus deposit. Edit to override.</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{!lender && !city ? "Your current mortgage" : "Property and loan"}</p>
+          {(lender || city) && (
+            <>
+              <SliderField label="Property price" prefix="£" value={propertyPrice} min={50_000} max={2_500_000} step={5_000} onChange={handlePropertyChange} />
+              <DepositField value={deposit} onChange={handleDepositChange} referencePrice={propertyPrice} />
+            </>
+          )}
+          <SliderField label={!lender && !city ? "Outstanding mortgage balance" : "Loan amount (override)"} prefix="£" value={principal} min={0} max={2_500_000} step={5_000} onChange={setPrincipal} />
+          {(lender || city) && <p className="text-[10px] text-muted-foreground -mt-3">Auto-calculated from property minus deposit. Edit to override.</p>}
           <SliderField label="Interest rate" suffix="%" value={rate} min={0.5} max={12} step={0.05} decimals={2} onChange={setRate} />
-          <SliderField label="Term (years)" value={term} min={5} max={40} step={1} onChange={setTerm} />
+          <SliderField label={!lender && !city ? "Remaining term (years)" : "Term (years)"} value={term} min={5} max={40} step={1} onChange={setTerm} />
       {lender && !isBroker && <LenderTrustBadge lenderName={lender.name} />}
       {city && <CityTrustBadge cityName={city.name} />}
       
@@ -378,9 +390,9 @@ const OverpaymentPage = () => {
         <div className="lg:col-span-3 space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="glass-card rounded-2xl p-5">
-              <p className="text-[10px] uppercase tracking-widest font-semibold text-muted-foreground mb-2">Scheduled monthly payment</p>
+              <p className="text-[10px] uppercase tracking-widest font-semibold text-muted-foreground mb-2">Modelled standard monthly payment</p>
               <p className="text-2xl sm:text-3xl font-bold tabular-nums tracking-tight">{formatGBP(baseEmi, { decimals: 2 })}</p>
-              <p className="text-[11px] text-muted-foreground mt-1">Contractual monthly payment</p>
+              <p className="text-[11px] text-muted-foreground mt-1">Calculated from the balance, rate and term you enter; your lender's payment may differ</p>
             </div>
             <div className="rounded-2xl p-5 bg-primary text-primary-foreground shadow-glow-cyan">
               <p className="text-[10px] uppercase tracking-widest font-semibold text-primary-foreground/60 mb-2">Average monthly outlay in this model</p>
@@ -482,7 +494,7 @@ const OverpaymentPage = () => {
         <LenderInsight slug={lender.slug} name={lender.name} maxLtv={lender.maxLtv} svr={lender.estimatedSvr} showOverpaymentQuestions />
       )}
 
-      {!lender && !city && <LastUpdated date="8 December 2026" />}
+      {!lender && !city && <LastUpdated date="1 January 2027" />}
       <section className="mt-8 rounded-2xl border border-border p-5 text-sm">
         <h2 className="text-lg font-semibold">Check the rules before overpaying</h2>
         <p className="mt-2 text-muted-foreground">
