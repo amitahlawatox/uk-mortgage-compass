@@ -162,19 +162,18 @@ export const FixOrTrackSEOContent = () => (
 export const RateCompareSEOContent = () => (
   <section className="mt-12 pt-10 border-t border-border space-y-8">
     <div>
-      <h2 className="text-xl font-bold tracking-tight mb-3">How to Compare Mortgage Deals on True Cost</h2>
+      <h2 className="text-xl font-bold tracking-tight mb-3">What does this mortgage rate comparison show?</h2>
       <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
-        <p>The lowest headline rate is not always the cheapest deal. Arrangement fees, cashback, and the length of the deal all change the true cost. A slightly higher rate with no fee can beat a market-leading rate that carries a large product fee, especially on smaller loans.</p>
-        <p>The best way to compare is over the deal period: add the total interest for the fixed term to the fees, and subtract any cashback. The calculator above lets you line up several deals side by side and see the real cost of each, so you can pick the one that's cheapest for your situation.</p>
+        <p>Enter the same loan and term for each scenario, then change the interest rate and product fee. The table shows estimated monthly repayments, interest and total payments if each rate stayed unchanged for the whole term. Every entered product fee is added to the loan, so the model also charges interest on it.</p>
+        <p>For example, if you enter a £250,000 loan and a £1,000 fee, the repayment is modelled on £251,000. This is an illustration of how a financed fee affects repayments; it does not mean a lender will offer that rate or allow that fee to be added.</p>
       </div>
     </div>
     <div>
-      <h2 className="text-lg font-bold tracking-tight mb-3">Frequently Asked Questions</h2>
-      <div className="rounded-2xl border border-border p-4">
-        <FAQItem question="Is the lowest mortgage rate always the best deal?" answer="No. A low rate with a high arrangement fee can cost more than a slightly higher rate with no fee, particularly on smaller loans. Compare the total cost over the deal period, including fees and any cashback." />
-        <FAQItem question="How do arrangement fees affect the cost?" answer="Fees are often £999–£1,499 and can be added to the loan (where you pay interest on them) or paid upfront. On smaller mortgages, a fee can outweigh the saving from a lower rate, so always include it in your comparison." />
-        <FAQItem question="Should I add the mortgage fee to the loan?" answer="Adding the fee keeps upfront costs down but means you pay interest on it over the whole term. Paying it upfront avoids that interest. If you plan to remortgage soon, adding it can occasionally make sense — compare both." />
-        <FAQItem question="How often should I compare mortgage deals?" answer="Review the market whenever your current deal is within about six months of ending, and any time your circumstances change. Rates move regularly, so comparing before each remortgage can save a significant amount." />
+      <h2 className="text-lg font-bold tracking-tight mb-3">Can the lowest modelled total identify the best mortgage deal?</h2>
+      <div className="text-sm text-muted-foreground space-y-3 leading-relaxed">
+        <p>No. Real mortgage deals can have an introductory rate followed by another rate, as well as other fees, cashback, early repayment charges and lending criteria. This calculator does not model those features, so its full-term ranking may differ from the cost of real offers over the period you intend to keep them.</p>
+        <p>Compare each lender's mortgage illustration, including its APRC, charges and what happens when an introductory period ends. If you are comparing a remortgage over a particular period, use the <a className="text-accent underline" href="/calculators/remortgage">remortgage comparison calculator</a> to examine payments and remaining balances over that period. Use the <a className="text-accent underline" href="/calculators/compare">mortgage scenario calculator</a> if you want to vary the loan size or term instead.</p>
+        <p>Source checked 2 January 2027: <a className="text-accent underline" href="https://www.moneyhelper.org.uk/en/homes/buying-a-home/mortgage-interest-rate-options">MoneyHelper's guide to mortgage rates and comparing deals</a> explains APRC, fees and early exit costs; its <a className="text-accent underline" href="https://www.moneyhelper.org.uk/en/homes/buying-a-home/choosing-a-mortgage-shop-around-or-get-advice.html">mortgage advice guide</a> explains the information in a lender's mortgage illustration.</p>
       </div>
     </div>
   </section>
